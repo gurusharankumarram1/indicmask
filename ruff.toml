@@ -1,0 +1,28 @@
+# Lint and format settings for all Python code in the repository.
+target-version = "py311"
+line-length = 100
+extend-exclude = ["dist", "site", "ts", "python/src/indicmask/_spec"]
+
+[lint]
+select = [
+  "E", "W", "F", "I", "B", "UP", "S", "N", "SIM", "RUF", "PT", "PL", "C4", "PIE", "RET",
+  "C90",  # cyclomatic complexity
+]
+ignore = [
+  "PLR2004",  # magic values are clearer than named constants in many checks
+]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-statements = 50
+max-branches = 10
+max-args = 6
+
+[lint.per-file-ignores]
+"python/tests/**" = ["S101", "S105", "S106", "S301", "S603", "S607", "PLR0913", "RUF001"]
+"scripts/**" = ["S603", "S607"]
+
+[lint.isort]
+known-first-party = ["indicmask"]

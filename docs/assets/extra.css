@@ -1,0 +1,21 @@
+.md-typeset .im-hero {
+  padding: 1rem 0 0.5rem;
+  text-align: center;
+}
+
+.md-typeset .im-hero h1 {
+  margin-bottom: 0.5rem;
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+}
+
+.md-typeset .im-hero .im-lead {
+  max-width: 34rem;
+  margin: 0 auto 1.5rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 1.1rem;
+}
+
+.md-typeset .im-hero .md-button {
+  margin: 0 0.25rem 0.5rem;
+}

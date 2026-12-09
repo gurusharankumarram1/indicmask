@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indicmask.invalid/recognizers.schema.json",
+  "title": "indicmask recognizers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "defaults",
+    "recognizers",
+    "names",
+    "transcript"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "threshold",
+        "context_boost",
+        "context_before",
+        "context_after"
+      ],
+      "properties": {
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "context_boost": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "context_before": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "context_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        }
+      }
+    },
+    "recognizers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "entity",
+          "pattern",
+          "flags",
+          "group",
+          "trigger",
+          "base_score",
+          "validator",
+          "postprocess",
+          "context_key",
+          "max_len",
+          "requires_context"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+          },
+          "entity": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,31}$"
+          },
+          "pattern": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "flags": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "IGNORECASE"
+              ]
+            }
+          },
+          "group": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "trigger": {
+            "enum": [
+              "digits",
+              "at_sign",
+              "upper_run"
+            ]
+          },
+          "base_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "validator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "postprocess": {
+            "type": "null"
+          },
+          "context_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{0,31}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_len": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "requires_context": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "names": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_words",
+        "word_separator",
+        "end",
+        "words",
+        "cues"
+      ],
+      "properties": {
+        "max_words": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "word_separator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "end": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "words": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "capitalized",
+            "any_case",
+            "devanagari"
+          ],
+          "properties": {
+            "capitalized": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "any_case": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "devanagari": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        },
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "cue",
+              "case_sensitive",
+              "capital_first",
+              "separator",
+              "latin",
+              "base_score"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^name\\.[a-z_]{1,40}$"
+              },
+              "cue": {
+                "enum": [
+                  "honorifics",
+                  "self_intro",
+                  "form_fields"
+                ]
+              },
+              "case_sensitive": {
+                "type": "boolean"
+              },
+              "capital_first": {
+                "description": "The cue counts only when its first letter is a capital letter (Name:, NAME:); words without case always count.",
+                "type": "boolean"
+              },
+              "separator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "latin": {
+                "enum": [
+                  "capitalized",
+                  "any_case"
+                ]
+              },
+              "base_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "transcript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_tokens_auto",
+        "ambiguous_min_tokens",
+        "max_tokens",
+        "digit_group",
+        "filler_marks",
+        "targets"
+      ],
+      "properties": {
+        "min_tokens_auto": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "ambiguous_min_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "digit_group": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "filler_marks": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "entity",
+              "digits",
+              "validator",
+              "base_score",
+              "context_key",
+              "requires_context"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^transcript\\.[a-z_]{1,40}$"
+              },
+              "entity": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{0,31}$"
+              },
+              "digits": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "validator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "base_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "context_key": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "requires_context": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

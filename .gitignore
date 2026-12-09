@@ -1,0 +1,43 @@
+# Build output
+dist/
+build/
+*.egg-info/
+ts/dist/
+ts/*.tgz
+*.tsbuildinfo
+
+# Documentation site (mkdocs build)
+site/
+
+# Environments and dependencies
+.venv/
+venv/
+node_modules/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.eslintcache
+
+# Coverage
+.coverage
+.coverage.*
+coverage.json
+coverage.xml
+htmlcov/
+coverage/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*

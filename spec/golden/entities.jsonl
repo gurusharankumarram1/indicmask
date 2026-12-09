@@ -1,0 +1,104 @@
+{"id": "entities-001", "tags": ["aadhaar", "detect"], "text": "2345 6789 0124", "expect": [{"entity": "AADHAAR", "start": 0, "end": 14, "value": "2345 6789 0124"}]}
+{"id": "entities-002", "tags": ["aadhaar", "detect"], "text": "Customer record: 4987 1234 5679.", "expect": [{"entity": "AADHAAR", "start": 17, "end": 31, "value": "4987 1234 5679"}]}
+{"id": "entities-003", "tags": ["aadhaar", "detect"], "text": "id=3728 1945 6039;", "expect": [{"entity": "AADHAAR", "start": 3, "end": 17, "value": "3728 1945 6039"}]}
+{"id": "entities-004", "tags": ["aadhaar", "detect"], "text": "(5647-3829-1015)", "expect": [{"entity": "AADHAAR", "start": 1, "end": 15, "value": "5647-3829-1015"}]}
+{"id": "entities-005", "tags": ["aadhaar", "detect"], "text": "Bhai ye lo 817263549025 abhi", "expect": [{"entity": "AADHAAR", "start": 11, "end": 23, "value": "817263549025"}]}
+{"id": "entities-006", "tags": ["aadhaar", "detect"], "text": "6351 8274 9504", "expect": [{"entity": "AADHAAR", "start": 0, "end": 14, "value": "6351 8274 9504"}]}
+{"id": "entities-007", "tags": ["aadhaar", "detect"], "text": "Customer record: 7294 6158 3027.", "expect": [{"entity": "AADHAAR", "start": 17, "end": 31, "value": "7294 6158 3027"}]}
+{"id": "entities-008", "tags": ["aadhaar", "detect"], "text": "id=908172635412;", "expect": [{"entity": "AADHAAR", "start": 3, "end": 15, "value": "908172635412"}]}
+{"id": "entities-009", "tags": ["phone", "detect"], "text": "98765 43210", "expect": [{"entity": "PHONE", "start": 0, "end": 11, "value": "98765 43210"}]}
+{"id": "entities-010", "tags": ["phone", "detect"], "text": "Customer record: +91 98765 43210.", "expect": [{"entity": "PHONE", "start": 17, "end": 32, "value": "+91 98765 43210"}]}
+{"id": "entities-011", "tags": ["phone", "detect"], "text": "id=+91-9123456789;", "expect": [{"entity": "PHONE", "start": 3, "end": 17, "value": "+91-9123456789"}]}
+{"id": "entities-012", "tags": ["phone", "detect"], "text": "(09876543210)", "expect": [{"entity": "PHONE", "start": 1, "end": 12, "value": "09876543210"}]}
+{"id": "entities-013", "tags": ["phone", "detect"], "text": "Bhai ye lo 919876543210 abhi", "expect": [{"entity": "PHONE", "start": 11, "end": 23, "value": "919876543210"}]}
+{"id": "entities-014", "tags": ["phone", "detect"], "text": "987 654 3210", "expect": [{"entity": "PHONE", "start": 0, "end": 12, "value": "987 654 3210"}]}
+{"id": "entities-015", "tags": ["phone", "detect"], "text": "Customer record: 8765432109.", "expect": [{"entity": "PHONE", "start": 17, "end": 27, "value": "8765432109"}]}
+{"id": "entities-016", "tags": ["phone", "detect"], "text": "id=+91 70123 45678;", "expect": [{"entity": "PHONE", "start": 3, "end": 18, "value": "+91 70123 45678"}]}
+{"id": "entities-017", "tags": ["phone", "detect"], "text": "(6300123456)", "expect": [{"entity": "PHONE", "start": 1, "end": 11, "value": "6300123456"}]}
+{"id": "entities-018", "tags": ["phone", "detect"], "text": "Bhai ye lo +91 912 345 6789 abhi", "expect": [{"entity": "PHONE", "start": 11, "end": 27, "value": "+91 912 345 6789"}]}
+{"id": "entities-019", "tags": ["pan", "detect"], "text": "ABCPE1234F", "expect": [{"entity": "PAN", "start": 0, "end": 10, "value": "ABCPE1234F"}]}
+{"id": "entities-020", "tags": ["pan", "detect"], "text": "Customer record: AAACR5055K.", "expect": [{"entity": "PAN", "start": 17, "end": 27, "value": "AAACR5055K"}]}
+{"id": "entities-021", "tags": ["pan", "detect"], "text": "id=AAAGP0685F;", "expect": [{"entity": "PAN", "start": 3, "end": 13, "value": "AAAGP0685F"}]}
+{"id": "entities-022", "tags": ["pan", "detect"], "text": "(BNZPM2501F)", "expect": [{"entity": "PAN", "start": 1, "end": 11, "value": "BNZPM2501F"}]}
+{"id": "entities-023", "tags": ["pan", "detect"], "text": "Bhai ye lo AFZPK7190K abhi", "expect": [{"entity": "PAN", "start": 11, "end": 21, "value": "AFZPK7190K"}]}
+{"id": "entities-024", "tags": ["pan", "detect"], "text": "AAAHT1234Q", "expect": [{"entity": "PAN", "start": 0, "end": 10, "value": "AAAHT1234Q"}]}
+{"id": "entities-025", "tags": ["gstin", "detect"], "text": "27AAPFU0939F1ZV", "expect": [{"entity": "GSTIN", "start": 0, "end": 15, "value": "27AAPFU0939F1ZV"}]}
+{"id": "entities-026", "tags": ["gstin", "detect"], "text": "Customer record: 07AAACR5055K1Z9.", "expect": [{"entity": "GSTIN", "start": 17, "end": 32, "value": "07AAACR5055K1Z9"}]}
+{"id": "entities-027", "tags": ["gstin", "detect"], "text": "id=97AAAGP0685F1Z3;", "expect": [{"entity": "GSTIN", "start": 3, "end": 18, "value": "97AAAGP0685F1Z3"}]}
+{"id": "entities-028", "tags": ["gstin", "detect"], "text": "(33AABCT3518Q1Z3)", "expect": [{"entity": "GSTIN", "start": 1, "end": 16, "value": "33AABCT3518Q1Z3"}]}
+{"id": "entities-029", "tags": ["gstin", "detect"], "text": "Bhai ye lo 01ABCPE1234F2ZO abhi", "expect": [{"entity": "GSTIN", "start": 11, "end": 26, "value": "01ABCPE1234F2ZO"}]}
+{"id": "entities-030", "tags": ["email", "detect"], "text": "ramesh.kumar@example.com", "expect": [{"entity": "EMAIL", "start": 0, "end": 24, "value": "ramesh.kumar@example.com"}]}
+{"id": "entities-031", "tags": ["email", "detect"], "text": "Customer record: priya_s+news@mail.example.co.in.", "expect": [{"entity": "EMAIL", "start": 17, "end": 48, "value": "priya_s+news@mail.example.co.in"}]}
+{"id": "entities-032", "tags": ["email", "detect"], "text": "id=user123@example.org;", "expect": [{"entity": "EMAIL", "start": 3, "end": 22, "value": "user123@example.org"}]}
+{"id": "entities-033", "tags": ["email", "detect"], "text": "(a@b.co)", "expect": [{"entity": "EMAIL", "start": 1, "end": 7, "value": "a@b.co"}]}
+{"id": "entities-034", "tags": ["email", "detect"], "text": "Bhai ye lo first.last@sub.example.in abhi", "expect": [{"entity": "EMAIL", "start": 11, "end": 36, "value": "first.last@sub.example.in"}]}
+{"id": "entities-035", "tags": ["upi", "detect"], "text": "ramesh.k@okaxis", "expect": [{"entity": "UPI", "start": 0, "end": 15, "value": "ramesh.k@okaxis"}]}
+{"id": "entities-036", "tags": ["upi", "detect"], "text": "Customer record: 9876543210@ybl.", "expect": [{"entity": "UPI", "start": 17, "end": 31, "value": "9876543210@ybl"}]}
+{"id": "entities-037", "tags": ["upi", "detect"], "text": "id=priya-s@paytm;", "expect": [{"entity": "UPI", "start": 3, "end": 16, "value": "priya-s@paytm"}]}
+{"id": "entities-038", "tags": ["upi", "detect"], "text": "(shop.owner@oksbi)", "expect": [{"entity": "UPI", "start": 1, "end": 17, "value": "shop.owner@oksbi"}]}
+{"id": "entities-039", "tags": ["upi", "detect"], "text": "Bhai ye lo ab@upi abhi", "expect": [{"entity": "UPI", "start": 11, "end": 17, "value": "ab@upi"}]}
+{"id": "entities-040", "tags": ["card", "detect"], "text": "4111 1111 1111 1111", "expect": [{"entity": "CARD", "start": 0, "end": 19, "value": "4111 1111 1111 1111"}]}
+{"id": "entities-041", "tags": ["card", "detect"], "text": "Customer record: 4532 0151 1283 0366.", "expect": [{"entity": "CARD", "start": 17, "end": 36, "value": "4532 0151 1283 0366"}]}
+{"id": "entities-042", "tags": ["card", "detect"], "text": "id=5247-1601-2345-6786;", "expect": [{"entity": "CARD", "start": 3, "end": 22, "value": "5247-1601-2345-6786"}]}
+{"id": "entities-043", "tags": ["card", "detect"], "text": "(6011000990139424)", "expect": [{"entity": "CARD", "start": 1, "end": 17, "value": "6011000990139424"}]}
+{"id": "entities-044", "tags": ["card", "detect"], "text": "Bhai ye lo 3782 822463 10005 abhi", "expect": [{"entity": "CARD", "start": 11, "end": 28, "value": "3782 822463 10005"}]}
+{"id": "entities-045", "tags": ["card", "detect"], "text": "4222222222222", "expect": [{"entity": "CARD", "start": 0, "end": 13, "value": "4222222222222"}]}
+{"id": "entities-046", "tags": ["card", "detect"], "text": "Customer record: 4000 0000 0000 0000 006.", "expect": [{"entity": "CARD", "start": 17, "end": 40, "value": "4000 0000 0000 0000 006"}]}
+{"id": "entities-047", "tags": ["ifsc", "detect"], "text": "SBIN0001234", "expect": [{"entity": "IFSC", "start": 0, "end": 11, "value": "SBIN0001234"}]}
+{"id": "entities-048", "tags": ["ifsc", "detect"], "text": "Customer record: HDFC0000123.", "expect": [{"entity": "IFSC", "start": 17, "end": 28, "value": "HDFC0000123"}]}
+{"id": "entities-049", "tags": ["ifsc", "detect"], "text": "id=ICIC0ABC123;", "expect": [{"entity": "IFSC", "start": 3, "end": 14, "value": "ICIC0ABC123"}]}
+{"id": "entities-050", "tags": ["ifsc", "detect"], "text": "(UTIB0SBIN01)", "expect": [{"entity": "IFSC", "start": 1, "end": 12, "value": "UTIB0SBIN01"}]}
+{"id": "entities-051", "tags": ["vehicle", "detect"], "text": "MH 12 AB 1234", "expect": [{"entity": "VEHICLE", "start": 0, "end": 13, "value": "MH 12 AB 1234"}]}
+{"id": "entities-052", "tags": ["vehicle", "detect"], "text": "Customer record: DL3CAB1234.", "expect": [{"entity": "VEHICLE", "start": 17, "end": 27, "value": "DL3CAB1234"}]}
+{"id": "entities-053", "tags": ["vehicle", "detect"], "text": "id=KA-01-HH-9999;", "expect": [{"entity": "VEHICLE", "start": 3, "end": 16, "value": "KA-01-HH-9999"}]}
+{"id": "entities-054", "tags": ["vehicle", "detect"], "text": "(22 BH 1234 AB)", "expect": [{"entity": "VEHICLE", "start": 1, "end": 14, "value": "22 BH 1234 AB"}]}
+{"id": "entities-055", "tags": ["vehicle", "detect"], "text": "Bhai ye lo TN 09 BC 4321 abhi", "expect": [{"entity": "VEHICLE", "start": 11, "end": 24, "value": "TN 09 BC 4321"}]}
+{"id": "entities-056", "tags": ["vehicle", "detect"], "text": "UP16Z5555", "expect": [{"entity": "VEHICLE", "start": 0, "end": 9, "value": "UP16Z5555"}]}
+{"id": "entities-057", "tags": ["driving_licence", "detect"], "text": "MH14 20110062821", "expect": [{"entity": "DRIVING_LICENCE", "start": 0, "end": 16, "value": "MH14 20110062821"}]}
+{"id": "entities-058", "tags": ["driving_licence", "detect"], "text": "Customer record: DL-04-2015-1234567.", "expect": [{"entity": "DRIVING_LICENCE", "start": 17, "end": 35, "value": "DL-04-2015-1234567"}]}
+{"id": "entities-059", "tags": ["driving_licence", "detect"], "text": "id=KA0120180001234;", "expect": [{"entity": "DRIVING_LICENCE", "start": 3, "end": 18, "value": "KA0120180001234"}]}
+{"id": "entities-060", "tags": ["driving_licence", "detect"], "text": "(TN 22 1999 7654321)", "expect": [{"entity": "DRIVING_LICENCE", "start": 1, "end": 19, "value": "TN 22 1999 7654321"}]}
+{"id": "entities-061", "tags": ["aadhaar_vid", "detect", "context"], "text": "aadhaar vid 9123 4567 8901 2346", "expect": [{"entity": "AADHAAR_VID", "start": 12, "end": 31, "value": "9123 4567 8901 2346"}]}
+{"id": "entities-062", "tags": ["aadhaar_vid", "not_detect", "context"], "text": "ref 9123 4567 8901 2346", "expect": []}
+{"id": "entities-063", "tags": ["aadhaar_vid", "detect", "context"], "text": "Virtual ID: 3456127890123459", "expect": [{"entity": "AADHAAR_VID", "start": 12, "end": 28, "value": "3456127890123459"}]}
+{"id": "entities-064", "tags": ["aadhaar_vid", "not_detect", "context"], "text": "txn 3456127890123459", "expect": []}
+{"id": "entities-065", "tags": ["bank_account", "detect", "context"], "text": "account no 123456789012", "expect": [{"entity": "BANK_ACCOUNT", "start": 11, "end": 23, "value": "123456789012"}]}
+{"id": "entities-066", "tags": ["bank_account", "not_detect", "context"], "text": "order 123456789012", "expect": []}
+{"id": "entities-067", "tags": ["bank_account", "detect", "context"], "text": "A/c: 000123456789 ka balance", "expect": [{"entity": "BANK_ACCOUNT", "start": 5, "end": 17, "value": "000123456789"}]}
+{"id": "entities-068", "tags": ["bank_account", "not_detect", "context"], "text": "invoice 000123456789", "expect": []}
+{"id": "entities-069", "tags": ["bank_account", "detect", "context"], "text": "Savings account 50100234567890124", "expect": [{"entity": "BANK_ACCOUNT", "start": 16, "end": 33, "value": "50100234567890124"}]}
+{"id": "entities-070", "tags": ["bank_account", "not_detect", "context"], "text": "tracking 50100234567890124", "expect": []}
+{"id": "entities-071", "tags": ["voter_id", "detect", "context"], "text": "voter id ABC1234567", "expect": [{"entity": "VOTER_ID", "start": 9, "end": 19, "value": "ABC1234567"}]}
+{"id": "entities-072", "tags": ["voter_id", "not_detect", "context"], "text": "code ABC1234567", "expect": []}
+{"id": "entities-073", "tags": ["voter_id", "detect", "context"], "text": "EPIC no. XYZ9876543", "expect": [{"entity": "VOTER_ID", "start": 9, "end": 19, "value": "XYZ9876543"}]}
+{"id": "entities-074", "tags": ["voter_id", "not_detect", "context"], "text": "SKU XYZ9876543", "expect": []}
+{"id": "entities-075", "tags": ["passport", "detect", "context"], "text": "passport no J8369854", "expect": [{"entity": "PASSPORT", "start": 12, "end": 20, "value": "J8369854"}]}
+{"id": "entities-076", "tags": ["passport", "not_detect", "context"], "text": "ref J8369854", "expect": []}
+{"id": "entities-077", "tags": ["passport", "detect", "context"], "text": "Passport number: K1234567", "expect": [{"entity": "PASSPORT", "start": 17, "end": 25, "value": "K1234567"}]}
+{"id": "entities-078", "tags": ["passport", "not_detect", "context"], "text": "model K1234567", "expect": []}
+{"id": "entities-079", "tags": ["abha", "detect", "context"], "text": "ABHA number 91234567890123", "expect": [{"entity": "ABHA", "start": 12, "end": 26, "value": "91234567890123"}]}
+{"id": "entities-080", "tags": ["abha", "not_detect", "context"], "text": "batch 91234567890123", "expect": []}
+{"id": "entities-081", "tags": ["pincode", "detect", "context"], "text": "Bengaluru pincode 560001", "expect": [{"entity": "PINCODE", "start": 18, "end": 24, "value": "560001"}]}
+{"id": "entities-082", "tags": ["pincode", "not_detect", "context"], "text": "order 560001 shipped", "expect": []}
+{"id": "entities-083", "tags": ["pincode", "detect", "context"], "text": "PIN 110 001, New Delhi", "expect": [{"entity": "PINCODE", "start": 4, "end": 11, "value": "110 001"}]}
+{"id": "entities-084", "tags": ["pincode", "not_detect", "context"], "text": "room 110 001", "expect": []}
+{"id": "entities-085", "tags": ["pincode", "detect", "context"], "text": "postal code: 400076", "expect": [{"entity": "PINCODE", "start": 13, "end": 19, "value": "400076"}]}
+{"id": "entities-086", "tags": ["pincode", "not_detect", "context"], "text": "qty 400076", "expect": []}
+{"id": "entities-087", "tags": ["dob", "detect", "context"], "text": "DOB 12/05/1990", "expect": [{"entity": "DOB", "start": 4, "end": 14, "value": "12/05/1990"}]}
+{"id": "entities-088", "tags": ["dob", "not_detect", "context"], "text": "invoice date 12/05/1990", "expect": []}
+{"id": "entities-089", "tags": ["dob", "detect", "context"], "text": "date of birth: 1990-05-12", "expect": [{"entity": "DOB", "start": 15, "end": 25, "value": "1990-05-12"}]}
+{"id": "entities-090", "tags": ["dob", "not_detect", "context"], "text": "created 1990-05-12", "expect": []}
+{"id": "entities-091", "tags": ["dob", "detect", "context"], "text": "born on 12th May, 1990", "expect": [{"entity": "DOB", "start": 8, "end": 22, "value": "12th May, 1990"}]}
+{"id": "entities-092", "tags": ["dob", "not_detect", "context"], "text": "meeting on 12th May, 1990", "expect": []}
+{"id": "entities-093", "tags": ["dob", "detect", "context"], "text": "Birthday May 12, 1990", "expect": [{"entity": "DOB", "start": 9, "end": 21, "value": "May 12, 1990"}]}
+{"id": "entities-094", "tags": ["dob", "not_detect", "context"], "text": "Released May 12, 1990", "expect": []}
+{"id": "entities-095", "tags": ["dob", "detect", "context"], "text": "D.O.B. 3.4.1975", "expect": [{"entity": "DOB", "start": 7, "end": 15, "value": "3.4.1975"}]}
+{"id": "entities-096", "tags": ["dob", "not_detect", "context"], "text": "version 3.4.1975", "expect": []}
+{"id": "entities-097", "tags": ["dob", "detect", "context"], "text": "dob 12 मई 1990", "expect": [{"entity": "DOB", "start": 4, "end": 14, "value": "12 मई 1990"}]}
+{"id": "entities-098", "tags": ["dob", "not_detect", "context"], "text": "tarikh 12 मई 1990", "expect": []}
+{"id": "entities-099", "tags": ["dob", "detect", "context"], "text": "Birth date 15-Aug-1985", "expect": [{"entity": "DOB", "start": 11, "end": 22, "value": "15-Aug-1985"}]}
+{"id": "entities-100", "tags": ["dob", "not_detect", "context"], "text": "posted 15-Aug-1985", "expect": []}
+{"id": "entities-101", "tags": ["abha", "detect"], "text": "Health card 91-2345-6789-0123 issued", "expect": [{"entity": "ABHA", "start": 12, "end": 29, "value": "91-2345-6789-0123"}]}
+{"id": "entities-102", "tags": ["abha", "detect"], "text": "12-3456-7890-1234", "expect": [{"entity": "ABHA", "start": 0, "end": 17, "value": "12-3456-7890-1234"}]}
+{"id": "entities-103", "tags": ["aadhaar", "context", "detect"], "options": {"require_context": ["AADHAAR"]}, "text": "aadhaar 2345 6789 0124 mila", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345 6789 0124"}]}
+{"id": "entities-104", "tags": ["aadhaar", "context", "not_detect"], "options": {"require_context": ["AADHAAR"]}, "text": "number 2345 6789 0124 mila", "expect": []}

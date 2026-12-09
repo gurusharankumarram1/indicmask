@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indicmask.invalid/masking.schema.json",
+  "title": "indicmask masking data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "placeholder_instruction",
+    "redact_label",
+    "hash_hex_chars",
+    "fake"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "placeholder_instruction": {
+      "description": "System guidance sent with every masked prompt by the privacy proxy.",
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1000
+    },
+    "redact_label": {
+      "description": "Default label of the redact strategy; {entity} is replaced by the entity name.",
+      "type": "string",
+      "pattern": "\\{entity\\}",
+      "maxLength": 100
+    },
+    "hash_hex_chars": {
+      "description": "Hex characters of the keyed hash kept after ENTITY_.",
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 64
+    },
+    "fake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_prefix",
+        "local_digits",
+        "email_domain",
+        "upi_provider",
+        "birth_years",
+        "names",
+        "licence_years",
+        "bharat_years"
+      ],
+      "properties": {
+        "local_prefix": {
+          "type": "string",
+          "pattern": "^[a-z]{1,16}$"
+        },
+        "local_digits": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 12
+        },
+        "email_domain": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,63}(\\.[a-z0-9-]{1,63}){1,3}$"
+        },
+        "upi_provider": {
+          "type": "string",
+          "pattern": "^[a-z]{2,64}$"
+        },
+        "birth_years": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 2100
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 2100
+            }
+          }
+        },
+        "licence_years": {
+          "description": "Issue years of fake driving licences when categories are not kept.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1950,
+              "maximum": 2100
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1950,
+              "maximum": 2100
+            }
+          }
+        },
+        "bharat_years": {
+          "description": "Two-digit years of fake Bharat-series vehicle numbers when categories are not kept.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 21,
+              "maximum": 99
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 21,
+              "maximum": 99
+            }
+          }
+        },
+        "names": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "latin",
+            "devanagari"
+          ],
+          "properties": {
+            "latin": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "first",
+                "last"
+              ],
+              "properties": {
+                "first": {
+                  "type": "array",
+                  "minItems": 8,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 25
+                  }
+                },
+                "last": {
+                  "type": "array",
+                  "minItems": 8,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 25
+                  }
+                }
+              }
+            },
+            "devanagari": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "first",
+                "last"
+              ],
+              "properties": {
+                "first": {
+                  "type": "array",
+                  "minItems": 8,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 25
+                  }
+                },
+                "last": {
+                  "type": "array",
+                  "minItems": 8,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 25
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

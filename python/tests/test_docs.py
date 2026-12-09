@@ -1,0 +1,143 @@
+"""The READMEs and docs cover what users need, and their links resolve."""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+from helpers import REPO_ROOT, TS_DIR
+
+README = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+LINK = re.compile(r"\]\(([^)#\s]+)\)")
+
+
+def _headings(text: str) -> list[str]:
+    """Markdown headings, without `#` comment lines inside fenced code."""
+    headings, in_code = [], False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+        elif line.startswith("#") and not in_code:
+            headings.append(line.lstrip("#").strip())
+    return headings
+
+
+def test_the_root_readme_has_every_section() -> None:
+    assert README.startswith('<h1 align="center">\n')
+    assert '<p align="center">Find and mask Indian personal data' in README
+    headings = _headings(README)
+    assert headings == [
+        "Why indicmask", "Use cases", "Installation", "Quick start", "Python", "TypeScript",
+        "Command line", "Supported entities", "Masking strategies", "Performance and accuracy",
+        "Security", "Limitations", "Contributing", "License",
+    ]  # fmt: skip
+
+
+def test_the_root_readme_states_the_release_status() -> None:
+    assert "0.1.0" in README
+    assert "The API may change before 1.0" in README
+
+
+def test_the_readme_installs_from_source_until_packages_are_published() -> None:
+    for text in (README, (REPO_ROOT / "python" / "README.md").read_text(encoding="utf-8")):
+        assert "pip install ./python" in text
+        assert "not yet published on PyPI or npm" in text
+    ts_readme = (TS_DIR / "README.md").read_text(encoding="utf-8")
+    for text in (README, ts_readme):
+        assert "npm pack" in text
+        assert "indicmask-0.1.0.tgz" in text
+    assert "pip install indicmask" not in README
+    assert "npm install indicmask" not in README
+
+
+LOCAL_REF = re.compile(r'(?:src|srcset|href)="([^":#]{1,200})"')
+LOCAL_IMG = re.compile(r'<img src="([^":#]{1,200})" alt="([^"]{0,300})"')
+BANNERS = ("readme-banner", "readme-use-cases")
+
+
+def test_the_root_readme_html_links_resolve() -> None:
+    refs = LOCAL_REF.findall(README)
+    assert refs
+    for ref in refs:
+        assert (REPO_ROOT / ref).is_file(), ref
+
+
+def test_the_root_readme_images_have_light_and_dark_variants() -> None:
+    images = LOCAL_IMG.findall(README)
+    assert [src for src, _ in images] == [f"docs/assets/{b}-light.svg" for b in BANNERS]
+    for _, alt in images:
+        assert len(alt) >= 40, alt
+    for name in BANNERS:
+        assert f'srcset="docs/assets/{name}-dark.svg"' in README, name
+
+
+@pytest.mark.parametrize("name", [f"{b}-{theme}" for b in BANNERS for theme in ("light", "dark")])
+def test_the_readme_images_are_safe_svg(name: str) -> None:
+    svg = (REPO_ROOT / "docs" / "assets" / f"{name}.svg").read_text(encoding="utf-8")
+    assert svg.startswith("<svg ")
+    assert "<title" in svg
+    assert "<script" not in svg
+    assert "href=" not in svg
+
+
+def test_the_root_readme_shows_examples_in_every_language() -> None:
+    for fence in ("```python", "```ts", "```bash"):
+        assert fence in README, fence
+    assert "indicmask scan" in README
+
+
+def test_the_entity_table_lists_every_entity() -> None:
+    from indicmask import Analyzer  # noqa: PLC0415
+
+    for entity in Analyzer().supported_entities:
+        assert f"| `{entity}` |" in README, entity
+
+
+def test_the_legal_note_is_present_everywhere() -> None:
+    for path in (REPO_ROOT / "README.md", REPO_ROOT / "python" / "README.md", TS_DIR / "README.md"):
+        assert "It is not legal advice" in path.read_text(encoding="utf-8"), path
+
+
+@pytest.mark.parametrize("path", [REPO_ROOT / "python" / "README.md", TS_DIR / "README.md"])
+def test_package_readmes_stand_alone(path: object) -> None:
+    text = REPO_ROOT.joinpath(str(path)).read_text(encoding="utf-8")
+    headings = _headings(text)
+    for section in ("Install", "Quick start", "API summary", "License"):
+        assert section in headings, section
+    assert "project root `README.md`" in text
+
+
+def test_the_docs_exist_and_cover_their_topics() -> None:
+    docs = REPO_ROOT / "docs"
+    for name in ("getting-started.md", "entities.md", "security.md", "adding-a-recognizer.md"):
+        assert (docs / name).is_file(), name
+    steps = _headings((docs / "adding-a-recognizer.md").read_text(encoding="utf-8"))
+    assert steps[1:5] == [
+        "1. Spec entry",
+        "2. Validator (both languages, if new)",
+        "3. Validator vectors",
+        "4. Golden cases",
+    ]
+    security = (docs / "security.md").read_text(encoding="utf-8")
+    for topic in ("unmask", "HMAC-SHA256", "denial of service", "streamed", "Fake values"):
+        assert topic in security, topic
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        REPO_ROOT / "README.md",
+        REPO_ROOT / "CONTRIBUTING.md",
+        REPO_ROOT / "SECURITY.md",
+        REPO_ROOT / "docs" / "getting-started.md",
+        REPO_ROOT / "docs" / "security.md",
+        REPO_ROOT / "docs" / "adding-a-recognizer.md",
+    ],
+    ids=lambda p: p.name,
+)
+def test_relative_links_resolve(path: object) -> None:
+    file = REPO_ROOT.joinpath(str(path))
+    for target in LINK.findall(file.read_text(encoding="utf-8")):
+        if "://" in target:
+            continue
+        assert (file.parent / target).exists(), f"{file.name}: {target}"

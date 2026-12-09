@@ -1,0 +1,329 @@
+{
+  "$schema": "./validators.schema.json",
+  "data": {
+    "pan_holder_types": "ABCFGHLJPT",
+    "gstin_state_codes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      97,
+      99
+    ],
+    "region_codes": [
+      "AN",
+      "AP",
+      "AR",
+      "AS",
+      "BR",
+      "CG",
+      "CH",
+      "CT",
+      "DD",
+      "DL",
+      "DN",
+      "GA",
+      "GJ",
+      "HP",
+      "HR",
+      "JH",
+      "JK",
+      "KA",
+      "KL",
+      "LA",
+      "LD",
+      "MH",
+      "ML",
+      "MN",
+      "MP",
+      "MZ",
+      "NL",
+      "OD",
+      "OR",
+      "PB",
+      "PY",
+      "RJ",
+      "SK",
+      "TG",
+      "TN",
+      "TR",
+      "TS",
+      "UA",
+      "UK",
+      "UP",
+      "WB"
+    ],
+    "licence_min_year": 1950,
+    "bharat_series_min_year": 21,
+    "birth_min_year": 1900,
+    "months": {
+      "january": 1,
+      "jan": 1,
+      "february": 2,
+      "feb": 2,
+      "march": 3,
+      "mar": 3,
+      "april": 4,
+      "apr": 4,
+      "may": 5,
+      "june": 6,
+      "jun": 6,
+      "july": 7,
+      "jul": 7,
+      "august": 8,
+      "aug": 8,
+      "september": 9,
+      "sep": 9,
+      "october": 10,
+      "oct": 10,
+      "november": 11,
+      "nov": 11,
+      "december": 12,
+      "dec": 12,
+      "sept": 9,
+      "जनवरी": 1,
+      "फरवरी": 2,
+      "फ़रवरी": 2,
+      "फ़रवरी": 2,
+      "मार्च": 3,
+      "अप्रैल": 4,
+      "मई": 5,
+      "जून": 6,
+      "जुलाई": 7,
+      "अगस्त": 8,
+      "सितंबर": 9,
+      "सितम्बर": 9,
+      "अक्टूबर": 10,
+      "अक्तूबर": 10,
+      "नवंबर": 11,
+      "नवम्बर": 11,
+      "दिसंबर": 12,
+      "दिसम्बर": 12
+    }
+  },
+  "validators": {
+    "aadhaar_verhoeff": {
+      "description": "12 digits, first digit 2-9, not all the same digit, Verhoeff check digit.",
+      "valid": [
+        "2345 6789 0124",
+        "4987 1234 5679",
+        "४९८७ १२३४ ५६७९",
+        "372819456039",
+        "5647-3829-1015",
+        "908172635412"
+      ],
+      "invalid": [
+        "2345 6789 0123",
+        "1234 5678 9012",
+        "2222 2222 2222",
+        "0234 5678 9019",
+        "2345 6789 012",
+        "2345 6789 01245",
+        "4987 1234 5678"
+      ]
+    },
+    "vid_verhoeff": {
+      "description": "16 digits, not all the same digit, Verhoeff check digit.",
+      "valid": [
+        "9123 4567 8901 2346",
+        "5678901234567896",
+        "3456-1278-9012-3459"
+      ],
+      "invalid": [
+        "9123 4567 8901 2345",
+        "0000 0000 0000 0000",
+        "9123 4567 8901 234",
+        "91234567890123466"
+      ]
+    },
+    "pan_holder_type": {
+      "description": "Five letters, four digits, one letter; the fourth letter is a known holder type.",
+      "valid": [
+        "ABCPE1234F",
+        "AAACR5055K",
+        "AAAGP0685F",
+        "ZZZTZ9999Z"
+      ],
+      "invalid": [
+        "ABCXE1234F",
+        "ABCDE1234F",
+        "abcpe1234f",
+        "ABCPE1234",
+        "ABCPE12345",
+        "ABCP31234F"
+      ]
+    },
+    "gstin_checksum": {
+      "description": "State code 01-38, 97 or 99, a valid PAN, entity number, 'Z', base-36 check character.",
+      "valid": [
+        "27AAPFU0939F1ZV",
+        "07AAACR5055K1Z9",
+        "97AAAGP0685F1Z3",
+        "99AAACB1234C1Z4",
+        "33AABCT3518Q1Z3",
+        "01ABCPE1234F2ZO"
+      ],
+      "invalid": [
+        "27AAPFU0939F1ZX",
+        "40AAPFU0939F1ZV",
+        "00AAPFU0939F1ZV",
+        "29ABCDE1234F1ZW",
+        "27AAPFU0939F1YV",
+        "27AAPFU0939F0ZV",
+        "27AAPFU0939F1Z"
+      ]
+    },
+    "mobile": {
+      "description": "Indian mobile number: 10 digits starting 6-9 after an optional +91, 91 or 0 prefix, with at least 3 different digits.",
+      "valid": [
+        "98765 43210",
+        "+91-9123456789",
+        "९८७६५४३२१०",
+        "09876543210",
+        "919876543210",
+        "6000012345",
+        "7012 345 678",
+        "nau aath saat chhe paanch chaar teen do ek shunya"
+      ],
+      "invalid": [
+        "5876543210",
+        "9999999999",
+        "9898989898",
+        "+91 58765 43210",
+        "1987654321",
+        "98765 4321",
+        "929876543210",
+        "19876543210"
+      ]
+    },
+    "luhn": {
+      "description": "Payment card: 13 to 19 digits, not all the same digit, Luhn check digit.",
+      "valid": [
+        "4111 1111 1111 1111",
+        "4532 0151 1283 0366",
+        "3782 822463 10005",
+        "4222222222222",
+        "4000000000000000006"
+      ],
+      "invalid": [
+        "4111 1111 1111 1112",
+        "0000 0000 0000 0000",
+        "422222222222",
+        "40000000000000000068",
+        "4532 0151 1283 0367"
+      ]
+    },
+    "upi_handle": {
+      "description": "handle@provider: handle of 2-64 letters, digits, '.', '_' or '-', starting and ending with a letter or digit, no doubled punctuation; provider of 2-64 letters.",
+      "valid": [
+        "ramesh.k@okaxis",
+        "9876543210@ybl",
+        "user-1@paytm",
+        "ab@upi",
+        "a_b.c@okhdfcbank"
+      ],
+      "invalid": [
+        ".ramesh@okaxis",
+        "ramesh.@okaxis",
+        "ram..esh@ybl",
+        "a@ybl",
+        "ramesh@y",
+        "ramesh",
+        "ram esh@ybl",
+        "ramesh@ok1"
+      ]
+    },
+    "vehicle_region": {
+      "description": "Registration mark with a known state or union territory code, or a Bharat series mark with a plausible year.",
+      "valid": [
+        "MH 12 AB 1234",
+        "DL3CAB1234",
+        "KA-01-HH-9999",
+        "22 BH 1234 AB",
+        "21BH0001A"
+      ],
+      "invalid": [
+        "XX 12 AB 1234",
+        "ZZ01A1234",
+        "20 BH 1234 AB",
+        "99 BH 1234 AB"
+      ]
+    },
+    "dl_region_year": {
+      "description": "Driving licence: known state or union territory code and an issue year between 1950 and the current year.",
+      "valid": [
+        "MH14 20110062821",
+        "DL-04-2015-1234567",
+        "KA0119500000001"
+      ],
+      "invalid": [
+        "XX14 20110062821",
+        "MH14 19490062821",
+        "MH14 20990062821"
+      ]
+    },
+    "real_date": {
+      "description": "A real calendar date from 1900 up to today, written with digits or an English or Hindi month name.",
+      "valid": [
+        "12/05/1990",
+        "1990-05-12",
+        "12 May 1990",
+        "May 12, 1990",
+        "12 मई 1990",
+        "29/02/2000",
+        "1st January 1900",
+        "12-Sept-1985",
+        "3.4.1975",
+        "15 August, 1947",
+        "12 फ़रवरी 1990"
+      ],
+      "invalid": [
+        "31/04/1990",
+        "29/02/1900",
+        "12/05/1899",
+        "12/05/2099",
+        "30 February 1990",
+        "32/01/1990",
+        "12/13/1990",
+        "12 Mayo 1990",
+        "May 1990",
+        "12/05/90",
+        "00/05/1990"
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{"id": "scripts-001", "tags": ["script:devanagari", "aadhaar", "detect"], "text": "aadhaar ४९८७ १२३४ ५६७९", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "४९८७ १२३४ ५६७९"}]}
+{"id": "scripts-002", "tags": ["script:devanagari", "phone", "detect"], "text": "mobile ९८७६५ ४३२१०", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "९८७६५ ४३२१०"}]}
+{"id": "scripts-003", "tags": ["script:devanagari", "aadhaar", "not_detect"], "text": "aadhaar ४९८७ १२३४ ५६७८", "expect": []}
+{"id": "scripts-004", "tags": ["script:bengali", "aadhaar", "detect"], "text": "aadhaar ৪৯৮৭ ১২৩৪ ৫৬৭৯", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "৪৯৮৭ ১২৩৪ ৫৬৭৯"}]}
+{"id": "scripts-005", "tags": ["script:bengali", "phone", "detect"], "text": "mobile ৯৮৭৬৫ ৪৩২১০", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "৯৮৭৬৫ ৪৩২১০"}]}
+{"id": "scripts-006", "tags": ["script:bengali", "aadhaar", "not_detect"], "text": "aadhaar ৪৯৮৭ ১২৩৪ ৫৬৭৮", "expect": []}
+{"id": "scripts-007", "tags": ["script:gurmukhi", "aadhaar", "detect"], "text": "aadhaar ੪੯੮੭ ੧੨੩੪ ੫੬੭੯", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "੪੯੮੭ ੧੨੩੪ ੫੬੭੯"}]}
+{"id": "scripts-008", "tags": ["script:gurmukhi", "phone", "detect"], "text": "mobile ੯੮੭੬੫ ੪੩੨੧੦", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "੯੮੭੬੫ ੪੩੨੧੦"}]}
+{"id": "scripts-009", "tags": ["script:gurmukhi", "aadhaar", "not_detect"], "text": "aadhaar ੪੯੮੭ ੧੨੩੪ ੫੬੭੮", "expect": []}
+{"id": "scripts-010", "tags": ["script:gujarati", "aadhaar", "detect"], "text": "aadhaar ૪૯૮૭ ૧૨૩૪ ૫૬૭૯", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "૪૯૮૭ ૧૨૩૪ ૫૬૭૯"}]}
+{"id": "scripts-011", "tags": ["script:gujarati", "phone", "detect"], "text": "mobile ૯૮૭૬૫ ૪૩૨૧૦", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "૯૮૭૬૫ ૪૩૨૧૦"}]}
+{"id": "scripts-012", "tags": ["script:gujarati", "aadhaar", "not_detect"], "text": "aadhaar ૪૯૮૭ ૧૨૩૪ ૫૬૭૮", "expect": []}
+{"id": "scripts-013", "tags": ["script:odia", "aadhaar", "detect"], "text": "aadhaar ୪୯୮୭ ୧୨୩୪ ୫୬୭୯", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "୪୯୮୭ ୧୨୩୪ ୫୬୭୯"}]}
+{"id": "scripts-014", "tags": ["script:odia", "phone", "detect"], "text": "mobile ୯୮୭୬୫ ୪୩୨୧୦", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "୯୮୭୬୫ ୪୩୨୧୦"}]}
+{"id": "scripts-015", "tags": ["script:odia", "aadhaar", "not_detect"], "text": "aadhaar ୪୯୮୭ ୧୨୩୪ ୫୬୭୮", "expect": []}
+{"id": "scripts-016", "tags": ["script:tamil", "aadhaar", "detect"], "text": "aadhaar ௪௯௮௭ ௧௨௩௪ ௫௬௭௯", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "௪௯௮௭ ௧௨௩௪ ௫௬௭௯"}]}
+{"id": "scripts-017", "tags": ["script:tamil", "phone", "detect"], "text": "mobile ௯௮௭௬௫ ௪௩௨௧௦", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "௯௮௭௬௫ ௪௩௨௧௦"}]}
+{"id": "scripts-018", "tags": ["script:tamil", "aadhaar", "not_detect"], "text": "aadhaar ௪௯௮௭ ௧௨௩௪ ௫௬௭௮", "expect": []}
+{"id": "scripts-019", "tags": ["script:telugu", "aadhaar", "detect"], "text": "aadhaar ౪౯౮౭ ౧౨౩౪ ౫౬౭౯", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "౪౯౮౭ ౧౨౩౪ ౫౬౭౯"}]}
+{"id": "scripts-020", "tags": ["script:telugu", "phone", "detect"], "text": "mobile ౯౮౭౬౫ ౪౩౨౧౦", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "౯౮౭౬౫ ౪౩౨౧౦"}]}
+{"id": "scripts-021", "tags": ["script:telugu", "aadhaar", "not_detect"], "text": "aadhaar ౪౯౮౭ ౧౨౩౪ ౫౬౭౮", "expect": []}
+{"id": "scripts-022", "tags": ["script:kannada", "aadhaar", "detect"], "text": "aadhaar ೪೯೮೭ ೧೨೩೪ ೫೬೭೯", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "೪೯೮೭ ೧೨೩೪ ೫೬೭೯"}]}
+{"id": "scripts-023", "tags": ["script:kannada", "phone", "detect"], "text": "mobile ೯೮೭೬೫ ೪೩೨೧೦", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "೯೮೭೬೫ ೪೩೨೧೦"}]}
+{"id": "scripts-024", "tags": ["script:kannada", "aadhaar", "not_detect"], "text": "aadhaar ೪೯೮೭ ೧೨೩೪ ೫೬೭೮", "expect": []}
+{"id": "scripts-025", "tags": ["script:malayalam", "aadhaar", "detect"], "text": "aadhaar ൪൯൮൭ ൧൨൩൪ ൫൬൭൯", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "൪൯൮൭ ൧൨൩൪ ൫൬൭൯"}]}
+{"id": "scripts-026", "tags": ["script:malayalam", "phone", "detect"], "text": "mobile ൯൮൭൬൫ ൪൩൨൧൦", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "൯൮൭൬൫ ൪൩൨൧൦"}]}
+{"id": "scripts-027", "tags": ["script:malayalam", "aadhaar", "not_detect"], "text": "aadhaar ൪൯൮൭ ൧൨൩൪ ൫൬൭൮", "expect": []}
+{"id": "scripts-028", "tags": ["script:fullwidth", "aadhaar", "detect"], "text": "aadhaar ４９８７ １２３４ ５６７９", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "４９８７ １２３４ ５６７９"}]}
+{"id": "scripts-029", "tags": ["script:fullwidth", "phone", "detect"], "text": "mobile ９８７６５ ４３２１０", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "９８７６５ ４３２１０"}]}
+{"id": "scripts-030", "tags": ["script:fullwidth", "aadhaar", "not_detect"], "text": "aadhaar ４９８７ １２３４ ５６７８", "expect": []}
+{"id": "scripts-031", "tags": ["emoji", "mixed_script", "phone", "detect"], "text": "😀👍🏽 मेरा नंबर ९८७६५ ४३२१० है 🙏", "expect": [{"entity": "PHONE", "start": 14, "end": 25, "value": "९८७६५ ४३२१०"}]}
+{"id": "scripts-032", "tags": ["emoji", "aadhaar", "detect"], "text": "🙏🏼 aadhaar 🆔 2345 6789 0124 ✅", "expect": [{"entity": "AADHAAR", "start": 13, "end": 27, "value": "2345 6789 0124"}]}
+{"id": "scripts-033", "tags": ["emoji", "email", "detect"], "text": "📧 ramesh.kumar@example.com 😊", "expect": [{"entity": "EMAIL", "start": 2, "end": 26, "value": "ramesh.kumar@example.com"}]}
+{"id": "scripts-034", "tags": ["mixed_script", "pan", "detect"], "text": "मेरा पैन ABCPE1234F है और जीएसटी 27AAPFU0939F1ZV", "expect": [{"entity": "PAN", "start": 9, "end": 19, "value": "ABCPE1234F"}, {"entity": "GSTIN", "start": 33, "end": 48, "value": "27AAPFU0939F1ZV"}]}
+{"id": "scripts-035", "tags": ["mixed_script", "aadhaar", "detect"], "text": "আমার আধার ৪৯৮৭ ১২৩৪ ৫৬৭৯", "expect": [{"entity": "AADHAAR", "start": 10, "end": 24, "value": "৪৯৮৭ ১২৩৪ ৫৬৭৯"}]}
+{"id": "scripts-036", "tags": ["mixed_script", "phone", "detect"], "text": "என் எண் ௯௮௭௬௫௪௩௨௧௦", "expect": [{"entity": "PHONE", "start": 8, "end": 18, "value": "௯௮௭௬௫௪௩௨௧௦"}]}
+{"id": "scripts-037", "tags": ["mixed_script", "card", "detect"], "text": "కార్డ్ 4111 1111 1111 1111 ఉంది", "expect": [{"entity": "CARD", "start": 7, "end": 26, "value": "4111 1111 1111 1111"}]}
+{"id": "scripts-038", "tags": ["mixed_script", "upi", "detect"], "text": "UPI से ramesh.k@okaxis पर भेजो", "expect": [{"entity": "UPI", "start": 7, "end": 22, "value": "ramesh.k@okaxis"}]}
+{"id": "scripts-039", "tags": ["mixed_script", "near_miss", "not_detect"], "text": "मेरा ऑर्डर १२३४५६ आ गया", "expect": []}
+{"id": "scripts-040", "tags": ["zero_width", "phone", "detect"], "text": "फोन 98765​43210", "expect": [{"entity": "PHONE", "start": 4, "end": 15, "value": "98765​43210"}]}
+{"id": "scripts-041", "tags": ["zero_width", "aadhaar", "detect"], "text": "aadhaar 2345​ 6789 ​0124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 24, "value": "2345​ 6789 ​0124"}]}
+{"id": "scripts-042", "tags": ["zero_width", "not_detect"], "text": "नम​स्ते क्‍ष 2024", "expect": []}
+{"id": "scripts-043", "tags": ["spaces", "phone", "detect"], "text": "mob 98765 43210", "expect": [{"entity": "PHONE", "start": 4, "end": 15, "value": "98765 43210"}]}
+{"id": "scripts-044", "tags": ["spaces", "aadhaar", "detect"], "text": "aadhaar 2345 6789 0124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345 6789 0124"}]}

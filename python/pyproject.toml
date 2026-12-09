@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "indicmask"
+dynamic = ["version"]
+description = "Find and mask Indian personal data in text: Hindi, Hinglish, Indic digits and spoken numbers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "indicmask contributors" }]
+keywords = ["pii", "privacy", "redaction", "india", "aadhaar", "hindi", "hinglish"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: Text Processing",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/gurusharankumarram1/indicmask"
+Documentation = "https://gurusharankumarram1.github.io/indicmask/"
+Source = "https://github.com/gurusharankumarram1/indicmask"
+Issues = "https://github.com/gurusharankumarram1/indicmask/issues"
+Changelog = "https://github.com/gurusharankumarram1/indicmask/blob/main/CHANGELOG.md"
+
+[project.scripts]
+indicmask = "indicmask.cli:main"
+
+[tool.hatch.version]
+path = "src/indicmask/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/indicmask"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/indicmask", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["tests", "../scripts"]
+addopts = ["--strict-markers", "--strict-config", "-ra", "-p", "no:cacheprovider"]
+xfail_strict = true
+filterwarnings = ["error"]
+markers = ["slow: long-running tests left out of the quick loop"]
+
+[tool.coverage.run]
+branch = true
+source = ["indicmask"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+mypy_path = ["src", "tests", "../scripts"]
+explicit_package_bases = true

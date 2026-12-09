@@ -1,0 +1,70 @@
+{"id": "profiles-001", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "mob 9 8 7 6 5 4 3 2 1 0", "expect": []}
+{"id": "profiles-002", "tags": ["profile:balanced", "evasion", "phone", "detect"], "options": {"profile": "balanced"}, "text": "mob 9 8 7 6 5 4 3 2 1 0", "expect": [{"entity": "PHONE", "start": 4, "end": 23, "value": "9 8 7 6 5 4 3 2 1 0"}]}
+{"id": "profiles-003", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "mob 9 8 7 6 5 4 3 2 1 0", "expect": [{"entity": "PHONE", "start": 4, "end": 23, "value": "9 8 7 6 5 4 3 2 1 0"}]}
+{"id": "profiles-004", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "mob 98765.43210", "expect": []}
+{"id": "profiles-005", "tags": ["profile:balanced", "evasion", "phone", "detect"], "options": {"profile": "balanced"}, "text": "mob 98765.43210", "expect": [{"entity": "PHONE", "start": 4, "end": 15, "value": "98765.43210"}]}
+{"id": "profiles-006", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "mob 98765.43210", "expect": [{"entity": "PHONE", "start": 4, "end": 15, "value": "98765.43210"}]}
+{"id": "profiles-007", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "98765/43210", "expect": []}
+{"id": "profiles-008", "tags": ["profile:balanced", "evasion", "phone", "detect"], "options": {"profile": "balanced"}, "text": "98765/43210", "expect": [{"entity": "PHONE", "start": 0, "end": 11, "value": "98765/43210"}]}
+{"id": "profiles-009", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "98765/43210", "expect": [{"entity": "PHONE", "start": 0, "end": 11, "value": "98765/43210"}]}
+{"id": "profiles-010", "tags": ["profile:strict", "evasion", "aadhaar", "not_detect"], "options": {"profile": "strict"}, "text": "aadhaar 2345.6789.0124", "expect": []}
+{"id": "profiles-011", "tags": ["profile:balanced", "evasion", "aadhaar", "detect"], "options": {"profile": "balanced"}, "text": "aadhaar 2345.6789.0124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345.6789.0124"}]}
+{"id": "profiles-012", "tags": ["profile:paranoid", "evasion", "aadhaar", "detect"], "options": {"profile": "paranoid"}, "text": "aadhaar 2345.6789.0124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345.6789.0124"}]}
+{"id": "profiles-013", "tags": ["profile:strict", "evasion", "aadhaar", "not_detect"], "options": {"profile": "strict"}, "text": "2345_6789_0124", "expect": []}
+{"id": "profiles-014", "tags": ["profile:balanced", "evasion", "aadhaar", "detect"], "options": {"profile": "balanced"}, "text": "2345_6789_0124", "expect": [{"entity": "AADHAAR", "start": 0, "end": 14, "value": "2345_6789_0124"}]}
+{"id": "profiles-015", "tags": ["profile:paranoid", "evasion", "aadhaar", "detect"], "options": {"profile": "paranoid"}, "text": "2345_6789_0124", "expect": [{"entity": "AADHAAR", "start": 0, "end": 14, "value": "2345_6789_0124"}]}
+{"id": "profiles-016", "tags": ["profile:strict", "evasion", "aadhaar", "not_detect"], "options": {"profile": "strict"}, "text": "aadhaar 2 3 4 5 6 7 8 9 0 1 2 4", "expect": []}
+{"id": "profiles-017", "tags": ["profile:balanced", "evasion", "aadhaar", "detect"], "options": {"profile": "balanced"}, "text": "aadhaar 2 3 4 5 6 7 8 9 0 1 2 4", "expect": [{"entity": "AADHAAR", "start": 8, "end": 31, "value": "2 3 4 5 6 7 8 9 0 1 2 4"}]}
+{"id": "profiles-018", "tags": ["profile:paranoid", "evasion", "aadhaar", "detect"], "options": {"profile": "paranoid"}, "text": "aadhaar 2 3 4 5 6 7 8 9 0 1 2 4", "expect": [{"entity": "AADHAAR", "start": 8, "end": 31, "value": "2 3 4 5 6 7 8 9 0 1 2 4"}]}
+{"id": "profiles-019", "tags": ["profile:strict", "evasion", "card", "not_detect"], "options": {"profile": "strict"}, "text": "card 4111.1111.1111.1111", "expect": []}
+{"id": "profiles-020", "tags": ["profile:balanced", "evasion", "card", "detect"], "options": {"profile": "balanced"}, "text": "card 4111.1111.1111.1111", "expect": [{"entity": "CARD", "start": 5, "end": 24, "value": "4111.1111.1111.1111"}]}
+{"id": "profiles-021", "tags": ["profile:paranoid", "evasion", "card", "detect"], "options": {"profile": "paranoid"}, "text": "card 4111.1111.1111.1111", "expect": [{"entity": "CARD", "start": 5, "end": 24, "value": "4111.1111.1111.1111"}]}
+{"id": "profiles-022", "tags": ["profile:strict", "evasion", "pincode", "not_detect"], "options": {"profile": "strict"}, "text": "pincode 5 6 0 0 0 1", "expect": []}
+{"id": "profiles-023", "tags": ["profile:balanced", "evasion", "pincode", "detect"], "options": {"profile": "balanced"}, "text": "pincode 5 6 0 0 0 1", "expect": [{"entity": "PINCODE", "start": 8, "end": 19, "value": "5 6 0 0 0 1"}]}
+{"id": "profiles-024", "tags": ["profile:paranoid", "evasion", "pincode", "detect"], "options": {"profile": "paranoid"}, "text": "pincode 5 6 0 0 0 1", "expect": [{"entity": "PINCODE", "start": 8, "end": 19, "value": "5 6 0 0 0 1"}]}
+{"id": "profiles-025", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "mob 98-76-54-32-10", "expect": []}
+{"id": "profiles-026", "tags": ["profile:balanced", "evasion", "phone", "not_detect"], "options": {"profile": "balanced"}, "text": "mob 98-76-54-32-10", "expect": []}
+{"id": "profiles-027", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "mob 98-76-54-32-10", "expect": [{"entity": "PHONE", "start": 4, "end": 18, "value": "98-76-54-32-10"}]}
+{"id": "profiles-028", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "98765--43210", "expect": []}
+{"id": "profiles-029", "tags": ["profile:balanced", "evasion", "phone", "not_detect"], "options": {"profile": "balanced"}, "text": "98765--43210", "expect": []}
+{"id": "profiles-030", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "98765--43210", "expect": [{"entity": "PHONE", "start": 0, "end": 12, "value": "98765--43210"}]}
+{"id": "profiles-031", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "phone 9*8*7*6*5*4*3*2*1*0", "expect": []}
+{"id": "profiles-032", "tags": ["profile:balanced", "evasion", "phone", "not_detect"], "options": {"profile": "balanced"}, "text": "phone 9*8*7*6*5*4*3*2*1*0", "expect": []}
+{"id": "profiles-033", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "phone 9*8*7*6*5*4*3*2*1*0", "expect": [{"entity": "PHONE", "start": 6, "end": 25, "value": "9*8*7*6*5*4*3*2*1*0"}]}
+{"id": "profiles-034", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "call 98765 432lO", "expect": []}
+{"id": "profiles-035", "tags": ["profile:balanced", "evasion", "phone", "not_detect"], "options": {"profile": "balanced"}, "text": "call 98765 432lO", "expect": []}
+{"id": "profiles-036", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "call 98765 432lO", "expect": [{"entity": "PHONE", "start": 5, "end": 16, "value": "98765 432lO"}]}
+{"id": "profiles-037", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "98 76 54 32 10", "expect": []}
+{"id": "profiles-038", "tags": ["profile:balanced", "evasion", "phone", "not_detect"], "options": {"profile": "balanced"}, "text": "98 76 54 32 10", "expect": []}
+{"id": "profiles-039", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "98 76 54 32 10", "expect": [{"entity": "PHONE", "start": 0, "end": 14, "value": "98 76 54 32 10"}]}
+{"id": "profiles-040", "tags": ["profile:strict", "evasion", "aadhaar", "not_detect"], "options": {"profile": "strict"}, "text": "aadhaar 2345 67B9 O124", "expect": []}
+{"id": "profiles-041", "tags": ["profile:balanced", "evasion", "aadhaar", "not_detect"], "options": {"profile": "balanced"}, "text": "aadhaar 2345 67B9 O124", "expect": []}
+{"id": "profiles-042", "tags": ["profile:paranoid", "evasion", "aadhaar", "detect"], "options": {"profile": "paranoid"}, "text": "aadhaar 2345 67B9 O124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345 67B9 O124"}]}
+{"id": "profiles-043", "tags": ["profile:strict", "evasion", "aadhaar", "not_detect"], "options": {"profile": "strict"}, "text": "uid 23-45-67-89-01-24", "expect": []}
+{"id": "profiles-044", "tags": ["profile:balanced", "evasion", "aadhaar", "not_detect"], "options": {"profile": "balanced"}, "text": "uid 23-45-67-89-01-24", "expect": []}
+{"id": "profiles-045", "tags": ["profile:paranoid", "evasion", "aadhaar", "detect"], "options": {"profile": "paranoid"}, "text": "uid 23-45-67-89-01-24", "expect": [{"entity": "AADHAAR", "start": 4, "end": 21, "value": "23-45-67-89-01-24"}]}
+{"id": "profiles-046", "tags": ["profile:strict", "evasion", "card", "not_detect"], "options": {"profile": "strict"}, "text": "card 4111*1111*1111*1111", "expect": []}
+{"id": "profiles-047", "tags": ["profile:balanced", "evasion", "card", "not_detect"], "options": {"profile": "balanced"}, "text": "card 4111*1111*1111*1111", "expect": []}
+{"id": "profiles-048", "tags": ["profile:paranoid", "evasion", "card", "detect"], "options": {"profile": "paranoid"}, "text": "card 4111*1111*1111*1111", "expect": [{"entity": "CARD", "start": 5, "end": 24, "value": "4111*1111*1111*1111"}]}
+{"id": "profiles-049", "tags": ["profile:strict", "evasion", "phone", "not_detect"], "options": {"profile": "strict"}, "text": "Bill: 98765 4321O", "expect": []}
+{"id": "profiles-050", "tags": ["profile:balanced", "evasion", "phone", "not_detect"], "options": {"profile": "balanced"}, "text": "Bill: 98765 4321O", "expect": []}
+{"id": "profiles-051", "tags": ["profile:paranoid", "evasion", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "Bill: 98765 4321O", "expect": [{"entity": "PHONE", "start": 6, "end": 17, "value": "98765 4321O"}]}
+{"id": "profiles-052", "tags": ["profile:strict", "detect"], "options": {"profile": "strict"}, "text": "mob 98765 43210", "expect": [{"entity": "PHONE", "start": 4, "end": 15, "value": "98765 43210"}]}
+{"id": "profiles-053", "tags": ["profile:strict", "detect"], "options": {"profile": "strict"}, "text": "aadhaar 2345-6789-0124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345-6789-0124"}]}
+{"id": "profiles-054", "tags": ["profile:strict", "detect"], "options": {"profile": "strict"}, "text": "ABCPE1234F / ramesh.kumar@example.com", "expect": [{"entity": "PAN", "start": 0, "end": 10, "value": "ABCPE1234F"}, {"entity": "EMAIL", "start": 13, "end": 37, "value": "ramesh.kumar@example.com"}]}
+{"id": "profiles-055", "tags": ["profile:strict", "detect"], "options": {"profile": "strict"}, "text": "aadhaar ४९८७ १२३४ ५६७९", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "४९८७ १२३४ ५६७९"}]}
+{"id": "profiles-056", "tags": ["profile:strict", "detect"], "options": {"profile": "strict"}, "text": "card 4111 1111 1111 1111", "expect": [{"entity": "CARD", "start": 5, "end": 24, "value": "4111 1111 1111 1111"}]}
+{"id": "profiles-057", "tags": ["profile:balanced", "near_miss", "not_detect"], "options": {"profile": "balanced"}, "text": "12.05.1990 tak", "expect": []}
+{"id": "profiles-058", "tags": ["profile:paranoid", "near_miss", "not_detect"], "options": {"profile": "paranoid"}, "text": "12.05.1990 tak", "expect": []}
+{"id": "profiles-059", "tags": ["profile:balanced", "near_miss", "not_detect"], "options": {"profile": "balanced"}, "text": "203.192.168.100", "expect": []}
+{"id": "profiles-060", "tags": ["profile:paranoid", "near_miss", "not_detect"], "options": {"profile": "paranoid"}, "text": "203.192.168.100", "expect": []}
+{"id": "profiles-061", "tags": ["profile:balanced", "near_miss", "not_detect"], "options": {"profile": "balanced"}, "text": "v 1 2 3 4 5 6 7", "expect": []}
+{"id": "profiles-062", "tags": ["profile:paranoid", "near_miss", "not_detect"], "options": {"profile": "paranoid"}, "text": "v 1 2 3 4 5 6 7", "expect": []}
+{"id": "profiles-063", "tags": ["profile:balanced", "near_miss", "not_detect"], "options": {"profile": "balanced"}, "text": "SOS BOSS Bill", "expect": []}
+{"id": "profiles-064", "tags": ["profile:paranoid", "near_miss", "not_detect"], "options": {"profile": "paranoid"}, "text": "SOS BOSS Bill", "expect": []}
+{"id": "profiles-065", "tags": ["profile:balanced", "phone", "detect"], "options": {"profile": "balanced"}, "text": "98765 43210, 98765 43211 aur", "expect": [{"entity": "PHONE", "start": 0, "end": 11, "value": "98765 43210"}, {"entity": "PHONE", "start": 13, "end": 24, "value": "98765 43211"}]}
+{"id": "profiles-066", "tags": ["profile:paranoid", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "98765 43210, 98765 43211 aur", "expect": [{"entity": "PHONE", "start": 0, "end": 11, "value": "98765 43210"}, {"entity": "PHONE", "start": 13, "end": 24, "value": "98765 43211"}]}
+{"id": "profiles-067", "tags": ["profile:balanced", "near_miss", "not_detect"], "options": {"profile": "balanced"}, "text": "20240512_103045", "expect": []}
+{"id": "profiles-068", "tags": ["profile:paranoid", "near_miss", "not_detect"], "options": {"profile": "paranoid"}, "text": "20240512_103045", "expect": []}
+{"id": "profiles-069", "tags": ["profile:balanced", "near_miss", "not_detect"], "options": {"profile": "balanced"}, "text": "IOI 101", "expect": []}
+{"id": "profiles-070", "tags": ["profile:paranoid", "near_miss", "not_detect"], "options": {"profile": "paranoid"}, "text": "IOI 101", "expect": []}

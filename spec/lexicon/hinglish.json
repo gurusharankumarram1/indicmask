@@ -1,0 +1,166 @@
+{
+  "$schema": "../lexicon.schema.json",
+  "language": "hinglish",
+  "review": "approved",
+  "context": {
+    "AADHAAR": [
+      "aadhar card",
+      "adhar card",
+      "aadhar number",
+      "aadhar no",
+      "aadhaar ka number"
+    ],
+    "AADHAAR_VID": [
+      "virtual aadhaar",
+      "aadhaar ki vid"
+    ],
+    "PAN": [
+      "pan card no",
+      "pan card number",
+      "pan ka number"
+    ],
+    "GSTIN": [
+      "gst ka number"
+    ],
+    "PHONE": [
+      "mera number",
+      "mobile no",
+      "phone no",
+      "mob no",
+      "nambar",
+      "fone",
+      "contact number",
+      "whatsapp number",
+      "number pe call",
+      "phone karo",
+      "call karo"
+    ],
+    "EMAIL": [
+      "mail id",
+      "email address",
+      "email pe"
+    ],
+    "UPI": [
+      "upi se",
+      "upi pe",
+      "google pay",
+      "gpay number",
+      "phone pe",
+      "paytm pe"
+    ],
+    "CARD": [
+      "card ka number",
+      "atm card"
+    ],
+    "IFSC": [
+      "bank ka ifsc",
+      "ifsc kod"
+    ],
+    "BANK_ACCOUNT": [
+      "khata",
+      "khata number",
+      "khata sankhya",
+      "account ka number",
+      "acc no"
+    ],
+    "VEHICLE": [
+      "gaadi",
+      "gadi",
+      "gaadi number",
+      "gadi no",
+      "gaadi ka number"
+    ],
+    "DRIVING_LICENCE": [
+      "licence number",
+      "license number",
+      "dl number"
+    ],
+    "VOTER_ID": [
+      "matdata",
+      "voter card",
+      "chunav card"
+    ],
+    "PASSPORT": [
+      "passport ka number"
+    ],
+    "ABHA": [
+      "abha card",
+      "health card"
+    ],
+    "PINCODE": [
+      "pin kod",
+      "pincode number"
+    ],
+    "DOB": [
+      "janam",
+      "janm",
+      "janam tithi",
+      "janamtithi",
+      "janm tithi",
+      "janamdin",
+      "paidaish"
+    ]
+  },
+  "honorifics": [],
+  "name_cues": {
+    "self_intro": [
+      "mera naam",
+      "mera nam",
+      "mera naam hai",
+      "mera name"
+    ],
+    "form_fields": []
+  },
+  "stopwords": [
+    "aur",
+    "bol",
+    "h",
+    "hai",
+    "hain",
+    "hoon",
+    "hu",
+    "hun",
+    "ji",
+    "ka",
+    "ke",
+    "ki",
+    "ko",
+    "mai",
+    "main",
+    "mera",
+    "meri",
+    "ne",
+    "raha",
+    "rahi",
+    "se",
+    "tha",
+    "thi",
+    "aaj",
+    "kal",
+    "abhi",
+    "nahi",
+    "nahin",
+    "bhi",
+    "to",
+    "yahan",
+    "wahan",
+    "aaya",
+    "aayi",
+    "aaye",
+    "gaya",
+    "gayi",
+    "bola",
+    "boli",
+    "bhai",
+    "bhaiya",
+    "didi",
+    "sahab",
+    "saab",
+    "sir",
+    "madam",
+    "please",
+    "pls"
+  ],
+  "non_names": [],
+  "business_words": []
+}

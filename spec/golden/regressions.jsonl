@@ -1,0 +1,10 @@
+{"id": "regressions-001", "tags": ["regression", "profile:balanced", "not_detect"], "text": "0.1.2.3.4.5.6.7.8.9.0.1.2.3.4.5.6.7.8.9", "expect": []}
+{"id": "regressions-002", "tags": ["regression", "profile:paranoid", "not_detect"], "options": {"profile": "paranoid"}, "text": "0-1-2-3-4-5-6-7-8-9-0-1-2-3-4-5-6-7-8-9", "expect": []}
+{"id": "regressions-003", "tags": ["regression", "profile:paranoid", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "call 98765 432lO", "expect": [{"entity": "PHONE", "start": 5, "end": 16, "value": "98765 432lO"}]}
+{"id": "regressions-004", "tags": ["regression", "dob", "detect"], "text": "dob 12 May 1990, 12 May x", "expect": [{"entity": "DOB", "start": 4, "end": 15, "value": "12 May 1990"}]}
+{"id": "regressions-005", "tags": ["regression", "context", "bank_account", "detect"], "text": "{\"mobile_no\": \"9876543210\", \"account_number\": \"123456789012\"}", "expect": [{"entity": "PHONE", "start": 15, "end": 25, "value": "9876543210"}, {"entity": "BANK_ACCOUNT", "start": 47, "end": 59, "value": "123456789012"}]}
+{"id": "regressions-006", "tags": ["regression", "aadhaar", "near_miss", "not_detect"], "text": "VID 9876 5432 1012 3458 bhejo", "expect": []}
+{"id": "regressions-007", "tags": ["regression", "aadhaar", "near_miss", "not_detect"], "text": "ref 1111 2345 6789 0124", "expect": []}
+{"id": "regressions-008", "tags": ["regression", "aadhaar", "detect"], "text": "call 9876543210 2345 6789 0124", "expect": [{"entity": "PHONE", "start": 5, "end": 15, "value": "9876543210"}, {"entity": "AADHAAR", "start": 16, "end": 30, "value": "2345 6789 0124"}]}
+{"id": "regressions-009", "tags": ["regression", "upi", "phone", "detect"], "text": "Call karna, payment 9876543210@ybl pe bhejo", "expect": [{"entity": "UPI", "start": 20, "end": 34, "value": "9876543210@ybl"}]}
+{"id": "regressions-010", "tags": ["regression", "email", "phone", "detect"], "text": "Please call or write to 9123456789@example.com today", "expect": [{"entity": "EMAIL", "start": 24, "end": 46, "value": "9123456789@example.com"}]}
