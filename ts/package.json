@@ -1,0 +1,62 @@
+{
+  "name": "indicmask",
+  "version": "0.1.0",
+  "description": "Find and mask Indian personal data in text: Hindi, Hinglish, Indic digits and spoken numbers. Runs in the browser and Node.js.",
+  "license": "Apache-2.0",
+  "homepage": "https://gurusharankumarram1.github.io/indicmask/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gurusharankumarram1/indicmask.git",
+    "directory": "ts"
+  },
+  "bugs": {
+    "url": "https://github.com/gurusharankumarram1/indicmask/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "pii",
+    "privacy",
+    "redaction",
+    "india",
+    "aadhaar",
+    "hindi",
+    "hinglish"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.src.json",
+    "lint": "eslint --max-warnings 0 .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.6",
+    "@vitest/coverage-v8": "5.1.1",
+    "eslint": "10.15.0",
+    "fast-check": "4.11.0",
+    "prettier": "3.10.1",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.1"
+  }
+}

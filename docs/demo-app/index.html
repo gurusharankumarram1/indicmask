@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>indicmask demo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="demo.css" />
+    <script type="module" src="demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>indicmask demo</h1>
+      <p>
+        Finds and masks Indian personal data entirely in your browser. Nothing is sent anywhere and
+        nothing is stored. The samples use synthetic data.
+        <a href="../">Back to the documentation</a>
+      </p>
+    </header>
+    <main>
+      <section aria-labelledby="input-heading">
+        <h2 id="input-heading">Text</h2>
+        <div class="samples" role="group" aria-label="Samples">
+          <button type="button" data-sample="hinglish">Hinglish chat</button>
+          <button type="button" data-sample="hindi">Hindi</button>
+          <button type="button" data-sample="log">App log</button>
+          <button type="button" data-sample="kyc">KYC form</button>
+          <button type="button" data-sample="spoken">Spoken numbers</button>
+          <button type="button" data-sample="clean">No personal data</button>
+        </div>
+        <label for="input" class="visually-hidden">Text to analyze</label>
+        <textarea
+          id="input"
+          rows="8"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+        ></textarea>
+        <label for="strategy">Masking strategy</label>
+        <select id="strategy">
+          <option value="redact">redact</option>
+          <option value="partial">partial</option>
+          <option value="pseudonym">pseudonym</option>
+          <option value="hash">hash</option>
+          <option value="fake">fake</option>
+        </select>
+      </section>
+      <section aria-labelledby="findings-heading">
+        <h2 id="findings-heading">Findings</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Entity</th>
+              <th scope="col">Partial preview</th>
+              <th scope="col">Score</th>
+            </tr>
+          </thead>
+          <tbody id="findings"></tbody>
+        </table>
+        <p id="summary" aria-live="polite">Loading…</p>
+      </section>
+      <section aria-labelledby="output-heading">
+        <h2 id="output-heading">Masked text</h2>
+        <pre id="output"></pre>
+      </section>
+    </main>
+    <footer>
+      <p id="version"></p>
+    </footer>
+  </body>
+</html>

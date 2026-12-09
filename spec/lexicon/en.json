@@ -1,0 +1,272 @@
+{
+  "$schema": "../lexicon.schema.json",
+  "language": "en",
+  "review": "approved",
+  "context": {
+    "AADHAAR": [
+      "aadhaar",
+      "aadhar",
+      "adhaar",
+      "adhar",
+      "uid",
+      "uidai",
+      "aadhaar card",
+      "aadhaar no",
+      "aadhaar number"
+    ],
+    "AADHAAR_VID": [
+      "vid",
+      "virtual id",
+      "aadhaar vid",
+      "virtual id number"
+    ],
+    "PAN": [
+      "pan",
+      "pan card",
+      "pan no",
+      "pan number",
+      "permanent account number"
+    ],
+    "GSTIN": [
+      "gst",
+      "gstin",
+      "gst no",
+      "gst number",
+      "gstin no"
+    ],
+    "PHONE": [
+      "mobile",
+      "mob",
+      "phone",
+      "ph",
+      "call",
+      "contact",
+      "whatsapp",
+      "cell",
+      "tel",
+      "telephone",
+      "sms",
+      "mo",
+      "phn",
+      "whatsap",
+      "watsapp",
+      "watsap"
+    ],
+    "EMAIL": [
+      "email",
+      "e-mail",
+      "mail",
+      "email id"
+    ],
+    "UPI": [
+      "upi",
+      "vpa",
+      "upi id",
+      "gpay",
+      "phonepe",
+      "paytm",
+      "bhim"
+    ],
+    "CARD": [
+      "card",
+      "credit card",
+      "debit card",
+      "card no",
+      "card number",
+      "visa",
+      "rupay",
+      "mastercard"
+    ],
+    "IFSC": [
+      "ifsc",
+      "ifsc code",
+      "branch code"
+    ],
+    "BANK_ACCOUNT": [
+      "account",
+      "a/c",
+      "acct",
+      "account no",
+      "account number",
+      "bank account",
+      "savings account",
+      "ac no"
+    ],
+    "VEHICLE": [
+      "vehicle",
+      "vehicle no",
+      "vehicle number",
+      "registration",
+      "reg no",
+      "rc",
+      "car",
+      "bike",
+      "scooty",
+      "scooter"
+    ],
+    "DRIVING_LICENCE": [
+      "driving licence",
+      "driving license",
+      "dl",
+      "dl no",
+      "licence",
+      "license"
+    ],
+    "VOTER_ID": [
+      "voter",
+      "voter id",
+      "epic no",
+      "election card"
+    ],
+    "PASSPORT": [
+      "passport",
+      "passport no",
+      "passport number"
+    ],
+    "ABHA": [
+      "abha",
+      "abha number",
+      "abha no",
+      "health id",
+      "health account"
+    ],
+    "PINCODE": [
+      "pin",
+      "pincode",
+      "pin code",
+      "postal code",
+      "postcode",
+      "zip",
+      "zip code"
+    ],
+    "DOB": [
+      "dob",
+      "d.o.b",
+      "date of birth",
+      "birth date",
+      "birthdate",
+      "born",
+      "birthday"
+    ]
+  },
+  "honorifics": [
+    "Mr",
+    "Mrs",
+    "Ms",
+    "Dr",
+    "Shri",
+    "Smt",
+    "Sri",
+    "Kumari",
+    "Shree",
+    "Shrimati",
+    "Shriman",
+    "Sushri",
+    "Er",
+    "Prof",
+    "Miss"
+  ],
+  "name_cues": {
+    "self_intro": [
+      "my name is",
+      "myself"
+    ],
+    "form_fields": [
+      "name:",
+      "full name:",
+      "customer name:",
+      "father's name:",
+      "father name:",
+      "mother's name:",
+      "mother name:",
+      "husband's name:",
+      "wife's name:",
+      "wife name:",
+      "spouse name:",
+      "guardian name:",
+      "nominee name:",
+      "applicant name:",
+      "account holder name:",
+      "patient name:"
+    ]
+  },
+  "stopwords": [
+    "a",
+    "am",
+    "an",
+    "and",
+    "at",
+    "for",
+    "from",
+    "here",
+    "i",
+    "in",
+    "is",
+    "my",
+    "of",
+    "on",
+    "speaking",
+    "the",
+    "this",
+    "to",
+    "with",
+    "bhai",
+    "bhaiya",
+    "didi",
+    "sahab",
+    "saab",
+    "sir",
+    "madam",
+    "please",
+    "pls"
+  ],
+  "non_names": [
+    "lanka",
+    "lankan",
+    "word",
+    "excel",
+    "office",
+    "outlook",
+    "teams",
+    "today",
+    "yesterday",
+    "tomorrow",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+  ],
+  "business_words": [
+    "traders",
+    "enterprises",
+    "store",
+    "stores",
+    "medical",
+    "medicals",
+    "hospital",
+    "clinic",
+    "jewellers",
+    "motors",
+    "agency",
+    "industries",
+    "mandir",
+    "temple",
+    "masjid",
+    "mosque",
+    "church",
+    "gurudwara",
+    "gurdwara",
+    "dargah",
+    "colony",
+    "road",
+    "marg",
+    "school",
+    "college",
+    "bank",
+    "ltd",
+    "pvt"
+  ]
+}

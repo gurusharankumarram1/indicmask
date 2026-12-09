@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="uses-light-title uses-light-desc">
+  <title id="uses-light-title">Where indicmask fits</title>
+  <desc id="uses-light-desc">Text from application logs, chats and call transcripts, prompts to AI models, records and exports, repositories and CI, and browser apps goes through indicmask, which normalizes, detects, validates, scores and resolves findings. The Aadhaar number 2345 6789 0124 then becomes [AADHAAR] with redact, XXXX XXXX 0124 with partial, &lt;AADHAAR_1&gt; with pseudonym, AADHAAR_9b5b4c2830bf with hash and 6077 0781 6999 with fake.</desc>
+  <defs>
+    <marker id="uses-light-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrow" d="M0 0L10 5L0 10z"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; }
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; }
+    .text { fill: #1f2328; }
+    .muted { fill: #59636e; }
+    .head { fill: #59636e; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; }
+    .title { fill: #1f2328; font-size: 15px; font-weight: 600; }
+    .sub { fill: #59636e; font-size: 12px; }
+    .core { fill: #f5f6fc; stroke: #3949ab; stroke-width: 1.5; }
+    .step { fill: #ffffff; stroke: #d0d7de; }
+    .step-title { fill: #1f2328; font-size: 14px; font-weight: 600; }
+    .strategy { fill: #3949ab; font-size: 14px; font-weight: 700; }
+    .output { fill: #1a7f37; font-size: 14px; }
+    .flow { stroke: #8c959f; stroke-width: 1.5; }
+    .arrow { fill: #8c959f; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="399" rx="12"/>
+  <text class="sans head" x="148" y="38" text-anchor="middle">WHERE TEXT COMES FROM</text>
+  <text class="sans head" x="480" y="38" text-anchor="middle">WHAT INDICMASK DOES</text>
+  <text class="sans head" x="812" y="38" text-anchor="middle">MASKING STRATEGIES</text>
+  <g class="sans" text-anchor="middle">
+    <rect class="panel" x="32" y="56" width="232" height="46" rx="10"/>
+    <text class="title" x="148" y="76">Application logs</text>
+    <text class="sub" x="148" y="93">logging filter · indicmask mask</text>
+    <rect class="panel" x="32" y="112" width="232" height="46" rx="10"/>
+    <text class="title" x="148" y="132">Chats and call transcripts</text>
+    <text class="sub" x="148" y="149">Hinglish · numbers as words</text>
+    <rect class="panel" x="32" y="168" width="232" height="46" rx="10"/>
+    <text class="title" x="148" y="188">Prompts to AI models</text>
+    <text class="sub" x="148" y="205">placeholders · streamed answers</text>
+    <rect class="panel" x="32" y="224" width="232" height="46" rx="10"/>
+    <text class="title" x="148" y="244">Records and exports</text>
+    <text class="sub" x="148" y="261">per-field and per-entity rules</text>
+    <rect class="panel" x="32" y="280" width="232" height="46" rx="10"/>
+    <text class="title" x="148" y="300">Repositories and CI</text>
+    <text class="sub" x="148" y="317">scan · SARIF · pre-commit hook</text>
+    <rect class="panel" x="32" y="336" width="232" height="46" rx="10"/>
+    <text class="title" x="148" y="356">Browser apps</text>
+    <text class="sub" x="148" y="373">TypeScript, runs in the page</text>
+  </g>
+  <line class="flow" x1="268" y1="79" x2="324" y2="79" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="268" y1="135" x2="324" y2="135" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="268" y1="191" x2="324" y2="191" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="268" y1="247" x2="324" y2="247" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="268" y1="303" x2="324" y2="303" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="268" y1="359" x2="324" y2="359" marker-end="url(#uses-light-arrow)"/>
+  <rect class="core" x="330" y="56" width="300" height="326" rx="14"/>
+  <g transform="translate(414 72) scale(0.375)"><rect width="64" height="64" rx="14" fill="#3949ab"/><circle cx="20" cy="24" r="5" fill="#c5cae9"/><circle cx="32" cy="24" r="5" fill="#c5cae9"/><circle cx="44" cy="24" r="5" fill="#c5cae9"/><rect x="14" y="36" width="36" height="11" rx="5.5" fill="#ffffff"/></g>
+  <text class="sans text" x="446" y="90" font-size="20" font-weight="700">indicmask</text>
+  <g class="sans">
+    <rect class="step" x="346" y="108" width="268" height="44" rx="8"/>
+    <text class="step-title" x="362" y="127" xml:space="preserve">1  Normalize</text>
+    <text class="sub" x="362" y="144">Indic digits, spacing, zero-width</text>
+    <rect class="step" x="346" y="162" width="268" height="44" rx="8"/>
+    <text class="step-title" x="362" y="181" xml:space="preserve">2  Detect</text>
+    <text class="sub" x="362" y="198">18 entity types, bounded patterns</text>
+    <rect class="step" x="346" y="216" width="268" height="44" rx="8"/>
+    <text class="step-title" x="362" y="235" xml:space="preserve">3  Validate</text>
+    <text class="sub" x="362" y="252">Verhoeff, Luhn, GSTIN, state codes</text>
+    <rect class="step" x="346" y="270" width="268" height="44" rx="8"/>
+    <text class="step-title" x="362" y="289" xml:space="preserve">4  Score</text>
+    <text class="sub" x="362" y="306">context in English, Hindi, Hinglish</text>
+    <rect class="step" x="346" y="324" width="268" height="44" rx="8"/>
+    <text class="step-title" x="362" y="343" xml:space="preserve">5  Resolve</text>
+    <text class="sub" x="362" y="360">no overlaps, exact original offsets</text>
+  </g>
+  <line class="flow" x1="634" y1="84" x2="690" y2="84" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="634" y1="150" x2="690" y2="150" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="634" y1="216" x2="690" y2="216" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="634" y1="282" x2="690" y2="282" marker-end="url(#uses-light-arrow)"/>
+  <line class="flow" x1="634" y1="348" x2="690" y2="348" marker-end="url(#uses-light-arrow)"/>
+  <g>
+    <rect class="panel" x="696" y="56" width="232" height="56" rx="10"/>
+    <text class="mono strategy" x="712" y="78">redact</text>
+    <text class="sans sub" x="912" y="78" text-anchor="end">logs, exports</text>
+    <text class="mono output" x="712" y="100">[AADHAAR]</text>
+    <rect class="panel" x="696" y="122" width="232" height="56" rx="10"/>
+    <text class="mono strategy" x="712" y="144">partial</text>
+    <text class="sans sub" x="912" y="144" text-anchor="end">support screens</text>
+    <text class="mono output" x="712" y="166">XXXX XXXX 0124</text>
+    <rect class="panel" x="696" y="188" width="232" height="56" rx="10"/>
+    <text class="mono strategy" x="712" y="210">pseudonym</text>
+    <text class="sans sub" x="912" y="210" text-anchor="end">reversible</text>
+    <text class="mono output" x="712" y="232">&lt;AADHAAR_1&gt;</text>
+    <rect class="panel" x="696" y="254" width="232" height="56" rx="10"/>
+    <text class="mono strategy" x="712" y="276">hash</text>
+    <text class="sans sub" x="912" y="276" text-anchor="end">join without values</text>
+    <text class="mono output" x="712" y="298">AADHAAR_9b5b4c2830bf</text>
+    <rect class="panel" x="696" y="320" width="232" height="56" rx="10"/>
+    <text class="mono strategy" x="712" y="342">fake</text>
+    <text class="sans sub" x="912" y="342" text-anchor="end">test data</text>
+    <text class="mono output" x="712" y="364">6077 0781 6999</text>
+  </g>
+</svg>

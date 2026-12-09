@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indicmask.invalid/lexicon.schema.json",
+  "title": "indicmask language lexicon",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "language",
+    "review",
+    "context",
+    "honorifics",
+    "name_cues",
+    "stopwords",
+    "non_names",
+    "business_words"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,12}$"
+    },
+    "review": {
+      "enum": [
+        "approved",
+        "pending"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]{0,31}$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "honorifics": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "name_cues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "self_intro",
+        "form_fields"
+      ],
+      "properties": {
+        "self_intro": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "form_fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        }
+      }
+    },
+    "stopwords": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "non_names": {
+      "description": "Words that are never the first word of a name: as the first word after a cue they show that the cue word was not one (\"Sri Lanka\", \"Ms Word\", \"myself Yesterday\"). Later in a name they are kept (\"Mr Ravi Lanka\").",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "business_words": {
+      "description": "Shop, place and institution words that are never surnames: anywhere in a candidate name they show that it names a business (\"Shri Sagar Traders\").",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    }
+  }
+}

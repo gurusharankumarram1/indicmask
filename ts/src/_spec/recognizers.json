@@ -1,0 +1,393 @@
+{
+  "$schema": "./recognizers.schema.json",
+  "defaults": {
+    "threshold": 0.5,
+    "context_boost": 0.35,
+    "context_before": 60,
+    "context_after": 25
+  },
+  "recognizers": [
+    {
+      "id": "aadhaar.default",
+      "entity": "AADHAAR",
+      "pattern": "(?<![A-Za-z0-9])(?<!(?<![0-9])[0-9]{4}[ -])[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}(?![A-Za-z0-9])(?![ -][0-9]{4}(?![0-9]))",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.75,
+      "validator": "aadhaar_verhoeff",
+      "postprocess": null,
+      "context_key": "AADHAAR",
+      "max_len": 14,
+      "requires_context": false
+    },
+    {
+      "id": "aadhaar_vid.default",
+      "entity": "AADHAAR_VID",
+      "pattern": "(?<![A-Za-z0-9])[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.4,
+      "validator": "vid_verhoeff",
+      "postprocess": null,
+      "context_key": "AADHAAR_VID",
+      "max_len": 19,
+      "requires_context": true
+    },
+    {
+      "id": "pan.default",
+      "entity": "PAN",
+      "pattern": "(?<![A-Za-z0-9])[A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z](?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "upper_run",
+      "base_score": 0.8,
+      "validator": "pan_holder_type",
+      "postprocess": null,
+      "context_key": "PAN",
+      "max_len": 10,
+      "requires_context": false
+    },
+    {
+      "id": "gstin.default",
+      "entity": "GSTIN",
+      "pattern": "(?<![A-Za-z0-9])[0-9]{2}[A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z](?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.9,
+      "validator": "gstin_checksum",
+      "postprocess": null,
+      "context_key": "GSTIN",
+      "max_len": 15,
+      "requires_context": false
+    },
+    {
+      "id": "phone.default",
+      "entity": "PHONE",
+      "pattern": "(?<![A-Za-z0-9+])(?:(?:\\+91|91|0)[ -]?)?(?:[6-9][0-9]{4}[ -]?[0-9]{5}|[6-9][0-9]{2}[ -][0-9]{3}[ -][0-9]{4})(?![A-Za-z0-9@])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.7,
+      "validator": "mobile",
+      "postprocess": null,
+      "context_key": "PHONE",
+      "max_len": 16,
+      "requires_context": false
+    },
+    {
+      "id": "email.default",
+      "entity": "EMAIL",
+      "pattern": "(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\\.){1,4}[A-Za-z]{2,24}(?![A-Za-z0-9-])",
+      "flags": [],
+      "group": 0,
+      "trigger": "at_sign",
+      "base_score": 0.9,
+      "validator": null,
+      "postprocess": null,
+      "context_key": "EMAIL",
+      "max_len": 345,
+      "requires_context": false
+    },
+    {
+      "id": "upi.default",
+      "entity": "UPI",
+      "pattern": "(?<![A-Za-z0-9._-])[A-Za-z0-9._-]{2,64}@[A-Za-z]{2,64}(?![A-Za-z0-9@-])(?!\\.[A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "at_sign",
+      "base_score": 0.8,
+      "validator": "upi_handle",
+      "postprocess": null,
+      "context_key": "UPI",
+      "max_len": 129,
+      "requires_context": false
+    },
+    {
+      "id": "card.default",
+      "entity": "CARD",
+      "pattern": "(?<![A-Za-z0-9])[0-9]{4}(?:[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{3}|[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{4}|[ -][0-9]{6}[ -][0-9]{5}|[0-9]{9,15})(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.8,
+      "validator": "luhn",
+      "postprocess": null,
+      "context_key": "CARD",
+      "max_len": 23,
+      "requires_context": false
+    },
+    {
+      "id": "ifsc.default",
+      "entity": "IFSC",
+      "pattern": "(?<![A-Za-z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "upper_run",
+      "base_score": 0.6,
+      "validator": null,
+      "postprocess": null,
+      "context_key": "IFSC",
+      "max_len": 11,
+      "requires_context": false
+    },
+    {
+      "id": "bank_account.default",
+      "entity": "BANK_ACCOUNT",
+      "pattern": "(?<![A-Za-z0-9])[0-9]{9,18}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.2,
+      "validator": null,
+      "postprocess": null,
+      "context_key": "BANK_ACCOUNT",
+      "max_len": 18,
+      "requires_context": true
+    },
+    {
+      "id": "vehicle.default",
+      "entity": "VEHICLE",
+      "pattern": "(?<![A-Za-z0-9])[A-Z]{2}[ -]?[0-9]{1,2}[ -]?[A-Z]{1,3}[ -]?[0-9]{4}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.6,
+      "validator": "vehicle_region",
+      "postprocess": null,
+      "context_key": "VEHICLE",
+      "max_len": 14,
+      "requires_context": false
+    },
+    {
+      "id": "vehicle.bharat",
+      "entity": "VEHICLE",
+      "pattern": "(?<![A-Za-z0-9])[0-9]{2}[ -]?BH[ -]?[0-9]{4}[ -]?[A-Z]{1,2}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.6,
+      "validator": "vehicle_region",
+      "postprocess": null,
+      "context_key": "VEHICLE",
+      "max_len": 13,
+      "requires_context": false
+    },
+    {
+      "id": "driving_licence.default",
+      "entity": "DRIVING_LICENCE",
+      "pattern": "(?<![A-Za-z0-9])[A-Z]{2}[ -]?[0-9]{2}[ -]?(?:19|20)[0-9]{2}[ -]?[0-9]{7}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.5,
+      "validator": "dl_region_year",
+      "postprocess": null,
+      "context_key": "DRIVING_LICENCE",
+      "max_len": 18,
+      "requires_context": false
+    },
+    {
+      "id": "voter_id.default",
+      "entity": "VOTER_ID",
+      "pattern": "(?<![A-Za-z0-9])[A-Z]{3}[0-9]{7}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "upper_run",
+      "base_score": 0.4,
+      "validator": null,
+      "postprocess": null,
+      "context_key": "VOTER_ID",
+      "max_len": 10,
+      "requires_context": true
+    },
+    {
+      "id": "passport.default",
+      "entity": "PASSPORT",
+      "pattern": "(?<![A-Za-z0-9])[A-Z][1-9][0-9]{6}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.3,
+      "validator": null,
+      "postprocess": null,
+      "context_key": "PASSPORT",
+      "max_len": 8,
+      "requires_context": true
+    },
+    {
+      "id": "abha.hyphenated",
+      "entity": "ABHA",
+      "pattern": "(?<![A-Za-z0-9])[0-9]{2}-[0-9]{4}-[0-9]{4}-[0-9]{4}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.5,
+      "validator": null,
+      "postprocess": null,
+      "context_key": "ABHA",
+      "max_len": 17,
+      "requires_context": false
+    },
+    {
+      "id": "abha.contiguous",
+      "entity": "ABHA",
+      "pattern": "(?<![A-Za-z0-9])[0-9]{14}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.5,
+      "validator": null,
+      "postprocess": null,
+      "context_key": "ABHA",
+      "max_len": 14,
+      "requires_context": true
+    },
+    {
+      "id": "pincode.default",
+      "entity": "PINCODE",
+      "pattern": "(?<![A-Za-z0-9])[1-9][0-9]{2} ?[0-9]{3}(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.3,
+      "validator": null,
+      "postprocess": null,
+      "context_key": "PINCODE",
+      "max_len": 7,
+      "requires_context": true
+    },
+    {
+      "id": "dob.numeric",
+      "entity": "DOB",
+      "pattern": "(?<![A-Za-z0-9])[0-9](?:[0-9]?(?:/[0-9]{1,2}/(?:19|20)[0-9]{2}|-[0-9]{1,2}-(?:19|20)[0-9]{2}|\\.[0-9]{1,2}\\.(?:19|20)[0-9]{2})|[0-9]{3}-[0-9]{2}-[0-9]{2})(?![A-Za-z0-9])",
+      "flags": [],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.3,
+      "validator": "real_date",
+      "postprocess": null,
+      "context_key": "DOB",
+      "max_len": 10,
+      "requires_context": true
+    },
+    {
+      "id": "dob.day_month",
+      "entity": "DOB",
+      "pattern": "(?<![A-Za-z0-9])[0-9]{1,2}(?:st|nd|rd|th)?[ -](?:j(?:an(?:uary)?|une?|uly?)|feb(?:ruary)?|ma(?:r(?:ch)?|y)|a(?:pr(?:il)?|ug(?:ust)?)|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|अक्टूबर|अक्तूबर|दिसम्बर|सितम्बर|अप्रैल|दिसंबर|नवम्बर|फ़रवरी|सितंबर|अगस्त|जनवरी|जुलाई|नवंबर|फरवरी|मार्च|फ़रवरी|जून|मई)(?:,? |-)(?:19|20)[0-9]{2}(?![A-Za-z0-9])",
+      "flags": [
+        "IGNORECASE"
+      ],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.3,
+      "validator": "real_date",
+      "postprocess": null,
+      "context_key": "DOB",
+      "max_len": 21,
+      "requires_context": true
+    },
+    {
+      "id": "dob.month_day",
+      "entity": "DOB",
+      "pattern": "(?<![A-Za-z0-9])(?:j(?:an(?:uary)?|une?|uly?)|feb(?:ruary)?|ma(?:r(?:ch)?|y)|a(?:pr(?:il)?|ug(?:ust)?)|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|अक्टूबर|अक्तूबर|दिसम्बर|सितम्बर|अप्रैल|दिसंबर|नवम्बर|फ़रवरी|सितंबर|अगस्त|जनवरी|जुलाई|नवंबर|फरवरी|मार्च|फ़रवरी|जून|मई) [0-9]{1,2}(?:st|nd|rd|th)?,? (?:19|20)[0-9]{2}(?![A-Za-z0-9])",
+      "flags": [
+        "IGNORECASE"
+      ],
+      "group": 0,
+      "trigger": "digits",
+      "base_score": 0.3,
+      "validator": "real_date",
+      "postprocess": null,
+      "context_key": "DOB",
+      "max_len": 20,
+      "requires_context": true
+    }
+  ],
+  "names": {
+    "max_words": 3,
+    "word_separator": " {1,2}",
+    "end": "(?![A-Za-z0-9\\u0900-\\u0963\\u0971-\\u097f])",
+    "words": {
+      "capitalized": "[A-Z][A-Za-z]{1,24}",
+      "any_case": "[A-Za-z]{2,25}",
+      "devanagari": "[\\u0900-\\u0963\\u0971-\\u097f]{1,25}"
+    },
+    "cues": [
+      {
+        "id": "name.honorific",
+        "cue": "honorifics",
+        "case_sensitive": true,
+        "capital_first": false,
+        "separator": "\\.? {0,2}",
+        "latin": "capitalized",
+        "base_score": 0.7
+      },
+      {
+        "id": "name.self_intro",
+        "cue": "self_intro",
+        "case_sensitive": false,
+        "capital_first": false,
+        "separator": " {1,2}",
+        "latin": "any_case",
+        "base_score": 0.75
+      },
+      {
+        "id": "name.form_field",
+        "cue": "form_fields",
+        "case_sensitive": false,
+        "capital_first": true,
+        "separator": " {0,2}",
+        "latin": "any_case",
+        "base_score": 0.7
+      }
+    ]
+  },
+  "transcript": {
+    "min_tokens_auto": 6,
+    "ambiguous_min_tokens": 4,
+    "max_tokens": 40,
+    "digit_group": "[0-9]{1,12}",
+    "filler_marks": ",-",
+    "targets": [
+      {
+        "id": "transcript.phone",
+        "entity": "PHONE",
+        "digits": "(?:91|0)?[6-9][0-9]{9}",
+        "validator": "mobile",
+        "base_score": 0.7,
+        "context_key": "PHONE",
+        "requires_context": false
+      },
+      {
+        "id": "transcript.aadhaar",
+        "entity": "AADHAAR",
+        "digits": "[2-9][0-9]{11}",
+        "validator": "aadhaar_verhoeff",
+        "base_score": 0.75,
+        "context_key": "AADHAAR",
+        "requires_context": false
+      },
+      {
+        "id": "transcript.card",
+        "entity": "CARD",
+        "digits": "[0-9]{16}",
+        "validator": "luhn",
+        "base_score": 0.8,
+        "context_key": "CARD",
+        "requires_context": false
+      },
+      {
+        "id": "transcript.pincode",
+        "entity": "PINCODE",
+        "digits": "[1-9][0-9]{5}",
+        "validator": null,
+        "base_score": 0.3,
+        "context_key": "PINCODE",
+        "requires_context": true
+      }
+    ]
+  }
+}

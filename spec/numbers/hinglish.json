@@ -1,0 +1,76 @@
+{
+  "$schema": "../numbers.schema.json",
+  "language": "hinglish",
+  "review": "approved",
+  "digits": {
+    "0": [
+      "shunya",
+      "shoonya",
+      "sifar",
+      "zero"
+    ],
+    "1": [
+      "ek"
+    ],
+    "2": [
+      "do"
+    ],
+    "3": [
+      "teen",
+      "tin"
+    ],
+    "4": [
+      "char",
+      "chaar"
+    ],
+    "5": [
+      "paanch",
+      "panch",
+      "panj",
+      "paach"
+    ],
+    "6": [
+      "chhe",
+      "chheh",
+      "che",
+      "chhah"
+    ],
+    "7": [
+      "saat",
+      "sat"
+    ],
+    "8": [
+      "aath",
+      "ath"
+    ],
+    "9": [
+      "nau",
+      "no"
+    ]
+  },
+  "multipliers": {
+    "2": [
+      "dabal",
+      "double"
+    ],
+    "3": [
+      "tripal",
+      "triple"
+    ]
+  },
+  "ambiguous": [
+    "no",
+    "do",
+    "tin",
+    "sat",
+    "ek",
+    "char",
+    "che",
+    "teen"
+  ],
+  "fillers": [
+    "aur",
+    "phir",
+    "fir"
+  ]
+}

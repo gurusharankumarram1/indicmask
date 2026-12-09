@@ -1,0 +1,17 @@
+# Development-only tools, pinned for reproducible local runs.
+# The indicmask package itself has no runtime dependencies.
+bandit==1.9.4
+build==1.6.1
+editables==0.6
+hatchling==1.33.0
+hypothesis==6.170.17
+jsonschema==4.26.0
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+mypy==2.4.1
+pip-audit==2.10.1
+pre-commit==4.7.0
+pytest==9.2.0
+pytest-cov==7.1.0
+regexploit==1.0.0
+ruff==0.17.6

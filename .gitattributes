@@ -1,0 +1,8 @@
+# Normalise text to LF in the repository and in every checkout, on every OS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gz binary
+*.whl binary
+*.tgz binary

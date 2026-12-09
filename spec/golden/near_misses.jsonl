@@ -1,0 +1,39 @@
+{"id": "near_misses-001", "tags": ["near_miss", "not_detect"], "text": "2345 6789 0123", "expect": []}
+{"id": "near_misses-002", "tags": ["near_miss", "not_detect"], "text": "1234 5678 9012", "expect": []}
+{"id": "near_misses-003", "tags": ["near_miss", "not_detect"], "text": "2222 2222 2222", "expect": []}
+{"id": "near_misses-004", "tags": ["near_miss", "not_detect"], "text": "0234 5678 9019", "expect": []}
+{"id": "near_misses-005", "tags": ["near_miss", "not_detect"], "text": "ABCXE1234F", "expect": []}
+{"id": "near_misses-006", "tags": ["near_miss", "not_detect"], "text": "ABCDE1234F", "expect": []}
+{"id": "near_misses-007", "tags": ["near_miss", "not_detect"], "text": "27AAPFU0939F1ZX", "expect": []}
+{"id": "near_misses-008", "tags": ["near_miss", "not_detect"], "text": "40AAPFU0939F1ZV", "expect": []}
+{"id": "near_misses-009", "tags": ["near_miss", "not_detect"], "text": "5876543210", "expect": []}
+{"id": "near_misses-010", "tags": ["near_miss", "not_detect"], "text": "9999999999", "expect": []}
+{"id": "near_misses-011", "tags": ["near_miss", "not_detect"], "text": "9898989898", "expect": []}
+{"id": "near_misses-012", "tags": ["near_miss", "not_detect"], "text": "4111 1111 1111 1112", "expect": []}
+{"id": "near_misses-013", "tags": ["near_miss", "not_detect"], "text": "XX 12 AB 1234", "expect": []}
+{"id": "near_misses-014", "tags": ["near_miss", "not_detect"], "text": "MH14 20990062821", "expect": []}
+{"id": "near_misses-015", "tags": ["near_miss", "not_detect"], "text": "order id 123456 shipped", "expect": []}
+{"id": "near_misses-016", "tags": ["near_miss", "not_detect"], "text": "Order #4500123987 confirmed", "expect": []}
+{"id": "near_misses-017", "tags": ["near_miss", "not_detect"], "text": "Invoice INV-2026-000123", "expect": []}
+{"id": "near_misses-018", "tags": ["near_miss", "not_detect"], "text": "timestamp 2026-11-24T10:32:11Z", "expect": []}
+{"id": "near_misses-019", "tags": ["near_miss", "not_detect"], "text": "epoch 1764000000", "expect": []}
+{"id": "near_misses-020", "tags": ["near_miss", "not_detect"], "text": "price Rs. 1,23,456.78", "expect": []}
+{"id": "near_misses-021", "tags": ["near_miss", "not_detect"], "text": "discount 99.5% off", "expect": []}
+{"id": "near_misses-022", "tags": ["near_miss", "not_detect"], "text": "SKU ABC-1234-XYZ", "expect": []}
+{"id": "near_misses-023", "tags": ["near_miss", "not_detect"], "text": "model XPS1234", "expect": []}
+{"id": "near_misses-024", "tags": ["near_miss", "not_detect"], "text": "version 1.22.333", "expect": []}
+{"id": "near_misses-025", "tags": ["near_miss", "not_detect"], "text": "IP 203.192.168.100 blocked", "expect": []}
+{"id": "near_misses-026", "tags": ["near_miss", "not_detect"], "text": "build 20240512_103045", "expect": []}
+{"id": "near_misses-027", "tags": ["near_miss", "not_detect"], "text": "lot 12/05/90", "expect": []}
+{"id": "near_misses-028", "tags": ["near_miss", "not_detect"], "text": "temperature 98.6 F", "expect": []}
+{"id": "near_misses-029", "tags": ["near_miss", "not_detect"], "text": "call me at 10:30", "expect": []}
+{"id": "near_misses-030", "tags": ["near_miss", "not_detect"], "text": "page 12 of 400", "expect": []}
+{"id": "near_misses-031", "tags": ["near_miss", "not_detect"], "text": "@ramesh mention", "expect": []}
+{"id": "near_misses-032", "tags": ["near_miss", "not_detect"], "text": "the year 1990", "expect": []}
+{"id": "near_misses-033", "tags": ["near_miss", "not_detect"], "text": "PIN 1234 for ATM", "expect": []}
+{"id": "near_misses-034", "tags": ["near_miss", "not_detect"], "text": "Company Japan Traders", "expect": []}
+{"id": "near_misses-035", "tags": ["near_miss", "not_detect"], "text": "ISBN 978-3-16-148410-0", "expect": []}
+{"id": "near_misses-036", "tags": ["near_miss", "not_detect"], "text": "UTR 123456789012345678", "expect": []}
+{"id": "near_misses-037", "tags": ["near_miss", "not_detect"], "text": "GSTR3B filed", "expect": []}
+{"id": "near_misses-038", "tags": ["near_miss", "not_detect"], "text": "Room 1205, floor 12", "expect": []}
+{"id": "near_misses-039", "tags": ["near_miss", "not_detect"], "text": "2026-11-24 10:32:11,123 INFO started", "expect": []}

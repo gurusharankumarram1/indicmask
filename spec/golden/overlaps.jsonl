@@ -1,0 +1,15 @@
+{"id": "overlaps-001", "tags": ["overlap", "upi", "detect"], "text": "pay 9876543210@ybl now", "expect": [{"entity": "UPI", "start": 4, "end": 18, "value": "9876543210@ybl"}]}
+{"id": "overlaps-002", "tags": ["overlap", "gstin", "detect"], "text": "27AAPFU0939F1ZV", "expect": [{"entity": "GSTIN", "start": 0, "end": 15, "value": "27AAPFU0939F1ZV"}]}
+{"id": "overlaps-003", "tags": ["overlap", "card", "detect"], "text": "virtual id 4111 1111 1111 1111", "expect": [{"entity": "CARD", "start": 11, "end": 30, "value": "4111 1111 1111 1111"}]}
+{"id": "overlaps-004", "tags": ["overlap", "aadhaar_vid", "detect"], "text": "vid 3456 1278 9012 3459", "expect": [{"entity": "AADHAAR_VID", "start": 4, "end": 23, "value": "3456 1278 9012 3459"}]}
+{"id": "overlaps-005", "tags": ["overlap", "abha", "detect"], "text": "pin 91-2345-6789-0123", "expect": [{"entity": "ABHA", "start": 4, "end": 21, "value": "91-2345-6789-0123"}]}
+{"id": "overlaps-006", "tags": ["overlap", "abha", "detect"], "text": "abha account 91234567890123", "expect": [{"entity": "ABHA", "start": 13, "end": 27, "value": "91234567890123"}]}
+{"id": "overlaps-007", "tags": ["overlap", "bank_account", "detect"], "text": "account number 1234567890123", "expect": [{"entity": "BANK_ACCOUNT", "start": 15, "end": 28, "value": "1234567890123"}]}
+{"id": "overlaps-008", "tags": ["overlap", "phone", "detect"], "text": "account mobile 9876543210", "expect": [{"entity": "PHONE", "start": 15, "end": 25, "value": "9876543210"}]}
+{"id": "overlaps-009", "tags": ["overlap", "email", "detect"], "text": "a.b@gmail.com and a.b@okaxis.", "expect": [{"entity": "EMAIL", "start": 0, "end": 13, "value": "a.b@gmail.com"}, {"entity": "UPI", "start": 18, "end": 28, "value": "a.b@okaxis"}]}
+{"id": "overlaps-010", "tags": ["overlap", "pan", "detect"], "text": "PAN ABCPE1234F GSTIN 01ABCPE1234F2ZO", "expect": [{"entity": "PAN", "start": 4, "end": 14, "value": "ABCPE1234F"}, {"entity": "GSTIN", "start": 21, "end": 36, "value": "01ABCPE1234F2ZO"}]}
+{"id": "overlaps-011", "tags": ["overlap", "vehicle", "detect"], "text": "DL3CAB1234 aur SBIN0001234", "expect": [{"entity": "VEHICLE", "start": 0, "end": 10, "value": "DL3CAB1234"}, {"entity": "IFSC", "start": 15, "end": 26, "value": "SBIN0001234"}]}
+{"id": "overlaps-012", "tags": ["options", "pan", "detect"], "options": {"entities": ["PAN"]}, "text": "PAN ABCPE1234F mob 9876543210", "expect": [{"entity": "PAN", "start": 4, "end": 14, "value": "ABCPE1234F"}]}
+{"id": "overlaps-013", "tags": ["options", "phone", "detect"], "options": {"exclude": ["PAN"]}, "text": "PAN ABCPE1234F mob 9876543210", "expect": [{"entity": "PHONE", "start": 19, "end": 29, "value": "9876543210"}]}
+{"id": "overlaps-014", "tags": ["options", "email", "detect"], "options": {"threshold": 0.9}, "text": "a@b.co 98765 43210", "expect": [{"entity": "EMAIL", "start": 0, "end": 6, "value": "a@b.co"}]}
+{"id": "overlaps-015", "tags": ["options", "pincode", "not_detect"], "options": {"threshold": 0.0}, "text": "560001", "expect": []}

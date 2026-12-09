@@ -1,0 +1,33 @@
+{
+  "no-restricted-imports": [
+    "error",
+    {
+      "patterns": [
+        {
+          "regex": "^(node:.*|assert|async_hooks|buffer|child_process|cluster|console|crypto|dgram|dns|events|fs|fs/promises|http|http2|https|inspector|module|net|os|path|perf_hooks|process|querystring|readline|repl|stream|string_decoder|timers|tls|tty|url|util|v8|vm|worker_threads|zlib)$",
+          "message": "Library source must run in browsers: do not import Node.js modules."
+        }
+      ]
+    }
+  ],
+  "no-restricted-globals": [
+    "error",
+    { "name": "process", "message": "Not available in browsers." },
+    { "name": "Buffer", "message": "Not available in browsers; use Uint8Array." },
+    { "name": "__dirname", "message": "Not available in browsers." },
+    { "name": "__filename", "message": "Not available in browsers." },
+    { "name": "require", "message": "Not available in browsers; use static imports." },
+    { "name": "module", "message": "Not available in browsers." },
+    { "name": "exports", "message": "Not available in browsers." },
+    { "name": "global", "message": "Not available in browsers; use globalThis." },
+    { "name": "setImmediate", "message": "Not available in browsers." },
+    { "name": "clearImmediate", "message": "Not available in browsers." }
+  ],
+  "no-restricted-syntax": [
+    "error",
+    {
+      "selector": "ImportExpression",
+      "message": "Library source must not load modules at run time."
+    }
+  ]
+}

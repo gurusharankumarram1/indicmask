@@ -1,2 +1,234 @@
-# indicmask
-Find and mask Indian personal data (Aadhaar, PAN, UPI, mobile, names). Reads English, Hindi, Hinglish, Indic digits and spoken numbers. Python, TypeScript, CLI. Offline, no dependencies.
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-dark.svg">
+    <img src="docs/assets/readme-banner-light.svg" alt="indicmask replaces the Aadhaar number, mobile number and PAN in a Hinglish sentence with the placeholders AADHAAR_1, PHONE_1 and PAN_1" width="960">
+  </picture>
+</h1>
+
+<p align="center">Find and mask Indian personal data in text, in Python, TypeScript and on the command line.</p>
+
+<p align="center">
+  <a href="https://github.com/gurusharankumarram1/indicmask/actions/workflows/ci.yml"><img src="https://github.com/gurusharankumarram1/indicmask/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/requires-Python%203.11%2B%20%7C%20Node.js%2022%2B-blue" alt="Requires Python 3.11+ or Node.js 22+">
+</p>
+
+<p align="center">
+  <a href="https://gurusharankumarram1.github.io/indicmask/">Documentation</a> ·
+  <a href="https://gurusharankumarram1.github.io/indicmask/demo/">Live demo</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+## Why indicmask
+
+indicmask is built for the way people in India write: Hindi and Hinglish
+context ("mera aadhaar", "मेरा नंबर"), Indic digits (`४९८७`), spaced or dotted
+digits, zero-width characters and numbers written as words ("nau aath saat
+...").
+
+- Every match is validated: Verhoeff, Luhn, the GSTIN check character, state
+  codes and real dates, with exact offsets into your original text.
+- Five masking strategies, including placeholders that only your session can
+  reverse, for prompts to AI models and their streamed answers.
+- The Python package, the TypeScript package and the command-line tool return
+  identical results.
+- No runtime dependencies, no network access and no telemetry. Findings never
+  contain the value.
+
+## Use cases
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-use-cases-dark.svg">
+  <img src="docs/assets/readme-use-cases-light.svg" alt="Logs, chats, AI prompts, records, repositories and browser apps pass through five steps in indicmask; each masking strategy then replaces the Aadhaar number 2345 6789 0124 with a label, a partial mask, a placeholder, a keyed hash or a fake value" width="960">
+</picture>
+
+## Installation
+
+The current version is 0.1.0. The API may change before 1.0; every change is
+listed in the [changelog](CHANGELOG.md).
+
+indicmask is not yet published on PyPI or npm; packages for both are planned.
+Until then, install it from source. You need Python 3.11+ for the Python
+package and Node.js 22+ to build the TypeScript package.
+
+```bash
+git clone https://github.com/gurusharankumarram1/indicmask.git
+cd indicmask
+
+# Python package and the indicmask command
+pip install ./python
+
+# TypeScript package: build it and pack it into indicmask-0.1.0.tgz
+cd ts
+npm ci
+npm run build
+npm pack
+```
+
+Then add the TypeScript package to your project with
+`npm install <path-to-indicmask>/ts/indicmask-0.1.0.tgz`.
+
+## Quick start
+
+### Python
+
+```python
+from indicmask import Analyzer, Masker
+
+text = "Mera aadhaar ४९८७ १२३४ ५६७९ hai, mobile +91 98765 43210."
+findings = Analyzer().analyze(text)
+
+assert [f.entity for f in findings] == ["AADHAAR", "PHONE"]
+assert findings[0].value_in(text) == "४९८७ १२३४ ५६७९"
+
+masked = Masker(strategy="partial").mask(text).text
+assert masked == "Mera aadhaar XXXX XXXX ५६७९ hai, mobile +XX XXXXX X3210."
+```
+
+A finding holds the entity, the span, a score and the reasons for it, never the
+value, so printing or logging findings is safe. Names after a cue and numbers
+written as words are found too:
+
+```python
+from indicmask import Analyzer
+
+text = "mera naam Sunita Devi hai, number nau aath saat chhe paanch chaar teen do ek shunya"
+found = [(f.entity, f.value_in(text)) for f in Analyzer().analyze(text)]
+assert found == [
+    ("NAME", "Sunita Devi"),
+    ("PHONE", "nau aath saat chhe paanch chaar teen do ek shunya"),
+]
+```
+
+### TypeScript
+
+The same API in the browser or Node.js, with the same results as Python:
+
+```ts
+import { Analyzer, Masker } from "indicmask";
+
+const text = "Mera number 98765 43210 hai, PAN ABCPE1234F";
+const entities = new Analyzer().analyze(text).map((f) => f.entity);
+if (entities.join() !== "PHONE,PAN") throw new Error(entities.join());
+
+const masked = new Masker({ strategy: "partial" }).mask(text).text;
+if (masked !== "Mera number XXXXX X3210 hai, PAN XXXXXX234F") throw new Error(masked);
+
+const secret = "an-example-secret-of-at-least-32-bytes";
+const hashed = (await new Masker({ strategy: "hash", secret }).maskAsync(text)).text;
+if (!hashed.includes("PAN_e5f2301b66f5")) throw new Error(hashed);
+```
+
+### Command line
+
+```bash
+echo "Mera mobile 98765 43210 hai" | indicmask mask --strategy partial
+# Mera mobile XXXXX X3210 hai
+
+indicmask scan app.log src/      # report findings; exit code 1 if any are found
+indicmask scan --format sarif . > results.sarif
+```
+
+Reports show positions and partial previews only, never the values.
+
+## Supported entities
+
+| Entity | Example (synthetic) | Checked by | Needs a context word |
+| --- | --- | --- | --- |
+| `AADHAAR` | `2345 6789 0124` | Verhoeff check digit | no |
+| `AADHAAR_VID` | `9876 5432 1012 3457` | Verhoeff check digit | yes |
+| `PAN` | `ABCPE1234F` | holder type | no |
+| `GSTIN` | `27AAPFU0939F1ZV` | state code, check character | no |
+| `PHONE` | `+91 98765 43210` | Indian mobile prefix | no |
+| `EMAIL` | `ravi@example.com` | | no |
+| `UPI` | `ravi@okaxis` | handle format | no |
+| `CARD` | `4111 1111 1111 1111` | Luhn | no |
+| `IFSC` | `SBIN0001234` | | no |
+| `BANK_ACCOUNT` | `123456789012345` | | yes |
+| `VEHICLE` | `MH 12 AB 1234`, `22 BH 1234 AA` | state code | no |
+| `DRIVING_LICENCE` | `MH12 20110012345` | state code, year | no |
+| `VOTER_ID` | `ABC1234567` | | yes |
+| `PASSPORT` | `K1234567` | | yes |
+| `ABHA` | `12-3456-7890-1234` | | only the 14-digit form |
+| `PINCODE` | `560001` | | yes |
+| `DOB` | `24/11/1990`, `24 Nov 1990` | real date | yes |
+| `NAME` | `Mr Ravi Kumar`, `mera naam Sunita Devi` | | a cue |
+
+Context words count in English, Hindi and Hinglish ("aadhaar", "mera number",
+"खाता संख्या"). Scores, recognizers and validators are listed in
+[docs/entities.md](docs/entities.md).
+
+## Masking strategies
+
+| Strategy | `2345 6789 0124` becomes | Typical use |
+| --- | --- | --- |
+| `redact` | `[AADHAAR]` | logs, exports |
+| `partial` | `XXXX XXXX 0124` | support screens |
+| `pseudonym` | `<AADHAAR_1>` | reversible within one `Session`; prompts to AI models |
+| `hash` | `AADHAAR_9b5b4c2830bf` | joining records without the value (HMAC-SHA256 with your secret) |
+| `fake` | `6077 0781 6999` | test data: valid, same layout, never the input |
+
+The same value gets the same placeholder, hash or fake value however it is
+written: `98765 43210`, `+91-9876543210`, `९८७६५४३२१०` and "nau aath saat chhe
+paanch chaar teen do ek shunya" are one phone number. `hash` and `fake` need a
+secret of at least 32 bytes; the outputs above use the golden-corpus key.
+
+## Performance and accuracy
+
+Measured on synthetic data only, on a laptop with 4 logical CPUs. Real text is
+messier and other machines differ, so treat these numbers as an indication.
+
+| Measure | Result |
+| --- | --- |
+| Precision and recall, Aadhaar, PAN, GSTIN and cards | 0.9998 and 1.0000 |
+| Lowest precision and lowest recall, all other groups | 0.9931 and 0.9989 |
+| Findings in 53,732 tokens of text without personal data | 0 |
+| Python `analyze`, 1 KB with personal data (p50) | 0.79 ms |
+| TypeScript `analyze` in Node.js, 1 KB with personal data (p50) | 0.21 ms |
+| `indicmask mask` on a 1 GB log | 1.42 MB/s, 26.3 MB peak memory |
+
+Accuracy was measured on 31,500 seeded samples with exact spans.
+
+## Security
+
+- Found values never appear in a finding's representation, in errors, in the
+  library's log output or in command-line output. Only `value_in`,
+  `to_dict(include_value=True)`, `Session.unmask` and `ProxyResult.answer`
+  return them.
+- Placeholders resolve only in the session that issued them, so one user cannot
+  unmask another user's data.
+- `hash` and `fake` use HMAC-SHA256 with your secret, so small value spaces
+  such as phone numbers cannot be recovered by trying every value.
+- Every regular expression is bounded and checked against catastrophic
+  backtracking.
+
+See [docs/security.md](docs/security.md) for the threat model, and
+[SECURITY.md](SECURITY.md) to report a vulnerability.
+
+## Limitations
+
+- About 1 in 10 random 12-digit numbers passes the Aadhaar checksum. Use
+  context words or `Analyzer(require_context={"AADHAAR"})` where that matters.
+- Names are found only after a cue: an honorific ("Mr", "Smt", "श्री"), a
+  self-introduction ("mera naam") or a form field ("Name:", "नाम:").
+- Word lists exist for English, Hindi and Hinglish only.
+- Fake values are valid identifiers and can belong to a real person; use them
+  only as test data.
+- The TypeScript package has no plugins, custom recognizers, `mask_record`,
+  logging filter or command-line tool.
+
+All limitations are listed in [docs/limitations.md](docs/limitations.md).
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
+
+indicmask reduces the risk of exposing personal data. It is not legal advice
+and is not a compliance product: using it does not by itself make any system
+compliant with a law or regulation.

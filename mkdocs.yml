@@ -1,0 +1,93 @@
+# Documentation site. Build it with `make docs-site` (strict: warnings fail).
+site_name: indicmask
+site_description: Find and mask Indian personal data in text, in Python, TypeScript and on the command line.
+site_url: https://gurusharankumarram1.github.io/indicmask/
+repo_url: https://github.com/gurusharankumarram1/indicmask
+repo_name: gurusharankumarram1/indicmask
+edit_uri: ""
+copyright: Copyright indicmask contributors. Licensed under the Apache License 2.0.
+docs_dir: docs
+site_dir: site
+strict: true
+hooks:
+  - scripts/mkdocs_hooks.py
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  font: false # system fonts: the site loads no third-party fonts
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.tabs.link
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+
+extra_css:
+  - assets/extra.css
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/gurusharankumarram1/indicmask
+      name: Source code on GitHub
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Guide:
+      - How it works: how-it-works.md
+      - Transcript mode: transcript-mode.md
+      - Supported entities: entities.md
+      - Masking strategies: masking.md
+      - Sessions and the privacy proxy: sessions-and-proxy.md
+      - CLI and pre-commit hook: cli.md
+      - Logging filter: logging-filter.md
+      - TypeScript package: typescript.md
+  - Project:
+      - Security: security.md
+      - Limitations: limitations.md
+      - Adding a recognizer or language: adding-a-recognizer.md
+  - Changelog: changelog.md
+  - Demo: demo.md

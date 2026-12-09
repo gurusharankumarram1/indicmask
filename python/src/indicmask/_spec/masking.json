@@ -1,0 +1,102 @@
+{
+  "$schema": "./masking.schema.json",
+  "placeholder_instruction": "Some values in this conversation were replaced by placeholders such as <PHONE_1> or <NAME_2>. Write every placeholder exactly as it appears, angle brackets included, whenever you refer to that value. Do not guess, invent or ask for the values behind the placeholders.",
+  "redact_label": "[{entity}]",
+  "hash_hex_chars": 12,
+  "fake": {
+    "local_prefix": "user",
+    "local_digits": 6,
+    "email_domain": "example.com",
+    "upi_provider": "example",
+    "birth_years": {
+      "min": 1950,
+      "max": 2005
+    },
+    "licence_years": {
+      "min": 1990,
+      "max": 2020
+    },
+    "bharat_years": {
+      "min": 21,
+      "max": 24
+    },
+    "names": {
+      "latin": {
+        "first": [
+          "Aarav",
+          "Zoya",
+          "Arif",
+          "Bhavna",
+          "Chetan",
+          "Deepa",
+          "Farhan",
+          "Gurpreet",
+          "Harish",
+          "Rita",
+          "Pranjal",
+          "Kavya",
+          "Lalit",
+          "Neville",
+          "Nikhil",
+          "Payal",
+          "Rohan",
+          "Sanya",
+          "Tarun",
+          "Vinay"
+        ],
+        "last": [
+          "Baig",
+          "Bhatia",
+          "Chopra",
+          "Dutta",
+          "Fernandes",
+          "Gill",
+          "Gogoi",
+          "Kapoor",
+          "Khan",
+          "Lobo",
+          "Lyngdoh",
+          "Mirza",
+          "Pinto",
+          "Raju",
+          "Roy",
+          "Sangma"
+        ]
+      },
+      "devanagari": {
+        "first": [
+          "आरव",
+          "जोया",
+          "आरिफ",
+          "भावना",
+          "चेतन",
+          "दीपा",
+          "गुरप्रीत",
+          "हरीश",
+          "रीता",
+          "प्रांजल",
+          "काव्या",
+          "ललित",
+          "नेविल",
+          "निखिल",
+          "पायल",
+          "रोहन"
+        ],
+        "last": [
+          "बेग",
+          "भाटिया",
+          "चोपड़ा",
+          "दत्ता",
+          "फर्नांडिस",
+          "गिल",
+          "गोगोई",
+          "कपूर",
+          "खान",
+          "मिर्जा",
+          "राजू",
+          "संगमा"
+        ]
+      }
+    }
+  }
+}

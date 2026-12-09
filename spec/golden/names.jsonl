@@ -1,0 +1,103 @@
+{"id": "names-001", "tags": ["name", "cue:honorific", "detect"], "text": "Please call Mr Ramesh Kumar today", "expect": [{"entity": "NAME", "start": 15, "end": 27, "value": "Ramesh Kumar"}]}
+{"id": "names-002", "tags": ["name", "cue:honorific", "detect"], "text": "Mrs. Sunita Devi called about the refund", "expect": [{"entity": "NAME", "start": 5, "end": 16, "value": "Sunita Devi"}]}
+{"id": "names-003", "tags": ["name", "cue:honorific", "detect"], "text": "Dr.Anil Roy is on leave", "expect": [{"entity": "NAME", "start": 3, "end": 11, "value": "Anil Roy"}]}
+{"id": "names-004", "tags": ["name", "cue:honorific", "detect"], "text": "Shri Mohan Lal Chopra ne kaha", "expect": [{"entity": "NAME", "start": 5, "end": 21, "value": "Mohan Lal Chopra"}]}
+{"id": "names-005", "tags": ["name", "cue:honorific", "detect"], "text": "Smt Kavita Fernandes, Pune", "expect": [{"entity": "NAME", "start": 4, "end": 20, "value": "Kavita Fernandes"}]}
+{"id": "names-006", "tags": ["name", "cue:honorific", "detect"], "text": "Kumari Neha Gill ka form", "expect": [{"entity": "NAME", "start": 7, "end": 16, "value": "Neha Gill"}]}
+{"id": "names-007", "tags": ["name", "cue:honorific", "detect"], "text": "Mr Vinay Kumar Singh Gill", "expect": [{"entity": "NAME", "start": 3, "end": 20, "value": "Vinay Kumar Singh"}]}
+{"id": "names-008", "tags": ["name", "cue:honorific", "language:hi", "detect"], "text": "श्री रमेश कुमार ने कहा", "expect": [{"entity": "NAME", "start": 5, "end": 15, "value": "रमेश कुमार"}]}
+{"id": "names-009", "tags": ["name", "cue:honorific", "language:hi", "detect"], "text": "श्रीमती सुनीता देवी से बात हुई", "expect": [{"entity": "NAME", "start": 8, "end": 19, "value": "सुनीता देवी"}]}
+{"id": "names-010", "tags": ["name", "cue:honorific", "language:hi", "detect"], "text": "डॉ. अनिल दत्ता आज नहीं आएंगे", "expect": [{"entity": "NAME", "start": 4, "end": 14, "value": "अनिल दत्ता"}]}
+{"id": "names-011", "tags": ["name", "cue:honorific", "language:hi", "detect"], "text": "सुश्री अनीता", "expect": [{"entity": "NAME", "start": 7, "end": 12, "value": "अनीता"}]}
+{"id": "names-012", "tags": ["name", "cue:self_intro", "detect"], "text": "Hi, my name is Rahul Dutta.", "expect": [{"entity": "NAME", "start": 15, "end": 26, "value": "Rahul Dutta"}]}
+{"id": "names-013", "tags": ["name", "cue:self_intro", "detect"], "text": "my name is Rahul and I live in Pune", "expect": [{"entity": "NAME", "start": 11, "end": 16, "value": "Rahul"}]}
+{"id": "names-014", "tags": ["name", "cue:self_intro", "language:hinglish", "detect"], "text": "mera naam Sunita Devi hai", "expect": [{"entity": "NAME", "start": 10, "end": 21, "value": "Sunita Devi"}]}
+{"id": "names-015", "tags": ["name", "cue:self_intro", "language:hinglish", "detect"], "text": "Mera naam Rahul hai aur mera number 98765 43210", "expect": [{"entity": "NAME", "start": 10, "end": 15, "value": "Rahul"}, {"entity": "PHONE", "start": 36, "end": 47, "value": "98765 43210"}]}
+{"id": "names-016", "tags": ["name", "cue:self_intro", "language:hinglish", "detect"], "text": "mera nam priya hai", "expect": [{"entity": "NAME", "start": 9, "end": 14, "value": "priya"}]}
+{"id": "names-017", "tags": ["name", "cue:self_intro", "language:hinglish", "detect"], "text": "mera naam hai Sameer", "expect": [{"entity": "NAME", "start": 14, "end": 20, "value": "Sameer"}]}
+{"id": "names-018", "tags": ["name", "cue:self_intro", "language:hi", "detect"], "text": "मेरा नाम जोया है।", "expect": [{"entity": "NAME", "start": 9, "end": 13, "value": "जोया"}]}
+{"id": "names-019", "tags": ["name", "cue:self_intro", "language:hi", "detect"], "text": "मेरा नाम रवि प्रकाश है", "expect": [{"entity": "NAME", "start": 9, "end": 19, "value": "रवि प्रकाश"}]}
+{"id": "names-020", "tags": ["name", "cue:form_field", "detect"], "text": "Name: Ramesh Kumar", "expect": [{"entity": "NAME", "start": 6, "end": 18, "value": "Ramesh Kumar"}]}
+{"id": "names-021", "tags": ["name", "cue:form_field", "detect"], "text": "Full name: Priya Pinto\nCity: Kochi", "expect": [{"entity": "NAME", "start": 11, "end": 22, "value": "Priya Pinto"}]}
+{"id": "names-022", "tags": ["name", "cue:form_field", "log", "detect"], "text": "2026-11-24 INFO Customer name: ANIL KUMAR mob 98765 43210", "expect": [{"entity": "NAME", "start": 31, "end": 41, "value": "ANIL KUMAR"}, {"entity": "PHONE", "start": 46, "end": 57, "value": "98765 43210"}]}
+{"id": "names-023", "tags": ["name", "cue:form_field", "language:hi", "detect"], "text": "नाम: कविता देवी", "expect": [{"entity": "NAME", "start": 5, "end": 15, "value": "कविता देवी"}]}
+{"id": "names-024", "tags": ["name", "cue:honorific", "emoji", "mixed_script", "detect"], "text": "🙏 नमस्ते Mr Kiran 😊", "expect": [{"entity": "NAME", "start": 12, "end": 17, "value": "Kiran"}]}
+{"id": "names-025", "tags": ["name", "cue:honorific", "regression", "not_detect"], "text": "Mr Mr Mr", "expect": []}
+{"id": "names-026", "tags": ["name", "cue:honorific", "regression", "detect"], "text": "Mr Ravi Mr Arun", "expect": [{"entity": "NAME", "start": 3, "end": 7, "value": "Ravi"}, {"entity": "NAME", "start": 11, "end": 15, "value": "Arun"}]}
+{"id": "names-027", "tags": ["name", "cue:honorific", "near_miss", "not_detect"], "text": "mr ramesh called", "expect": []}
+{"id": "names-028", "tags": ["name", "cue:honorific", "near_miss", "not_detect"], "text": "MR Ramesh", "expect": []}
+{"id": "names-029", "tags": ["name", "cue:honorific", "near_miss", "not_detect"], "text": "Mrs smith", "expect": []}
+{"id": "names-030", "tags": ["name", "cue:form_field", "near_miss", "not_detect"], "text": "Username: rahul", "expect": []}
+{"id": "names-031", "tags": ["name", "cue:form_field", "near_miss", "not_detect"], "text": "Name: 12345", "expect": []}
+{"id": "names-032", "tags": ["name", "cue:form_field", "near_miss", "not_detect"], "text": "Name:\nRamesh", "expect": []}
+{"id": "names-033", "tags": ["name", "cue:self_intro", "near_miss", "not_detect"], "text": "my name is and", "expect": []}
+{"id": "names-034", "tags": ["name", "near_miss", "not_detect"], "text": "Ramesh Kumar called yesterday", "expect": []}
+{"id": "names-035", "tags": ["name", "cue:honorific", "not_detect"], "options": {"exclude": ["NAME"]}, "text": "Mr Ramesh", "expect": []}
+{"id": "names-036", "tags": ["name", "cue:honorific", "near_miss", "not_detect", "regression"], "text": "We flew to Sri Lanka in May", "expect": []}
+{"id": "names-037", "tags": ["name", "cue:honorific", "detect", "regression"], "text": "Sri Lanka trip booked by Sri Ramesh Gogoi", "expect": [{"entity": "NAME", "start": 29, "end": 41, "value": "Ramesh Gogoi"}]}
+{"id": "names-038", "tags": ["name", "cue:honorific", "near_miss", "not_detect", "regression"], "text": "श्री लंका की यात्रा", "expect": []}
+{"id": "names-039", "tags": ["name", "cue:honorific", "near_miss", "not_detect"], "text": "open the report in Ms Word", "expect": []}
+{"id": "names-040", "tags": ["name", "cue:honorific", "detect"], "text": "Sri Vinay Raju, Colombo office", "expect": [{"entity": "NAME", "start": 4, "end": 14, "value": "Vinay Raju"}]}
+{"id": "names-041", "tags": ["name", "cue:form_field", "near_miss", "not_detect", "regression"], "text": "name: indicmask\nentry: indicmask scan", "expect": []}
+{"id": "names-042", "tags": ["name", "cue:form_field", "near_miss", "not_detect", "regression"], "text": "steps:\n  - name: Checkout code\n  - name: Run tests", "expect": []}
+{"id": "names-043", "tags": ["name", "cue:form_field", "detect"], "text": "NAME: RAMESH KUMAR\nCITY: PUNE", "expect": [{"entity": "NAME", "start": 6, "end": 18, "value": "RAMESH KUMAR"}]}
+{"id": "names-044", "tags": ["name", "cue:honorific", "review", "detect"], "text": "Shree Ravi Kumar ne call kiya", "expect": [{"entity": "NAME", "start": 6, "end": 16, "value": "Ravi Kumar"}]}
+{"id": "names-045", "tags": ["name", "cue:honorific", "review", "detect"], "text": "Shrimati Sunita Devi aayi thi", "expect": [{"entity": "NAME", "start": 9, "end": 20, "value": "Sunita Devi"}]}
+{"id": "names-046", "tags": ["name", "cue:honorific", "review", "detect"], "text": "Shriman Anil Roy ko bolo", "expect": [{"entity": "NAME", "start": 8, "end": 16, "value": "Anil Roy"}]}
+{"id": "names-047", "tags": ["name", "cue:honorific", "review", "detect"], "text": "Sushri Priya Lyngdoh has joined", "expect": [{"entity": "NAME", "start": 7, "end": 20, "value": "Priya Lyngdoh"}]}
+{"id": "names-048", "tags": ["name", "cue:honorific", "review", "detect"], "text": "Er Rahul Mirza will visit", "expect": [{"entity": "NAME", "start": 3, "end": 14, "value": "Rahul Mirza"}]}
+{"id": "names-049", "tags": ["name", "cue:honorific", "review", "detect"], "text": "Prof Zoya Baig is away", "expect": [{"entity": "NAME", "start": 5, "end": 14, "value": "Zoya Baig"}]}
+{"id": "names-050", "tags": ["name", "cue:honorific", "review", "detect"], "text": "Miss Payal Shah called", "expect": [{"entity": "NAME", "start": 5, "end": 15, "value": "Payal Shah"}]}
+{"id": "names-051", "tags": ["name", "cue:honorific", "language:hi", "review", "detect"], "text": "श्रीमान रमेश कुमार ने फोन किया", "expect": [{"entity": "NAME", "start": 8, "end": 18, "value": "रमेश कुमार"}]}
+{"id": "names-052", "tags": ["name", "cue:honorific", "language:hi", "review", "detect"], "text": "श्रीमति सुनीता देवी ने फोन किया", "expect": [{"entity": "NAME", "start": 8, "end": 19, "value": "सुनीता देवी"}]}
+{"id": "names-053", "tags": ["name", "cue:honorific", "language:hi", "review", "detect"], "text": "कुमारी प्रिया गिल को बुलाओ", "expect": [{"entity": "NAME", "start": 7, "end": 17, "value": "प्रिया गिल"}]}
+{"id": "names-054", "tags": ["name", "cue:honorific", "language:hi", "review", "detect"], "text": "डॉक्टर समीर खान से मिलें", "expect": [{"entity": "NAME", "start": 7, "end": 15, "value": "समीर खान"}]}
+{"id": "names-055", "tags": ["name", "cue:self_intro", "review", "detect"], "text": "Hello sir, myself Ravi Kumar from Pune", "expect": [{"entity": "NAME", "start": 18, "end": 28, "value": "Ravi Kumar"}]}
+{"id": "names-056", "tags": ["name", "cue:self_intro", "review", "not_detect"], "text": "I did it myself.", "expect": []}
+{"id": "names-057", "tags": ["name", "cue:self_intro", "language:hinglish", "review", "detect"], "text": "mera name Sunita hai", "expect": [{"entity": "NAME", "start": 10, "end": 16, "value": "Sunita"}]}
+{"id": "names-058", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Father's name: Mohan Lal\nCity: Pune", "expect": [{"entity": "NAME", "start": 15, "end": 24, "value": "Mohan Lal"}]}
+{"id": "names-059", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Father name: Mohan Lal, age 60", "expect": [{"entity": "NAME", "start": 13, "end": 22, "value": "Mohan Lal"}]}
+{"id": "names-060", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Mother's name: Kamla Devi\n", "expect": [{"entity": "NAME", "start": 15, "end": 25, "value": "Kamla Devi"}]}
+{"id": "names-061", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Mother name: Kamla Devi\n", "expect": [{"entity": "NAME", "start": 13, "end": 23, "value": "Kamla Devi"}]}
+{"id": "names-062", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Husband's name: Suresh Roy\n", "expect": [{"entity": "NAME", "start": 16, "end": 26, "value": "Suresh Roy"}]}
+{"id": "names-063", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Guardian name: Sameer Mehta\n", "expect": [{"entity": "NAME", "start": 15, "end": 27, "value": "Sameer Mehta"}]}
+{"id": "names-064", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Nominee name: Neha Sangma\n", "expect": [{"entity": "NAME", "start": 14, "end": 25, "value": "Neha Sangma"}]}
+{"id": "names-065", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Applicant name: Vikram Singh\n", "expect": [{"entity": "NAME", "start": 16, "end": 28, "value": "Vikram Singh"}]}
+{"id": "names-066", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Account holder name: Rita Bose\n", "expect": [{"entity": "NAME", "start": 21, "end": 30, "value": "Rita Bose"}]}
+{"id": "names-067", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Patient name: Harish Lobo\n", "expect": [{"entity": "NAME", "start": 14, "end": 25, "value": "Harish Lobo"}]}
+{"id": "names-068", "tags": ["name", "cue:form_field", "review", "not_detect"], "text": "father's name: build-tools", "expect": []}
+{"id": "names-069", "tags": ["name", "stopword", "language:hinglish", "review", "detect"], "text": "mera naam Ravi bhai hai", "expect": [{"entity": "NAME", "start": 10, "end": 14, "value": "Ravi"}]}
+{"id": "names-070", "tags": ["name", "stopword", "review", "detect"], "text": "my name is Priya please call back", "expect": [{"entity": "NAME", "start": 11, "end": 16, "value": "Priya"}]}
+{"id": "names-071", "tags": ["name", "stopword", "review", "detect"], "text": "Mr Ravi Kumar Sir ne bola", "expect": [{"entity": "NAME", "start": 3, "end": 13, "value": "Ravi Kumar"}]}
+{"id": "names-072", "tags": ["name", "stopword", "review", "detect"], "text": "Name: Rahul didi ka bhai", "expect": [{"entity": "NAME", "start": 6, "end": 11, "value": "Rahul"}]}
+{"id": "names-073", "tags": ["name", "stopword", "language:hi", "review", "detect"], "text": "मेरा नाम रमेश भाई है", "expect": [{"entity": "NAME", "start": 9, "end": 13, "value": "रमेश"}]}
+{"id": "names-074", "tags": ["name", "stopword", "language:hi", "review", "detect"], "text": "श्री सुरेश साहब आए थे", "expect": [{"entity": "NAME", "start": 5, "end": 10, "value": "सुरेश"}]}
+{"id": "names-075", "tags": ["name", "non_name", "review", "not_detect"], "text": "Shri Sagar Traders se maal aaya", "expect": []}
+{"id": "names-076", "tags": ["name", "non_name", "review", "not_detect"], "text": "Mr Kapoor Medicals open hai", "expect": []}
+{"id": "names-077", "tags": ["name", "non_name", "review", "not_detect"], "text": "Dr Batra Clinic closed today", "expect": []}
+{"id": "names-078", "tags": ["name", "non_name", "review", "detect"], "text": "Smt Kamla Nagar branch", "expect": [{"entity": "NAME", "start": 4, "end": 15, "value": "Kamla Nagar"}]}
+{"id": "names-079", "tags": ["name", "non_name", "language:hi", "review", "not_detect"], "text": "श्री नवीन मेडिकल से दवा लो", "expect": []}
+{"id": "names-080", "tags": ["name", "non_name", "language:hi", "review", "not_detect"], "text": "श्री सागर मंदिर के पास", "expect": []}
+{"id": "names-081", "tags": ["name", "non_name", "review", "detect"], "text": "Sri Ramesh Gogoi is here", "expect": [{"entity": "NAME", "start": 4, "end": 16, "value": "Ramesh Gogoi"}]}
+{"id": "names-082", "tags": ["name", "non_name", "review", "detect"], "text": "Mr Ravi Lanka called", "expect": [{"entity": "NAME", "start": 3, "end": 13, "value": "Ravi Lanka"}]}
+{"id": "names-083", "tags": ["name", "non_name", "language:hi", "review", "detect"], "text": "श्रीमती कमला नगर ने फोन किया", "expect": [{"entity": "NAME", "start": 8, "end": 16, "value": "कमला नगर"}]}
+{"id": "names-084", "tags": ["name", "cue:self_intro", "non_name", "review", "not_detect"], "text": "I hurt myself Yesterday", "expect": []}
+{"id": "names-085", "tags": ["name", "cue:self_intro", "non_name", "review", "not_detect"], "text": "I will fix it myself Tomorrow", "expect": []}
+{"id": "names-086", "tags": ["name", "cue:self_intro", "non_name", "review", "not_detect"], "text": "I can check it myself Monday morning", "expect": []}
+{"id": "names-087", "tags": ["name", "cue:honorific", "non_name", "review", "not_detect"], "text": "Ms Teams call at noon", "expect": []}
+{"id": "names-088", "tags": ["name", "business_word", "review", "not_detect"], "text": "Mr Ravi Kumar Traders ka maal", "expect": []}
+{"id": "names-089", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Green Park Masjid\n", "expect": []}
+{"id": "names-090", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Lake View Mosque\n", "expect": []}
+{"id": "names-091", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Full name: Hill Side Church\n", "expect": []}
+{"id": "names-092", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Model Town Gurudwara\n", "expect": []}
+{"id": "names-093", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Model Town Gurdwara\n", "expect": []}
+{"id": "names-094", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Civil Lines Dargah\n", "expect": []}
+{"id": "names-095", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Lake View Temple\n", "expect": []}
+{"id": "names-096", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Green Park Mandir\n", "expect": []}
+{"id": "names-097", "tags": ["name", "business_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: ग्रीन पार्क मस्जिद\n", "expect": []}
+{"id": "names-098", "tags": ["name", "business_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: हिल साइड चर्च\n", "expect": []}
+{"id": "names-099", "tags": ["name", "business_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: मॉडल टाउन गुरुद्वारा\n", "expect": []}
+{"id": "names-100", "tags": ["name", "business_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: सिविल लाइंस दरगाह\n", "expect": []}
+{"id": "names-101", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Wife's name: Kavya Dutta\n", "expect": [{"entity": "NAME", "start": 13, "end": 24, "value": "Kavya Dutta"}]}
+{"id": "names-102", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Wife name: Zoya Khan, age 34", "expect": [{"entity": "NAME", "start": 11, "end": 20, "value": "Zoya Khan"}]}
+{"id": "names-103", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Spouse name: Arif Lobo\nCity: Goa", "expect": [{"entity": "NAME", "start": 13, "end": 22, "value": "Arif Lobo"}]}
