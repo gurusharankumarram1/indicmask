@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import re
+import types
 from pathlib import Path
+from typing import Any
 
 import mkdocs_hooks
 import pytest
@@ -67,13 +69,35 @@ def test_docs_site_stops_when_the_site_build_fails(
     assert not (tmp_path / "site").exists()
 
 
+LOOKBEHIND = 'pattern `(?<![A-Z0-9])EMP[0-9]{5}` and <a id="kept">link</a>'
+
+
+def _anchors(declaration: Any | None = None) -> set[str]:
+    handler = getattr(pages, "_HTMLHandler")()  # noqa: B009
+    if declaration is not None:
+        handler.parse_html_declaration = types.MethodType(declaration, handler)
+    handler.feed(LOOKBEHIND)
+    handler.close()
+    anchors: set[str] = handler.present_anchor_ids
+    return anchors
+
+
+def _comment_until_gt(self: Any, i: int) -> int:
+    """Python 3.12.16+ html.parser: `<![` opens a comment that ends at the next `>`."""
+    end: int = self.rawdata.find(">", i + 3)
+    self.handle_comment(self.rawdata[i + 2 : end])
+    return end + 1
+
+
 def test_the_hook_lets_code_examples_with_lookbehinds_through() -> None:
     mkdocs_hooks.on_startup("build", dirty=False)
     mkdocs_hooks.on_startup("build", dirty=False)  # patching twice is harmless
-    handler = getattr(pages, "_HTMLHandler")()  # noqa: B009
-    handler.feed('pattern `(?<![A-Z0-9])EMP[0-9]{5}` and <a id="kept">link</a>')
-    handler.close()
-    assert "kept" in handler.present_anchor_ids
+    assert "kept" in _anchors()
+
+
+def test_the_hook_lets_lookbehinds_through_parsers_that_read_them_as_comments() -> None:
+    assert "kept" not in _anchors(_comment_until_gt)
+    assert "kept" in _anchors(mkdocs_hooks.tolerant(_comment_until_gt))
 
 
 def test_the_site_is_strict_uses_no_web_fonts_and_registers_the_hook() -> None:
