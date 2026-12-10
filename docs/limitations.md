@@ -48,5 +48,3 @@ not as the only one.
 
 - The TypeScript package has no plugins, custom recognizers, `mask_record`,
   logging filter or command-line tool. See [TypeScript package](typescript.md).
-- The packages are not yet published on PyPI or npm; install them from source
-  as described in [Getting started](getting-started.md).

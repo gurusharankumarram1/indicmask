@@ -89,7 +89,7 @@ $ printf '# test PAN used in fixtures\nPAN_036445b427dc\n' > .indicmask-allow
 ## Pre-commit hook
 
 Add the hook to `.pre-commit-config.yaml` in your repository. pre-commit
-installs indicmask 0.1.0 from the release tag into the hook's own environment:
+installs indicmask from PyPI into the hook's own environment:
 
 ```yaml
 repos:
@@ -101,7 +101,7 @@ repos:
         language: python
         types: [text]
         additional_dependencies:
-          - "indicmask @ git+https://github.com/gurusharankumarram1/indicmask@v0.1.0#subdirectory=python"
+          - indicmask==0.1.0
 ```
 
 The hook runs `indicmask scan` on the text files of a commit and blocks the

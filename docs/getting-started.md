@@ -2,30 +2,19 @@
 
 ## Install
 
-indicmask is not yet published on PyPI or npm; packages for both are planned.
-Until then, install it from source.
-
 **Python** (3.11 or newer). This also installs the `indicmask` command:
 
 ```bash
-git clone https://github.com/gurusharankumarram1/indicmask.git
-cd indicmask
-pip install ./python
+pip install indicmask
 ```
 
-**TypeScript / JavaScript** (Node.js 22 or newer to build). Build the package
-and pack it into a file:
+**TypeScript / JavaScript** (Node.js 22 or newer, or a current browser):
 
 ```bash
-cd indicmask/ts
-npm ci
-npm run build
-npm pack        # creates indicmask-0.1.0.tgz
+npm install indicmask
 ```
 
-Then add it to your project with
-`npm install <path-to-indicmask>/ts/indicmask-0.1.0.tgz`. The package is ESM
-only, includes type definitions and runs in Node.js 22+ and current browsers.
+The npm package is ESM only and includes type definitions.
 
 ## Find personal data
 

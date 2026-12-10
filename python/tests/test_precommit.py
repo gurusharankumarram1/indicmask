@@ -17,7 +17,6 @@ from helpers import REPO_ROOT
 import indicmask
 
 SECRET = "precommit-tests-secret-0123456789abcd"
-SOURCE = "git+https://github.com/gurusharankumarram1/indicmask"
 
 
 def _documented_config() -> dict[str, object]:
@@ -41,15 +40,13 @@ def _hook() -> dict[str, object]:
     return hook
 
 
-def test_documented_hook_installs_the_tagged_python_package() -> None:
+def test_documented_hook_installs_the_released_package_from_pypi() -> None:
     hook = _hook()
     assert hook["id"] == "indicmask"
     assert hook["entry"] == "indicmask scan"
     assert hook["language"] == "python"
     assert hook["types"] == ["text"]
-    version = indicmask.__version__
-    package = f"indicmask @ {SOURCE}@v{version}#subdirectory=python"
-    assert hook["additional_dependencies"] == [package]
+    assert hook["additional_dependencies"] == [f"indicmask=={indicmask.__version__}"]
 
 
 def test_no_remote_hook_definition_without_an_installable_root() -> None:
@@ -70,7 +67,7 @@ def sample(tmp_path: Path) -> tuple[Path, dict[str, str]]:
     _git(repo, "config", "user.email", "tests@example.invalid")
     _git(repo, "config", "user.name", "Sample")
     _git(repo, "config", "commit.gpgsign", "false")
-    # Runs the installed command offline instead of installing from the tag.
+    # Runs the installed command offline instead of installing from PyPI.
     hook = {k: v for k, v in _hook().items() if k != "additional_dependencies"}
     hook["language"] = "system"
     config = {"repos": [{"repo": "local", "hooks": [hook]}]}
