@@ -10,7 +10,7 @@ from typing import BinaryIO, NamedTuple, TextIO
 
 from ._allowlist import ALLOWLIST_FILE, Allowlist, allowlist_text, parse_allowlist
 from ._cli_files import Problem, Target, scan_targets
-from ._cli_io import decoded_blocks
+from ._cli_io import decoded_blocks, printable
 from ._cli_report import Hit, JsonReport, Report, SarifReport, TextReport
 from ._keys import KEY_ENV, resolve_secret
 from .analyzer import Analyzer
@@ -108,6 +108,7 @@ class ScanOptions(NamedTuple):
     fail_on: Collection[str] | None
     secret_env: str | None
     max_bytes: int
+    use_gitignore: bool = True
 
 
 def run_scan(
@@ -123,16 +124,17 @@ def run_scan(
 
     def problem(item: Problem) -> None:
         problems.append(item)
-        stderr.write(f"indicmask: {item.display}: {item.reason}\n")
+        stderr.write(f"indicmask: {printable(item.display)}: {item.reason}\n")
 
-    for target in scan_targets(paths, options.max_bytes):
+    for target in scan_targets(paths, options.max_bytes, options.use_gitignore):
         if isinstance(target, Problem):
             problem(target)
             continue
         inputs += 1
         try:
             with opened(target, stdin) as stream:
-                for hit in hits(analyzer, decoded_blocks(stream), target.display, fail_on,
+                blocks = decoded_blocks(stream, detect_bom=True)
+                for hit in hits(analyzer, blocks, target.display, fail_on,
                                 allowlist):  # fmt: skip
                     report.hit(hit)
                     found += 1

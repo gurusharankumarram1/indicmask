@@ -18,7 +18,7 @@ from urllib.parse import quote
 
 from . import __version__
 from ._cli_files import STDIN, Problem
-from ._cli_io import encode
+from ._cli_io import encode, printable
 from .findings import Finding
 
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
@@ -56,7 +56,8 @@ class TextReport:
 
     def hit(self, hit: Hit) -> None:
         f = hit.finding
-        line = f"{hit.display}:{hit.line}:{hit.column}: {f.entity} {f.score:.2f} {hit.preview}\n"
+        shown = printable(hit.display)
+        line = f"{shown}:{hit.line}:{hit.column}: {f.entity} {f.score:.2f} {hit.preview}\n"
         self._out.write(encode(line))
 
     def close(self, problems: Sequence[Problem]) -> None:
@@ -105,7 +106,7 @@ def artifact_uri(display: str) -> str:
     path = PurePath(display)
     if path.is_absolute():
         return Path(display).as_uri()
-    return quote(path.as_posix())
+    return quote(path.as_posix(), errors="surrogatepass")
 
 
 class SarifReport:

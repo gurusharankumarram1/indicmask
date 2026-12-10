@@ -5,6 +5,48 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Numbers with Unicode spaces (such as the en space or ideographic space) or
+  invisible characters (soft hyphens, direction marks, variation selectors)
+  between their digits are found.
+- `indicmask scan` reads UTF-16 and UTF-32 files that start with a byte order
+  mark; before, they reported no findings.
+- `indicmask scan` does not follow Windows junctions or symbolic links to
+  files, and the new `--no-gitignore` option scans files that `.gitignore`
+  rules would hide. Use it in CI.
+- `indicmask scan --fail-on` with an empty list is a usage error instead of a
+  check that never fails.
+- The pattern checker rejects custom patterns whose variable-width parts can
+  split the same text in too many ways, and folds case like Python beyond
+  ASCII (for example the Kelvin sign).
+- Text with many normalized findings is analyzed in linear instead of
+  quadratic time.
+- A placeholder-shaped token with a large number, such as `<PHONE_999999999>`,
+  no longer uses up a session; a session keeps at most 100,000 reserved
+  numbers.
+- File names in the text report and in error messages have control
+  characters escaped, and names that cannot be encoded no longer stop a scan.
+- A plugin's error is no longer kept as the context of the analyzer's error.
+
+### Changed
+
+- Pseudonyms skip the numbers of placeholder-shaped tokens in the input
+  instead of starting above the highest one: after `<PHONE_1>` and
+  `<PHONE_3>`, the next phone number is `<PHONE_2>`.
+
+### Fixed
+
+- Error classes in the npm package keep their `name` after minification.
+- `Session(ttl_seconds=float("nan"))` is rejected, as in the TypeScript
+  package.
+- An allowlist file with a UTF-8 byte order mark is read; one that is not
+  UTF-8 is a usage error.
+- Large or linked `.gitignore` files are not read, and `**` patterns are
+  matched in polynomial time.
+
 ## [0.1.0] - 2026-12-10
 
 First public release. The API may change before 1.0.

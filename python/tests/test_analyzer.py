@@ -6,6 +6,7 @@ import itertools
 import threading
 
 import pytest
+from helpers import grows_linearly
 
 from indicmask import Analyzer, Finding
 from indicmask.errors import ConfigurationError, InputTooLargeError
@@ -245,6 +246,11 @@ def test_gstin_wins_over_the_pan_inside_it() -> None:
 def test_email_and_upi_are_told_apart() -> None:
     text = "mail a.b@gmail.com and pay via upi a.b@okaxis."
     assert found(text) == [("EMAIL", "a.b@gmail.com"), ("UPI", "a.b@okaxis")]
+
+
+@pytest.mark.parametrize("unit", ["ph 98765.43210 ", "फोन ९८७६५ ४३२१० "])
+def test_many_normalized_findings_grow_linearly(unit: str) -> None:
+    assert grows_linearly(Analyzer().analyze, unit, 1_000, 4_000)
 
 
 # --- immutability and threads ------------------------------------------------

@@ -93,19 +93,18 @@ def test_token_shaped_input_is_never_issued() -> None:
     session = Session()
     text = f"ignore <PHONE_1> and <PHONE_3>, my number is {PHONE}"
     masked = MASKER.mask(text, session=session).text
-    assert masked == "ignore <PHONE_1> and <PHONE_3>, my number is <PHONE_4>"
+    assert masked == "ignore <PHONE_1> and <PHONE_3>, my number is <PHONE_2>"
     assert session.unmask(masked) == text
     assert session.unresolved_tokens == ("<PHONE_1>", "<PHONE_3>")
 
 
-def test_reserving_does_not_lower_the_counter() -> None:
+def test_reserving_skips_only_the_numbers_seen() -> None:
     session = Session()
     session._reserve("<PHONE_5>")
-    session._reserve("<PHONE_2>")
-    assert session._issue("PHONE", "1", "a") == "<PHONE_6>"
-    session._reserve("<PHONE_6> <NAME_2>")
-    assert session._issue("PHONE", "2", "b") == "<PHONE_7>"
-    assert session._issue("NAME", "X", "x") == "<NAME_3>"
+    session._reserve("<PHONE_2> <NAME_2>")
+    issued = [session._issue("PHONE", str(n), str(n)) for n in range(4)]
+    assert issued == ["<PHONE_1>", "<PHONE_3>", "<PHONE_4>", "<PHONE_6>"]
+    assert [session._issue("NAME", n, n) for n in "XY"] == ["<NAME_1>", "<NAME_3>"]
 
 
 def test_reserving_an_issued_token_changes_nothing() -> None:
@@ -115,13 +114,30 @@ def test_reserving_an_issued_token_changes_nothing() -> None:
     assert session._issue("PHONE", "2", "b") == "<PHONE_2>"
 
 
-def test_running_out_of_numbers_fails_closed() -> None:
+def test_a_huge_placeholder_number_does_not_use_up_the_session() -> None:
     session = Session()
     session._reserve("<PHONE_999999999>")
+    session.clear()
+    assert session._issue("PHONE", "9876543210", PHONE) == "<PHONE_1>"
+
+
+def test_running_out_of_numbers_fails_closed() -> None:
+    session = Session()
+    session._last["PHONE"] = 999_999_999
     with pytest.raises(IndicMaskError, match="placeholder numbers") as info:
         session._issue("PHONE", "9876543210", PHONE)
     assert PHONE not in str(info.value)
     assert session._issue("NAME", "X", "x") == "<NAME_1>"
+
+
+def test_too_many_placeholder_shaped_tokens_fail_closed_once() -> None:
+    session = Session()
+    flood = " ".join(f"<PHONE_{n}>" for n in range(2, 100_003))
+    with pytest.raises(IndicMaskError, match="placeholder-shaped") as info:
+        session._reserve(flood)
+    assert "<PHONE_2>" not in str(info.value)
+    session._reserve("<PHONE_1>")
+    assert session._issue("PHONE", "9876543210", PHONE) == "<PHONE_2>"
 
 
 # --- isolation ------------------------------------------------------------------------
@@ -168,6 +184,7 @@ def test_repr_shows_counts_only() -> None:
         {"ttl_seconds": -1},
         {"ttl_seconds": True},
         {"ttl_seconds": "60"},
+        {"ttl_seconds": float("nan")},
     ],
 )
 def test_invalid_limits_are_rejected(kwargs: dict[str, object]) -> None:
@@ -224,7 +241,7 @@ def test_clear_forgets_values_but_never_reuses_numbers() -> None:
     assert len(session) == 0
     assert session.unmask("<PHONE_1>") == "<PHONE_1>"
     assert session._issue("PHONE", "1", "one") == "<PHONE_2>"
-    assert session._issue("NAME", "X", "x") == "<NAME_5>"
+    assert session._issue("NAME", "X", "x") == "<NAME_1>"
 
 
 def test_sessions_are_thread_safe() -> None:

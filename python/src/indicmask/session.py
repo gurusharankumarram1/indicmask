@@ -11,9 +11,10 @@ reused, not even after `clear()` or when an entry was evicted or expired, so a
 placeholder can never come back with a different value.
 
 Collision defense: before masking, placeholder-shaped strings in the input are
-reserved. The session then only issues higher numbers for that entity, so text
-that already contained `<PHONE_3>` can never be turned into someone's phone
-number by `unmask`.
+reserved. The session then skips those numbers for that entity, so text that
+already contained `<PHONE_3>` can never be turned into someone's phone number
+by `unmask`. A session keeps at most 100,000 reserved numbers; input that would
+reserve more raises IndicMaskError and leaves the session as it was.
 """
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ PLACEHOLDER = re.compile(PLACEHOLDER_PATTERN)
 MAX_PLACEHOLDER_CHARS = 44  # "<" + 32-character entity + "_" + 9 digits + ">"
 _PLACEHOLDER_CHARS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")
 _MAX_NUMBER = 999_999_999
+_MAX_RESERVED = 100_000
 
 
 class _Entry(NamedTuple):
@@ -45,7 +47,7 @@ def _limits(max_entries: object, ttl_seconds: object) -> tuple[int, float | None
     if ttl_seconds is not None and (
         not isinstance(ttl_seconds, int | float)
         or isinstance(ttl_seconds, bool)
-        or ttl_seconds <= 0
+        or not ttl_seconds > 0
     ):
         raise ConfigurationError("ttl_seconds must be a positive number or None")
     return max_entries, ttl_seconds
@@ -54,13 +56,16 @@ def _limits(max_entries: object, ttl_seconds: object) -> tuple[int, float | None
 class Session:
     """Placeholders issued while masking, and their original values."""
 
-    __slots__ = ("_by_key", "_entries", "_last", "_lock", "_max", "_ttl", "_unresolved")
+    __slots__ = (
+        "_by_key", "_entries", "_last", "_lock", "_max", "_reserved", "_ttl", "_unresolved",
+    )  # fmt: skip
 
     def __init__(self, *, max_entries: int = 10_000, ttl_seconds: float | None = None) -> None:
         self._max, self._ttl = _limits(max_entries, ttl_seconds)
         self._entries: OrderedDict[str, _Entry] = OrderedDict()  # oldest use first
         self._by_key: dict[tuple[str, str], str] = {}
-        self._last: dict[str, int] = {}  # highest number used or reserved per entity
+        self._last: dict[str, int] = {}  # highest number issued per entity
+        self._reserved: dict[str, set[int]] = {}  # numbers seen in input, above _last
         self._unresolved: tuple[str, ...] = ()
         self._lock = threading.Lock()
 
@@ -117,9 +122,17 @@ class Session:
     def _reserve(self, text: str) -> None:
         """Never issue placeholders that already appear in `text`."""
         with self._lock:
+            seen: dict[str, set[int]] = {}
             for match in PLACEHOLDER.finditer(text):
                 entity, number = match.group(1), int(match.group(2))
-                self._last[entity] = max(self._last.get(entity, 0), number)
+                if number > self._last.get(entity, 0):
+                    seen.setdefault(entity, set()).add(number)
+            for entity, numbers in seen.items():
+                numbers.update(self._reserved.get(entity, ()))
+            total = sum(len(numbers) for numbers in {**self._reserved, **seen}.values())
+            if total > _MAX_RESERVED:
+                raise IndicMaskError("too many placeholder-shaped tokens for one session")
+            self._reserved.update(seen)
 
     def _issue(self, entity: str, canonical: str, value: str) -> str:
         """The placeholder for a value, issuing a new one when needed."""
@@ -140,6 +153,10 @@ class Session:
 
     def _next(self, entity: str) -> str:
         number = self._last.get(entity, 0) + 1
+        reserved = self._reserved.get(entity, set())
+        while number in reserved:
+            reserved.discard(number)
+            number += 1
         if number > _MAX_NUMBER:
             raise IndicMaskError("this session has no placeholder numbers left for this entity")
         self._last[entity] = number

@@ -3,8 +3,9 @@
 // Detection runs on normalized text; every finding is mapped back to the exact
 // span of the original text. Steps:
 // 1. Always: digits of nine Indic scripts and full-width digits become ASCII,
-//    special spaces become plain spaces (one character for one character).
-// 2. Always: zero-width characters next to a digit, with a digit or a digit
+//    Unicode spaces become plain spaces (one character for one character).
+// 2. Always: invisible format characters (zero-width characters, soft hyphens,
+//    direction marks, variation selectors) next to a digit, with a digit or a digit
 //    separator on the other side, are removed; elsewhere they are kept,
 //    because they are valid inside Indic words.
 // 3. paranoid: in mostly-digit runs, look-alike letters become digits.
@@ -23,16 +24,17 @@ export const DIGIT_ZEROS = [
 const DIGIT_CLASS = DIGIT_ZEROS.map(
   (z) => `\\u{${z.toString(16)}}-\\u{${(z + 9).toString(16)}}`,
 ).join("");
-const SPACE_CLASS = "\\u00a0\\u2009\\u202f\\u2007";
+const SPACE_CLASS = "\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000";
 const TRANSLATABLE = new RegExp(`[${DIGIT_CLASS}${SPACE_CLASS}]`, "u");
 const TRANSLATE_ALL = new RegExp(`[${DIGIT_CLASS}${SPACE_CLASS}]`, "gu");
 const TRANSLATED_RUNS: [RegExp, string][] = [
   [new RegExp(`[${DIGIT_CLASS}]{1,1000}`, "gu"), "digits"],
   [new RegExp(`[${SPACE_CLASS}]{1,1000}`, "gu"), "spaces"],
 ];
-const ZW = "\\u200b\\u200c\\u200d\\u2060\\ufeff";
+const ZW =
+  "\\u00ad\\u061c\\u180e\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\ufe00-\\ufe0f\\ufeff";
 const ZW_NEAR_DIGITS = new RegExp(
-  `(?<=[0-9])[${ZW}]+(?=[0-9 ./_-])|(?<=[ ./_-])[${ZW}]+(?=[0-9])`,
+  `(?<=[0-9])[${ZW}]{1,1000}(?=[0-9 ./_-])|(?<=[ ./_-])[${ZW}]{1,1000}(?=[0-9])`,
   "gu",
 );
 const HAS_DIGIT = /[0-9]/u;
@@ -115,9 +117,41 @@ export interface Normalized {
   edits: Edit[];
 }
 
+interface EditIndex {
+  ordered: Edit[];
+  starts: number[];
+  longest: number;
+}
+
+const EDIT_INDEX = new WeakMap<Normalized, EditIndex>();
+
+function editIndex(normalized: Normalized): EditIndex {
+  let index = EDIT_INDEX.get(normalized);
+  if (index === undefined) {
+    const ordered = [...normalized.edits].sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+    const longest = ordered.reduce((most, [a, b]) => Math.max(most, b - a), 0);
+    index = { ordered, starts: ordered.map((e) => e[0]), longest };
+    EDIT_INDEX.set(normalized, index);
+  }
+  return index;
+}
+
+function bisectLeft(sorted: number[], value: number): number {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sorted[mid]! < value) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
 /** Sorted names of the steps that changed the original span [start, end). */
 export function effects(normalized: Normalized, start: number, end: number): string[] {
-  const kinds = new Set(normalized.edits.filter(([a, b]) => a < end && start < b).map((e) => e[2]));
+  const { ordered, starts, longest } = editIndex(normalized);
+  const window = ordered.slice(bisectLeft(starts, start - longest), bisectLeft(starts, end));
+  const kinds = new Set(window.filter(([a, b]) => a < end && start < b).map((e) => e[2]));
   return [...kinds].sort();
 }
 

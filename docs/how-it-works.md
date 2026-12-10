@@ -5,8 +5,9 @@
 `Analyzer.analyze(text)` runs these steps:
 
 1. **Normalize.** A normalized copy of the text is built: Indic and full-width
-   digits become ASCII digits, special spaces become plain spaces, zero-width
-   characters between digits are removed, and the chosen
+   digits become ASCII digits, Unicode spaces become plain spaces, invisible
+   characters between digits (zero-width characters, soft hyphens, direction
+   marks) are removed, and the chosen
    [profile](#normalization-profiles) may join separated digits. A map from
    every normalized position back to the original text is kept.
 2. **Find candidates.** Each recognizer, a bounded regular expression from the
@@ -100,7 +101,7 @@ An `Analyzer` is immutable and safe to share between threads.
 ## Normalization profiles
 
 Detection runs on the normalized text, and spans are mapped back exactly. Indic
-and full-width digits, special spaces and zero-width characters between digits
+and full-width digits, Unicode spaces and invisible characters between digits
 are handled in every profile.
 
 ```python

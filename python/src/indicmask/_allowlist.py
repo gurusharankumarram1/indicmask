@@ -66,4 +66,7 @@ def allowlist_text(folder: Path) -> str | None:
     path = folder / ALLOWLIST_FILE
     if not path.is_file():
         return None
-    return path.read_text(encoding="utf-8")
+    try:
+        return path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        raise ConfigurationError(f"{ALLOWLIST_FILE} is not UTF-8 text") from None

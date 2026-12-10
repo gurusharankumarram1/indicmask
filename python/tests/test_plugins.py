@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import traceback
 from collections.abc import Iterable
 
 import pytest
@@ -84,7 +85,8 @@ def test_plugin_errors_are_wrapped_without_their_message() -> None:
         Analyzer(plugins=[plugin]).analyze("98765 43210")
     assert "98765" not in str(info.value)
     assert info.value.__cause__ is None
-    assert info.value.__suppress_context__
+    assert info.value.__context__ is None
+    assert "leaked" not in "".join(traceback.format_exception(info.value))
 
 
 @pytest.mark.parametrize(

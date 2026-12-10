@@ -21,7 +21,10 @@ assert session.unresolved_tokens == ("<PHONE_2>",)
 - Placeholders resolve only in the session that issued them. There is no
   global store, nothing is written to disk, and a session cannot be pickled.
 - Placeholder-shaped text that is already in the input (`<PHONE_3>`) is never
-  issued, so `unmask` cannot turn text a user typed into someone's value.
+  issued, so `unmask` cannot turn text a user typed into someone's value. Its
+  numbers are skipped, so even `<PHONE_999999999>` does not use up a session.
+  Input with more than 100,000 such tokens in one session raises
+  `IndicMaskError`.
 - `Session(max_entries=10_000, ttl_seconds=None)`: when there are more
   entries, the least recently used one is dropped, and entries expire
   `ttl_seconds` after they were last used. `clear()` forgets all values.

@@ -6,24 +6,35 @@ walked in sorted order and skip:
 - `.git` folders, and paths excluded by `.gitignore` files inside the scanned
   folder (nested files apply below their own folder; a later rule wins;
   `!` re-includes; a trailing `/` matches folders only; a pattern with a
-  slash is anchored to its folder; `*`, `?`, `[...]` and `**` work as in git);
-- binary files: a NUL byte in the first 8 KB;
+  slash is anchored to its folder; `*`, `?`, `[...]` and `**` work as in git),
+  unless the caller turns `.gitignore` files off; a `.gitignore` that is a
+  link, or larger than MAX_IGNORE_BYTES, is not read;
+- binary files: a NUL byte in the first 8 KB, unless the file starts with a
+  UTF-16 or UTF-32 byte order mark;
 - files larger than the size limit (MAX_FILE_BYTES unless the caller gives
   another), which are reported as problems so that a scan never claims to
   have checked them.
 
-Symbolic links to folders are not followed.
+Symbolic links and Windows junctions are not followed.
 """
 
 from __future__ import annotations
 
 import os
+import stat
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
+from functools import cache
 from pathlib import Path
 
+from ._cli_io import ENCODING, text_encoding
+
 MAX_FILE_BYTES = 10 * 1024 * 1024
+MAX_IGNORE_BYTES = 1024 * 1024
+REPARSE_SYMLINK = 0xA000000C
+REPARSE_MOUNT_POINT = 0xA0000003
+_LINK_TAGS = frozenset((REPARSE_SYMLINK, REPARSE_MOUNT_POINT))
 _UNITS = {"GiB": 1024**3, "MiB": 1024**2, "KiB": 1024, "": 1}
 BINARY_PROBE = 8192
 STDIN = "-"
@@ -56,13 +67,17 @@ class _Rule:
 
 
 def _match(pattern: Sequence[str], path: Sequence[str]) -> bool:
-    if not pattern:
-        return not path
-    if pattern[0] == "**":
-        if len(pattern) == 1:
-            return len(path) >= 1
-        return any(_match(pattern[1:], path[i:]) for i in range(len(path) + 1))
-    return bool(path) and fnmatchcase(path[0], pattern[0]) and _match(pattern[1:], path[1:])
+    @cache
+    def matches(p: int, s: int) -> bool:
+        if p == len(pattern):
+            return s == len(path)
+        if pattern[p] == "**":
+            if p + 1 == len(pattern):
+                return s < len(path)
+            return any(matches(p + 1, k) for k in range(s, len(path) + 1))
+        return s < len(path) and fnmatchcase(path[s], pattern[p]) and matches(p + 1, s + 1)
+
+    return matches(0, 0)
 
 
 def _rule(base: tuple[str, ...], line: str) -> _Rule | None:
@@ -111,14 +126,33 @@ class IgnoreRules:
 
 
 def is_binary(path: str | Path) -> bool:
-    """Whether a file holds a NUL byte in its first BINARY_PROBE bytes."""
+    """Whether a file holds a NUL byte in its first BINARY_PROBE bytes and is not UTF-16 or -32."""
     with open(path, "rb") as handle:
-        return b"\x00" in handle.read(BINARY_PROBE)
+        start = handle.read(BINARY_PROBE)
+    return b"\x00" in start and text_encoding(start) == ENCODING
+
+
+def entry_kind(entry: os.DirEntry[str]) -> str | None:
+    """'dir' or 'file' for a folder entry to walk; None for links, junctions and other kinds."""
+    try:
+        if entry.is_symlink():
+            return None
+        if getattr(entry.stat(follow_symlinks=False), "st_reparse_tag", 0) in _LINK_TAGS:
+            return None
+        if entry.is_dir(follow_symlinks=False):
+            return "dir"
+        return "file" if entry.is_file(follow_symlinks=False) else None
+    except OSError:
+        return None
 
 
 def _read_rules(folder: Path) -> list[str]:
+    path = folder / ".gitignore"
     try:
-        return (folder / ".gitignore").read_text(encoding="utf-8", errors="replace").split("\n")
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_IGNORE_BYTES:
+            return []
+        return path.read_text(encoding="utf-8", errors="replace").split("\n")
     except OSError:
         return []
 
@@ -140,12 +174,15 @@ def size_text(size: int) -> str:
     return f"{size} byte{'' if size == 1 else 's'}"
 
 
-def _walk(root: Path, display: str, max_bytes: int) -> Iterator[Target | Problem]:
+def _walk(
+    root: Path, display: str, max_bytes: int, use_gitignore: bool
+) -> Iterator[Target | Problem]:
     rules = IgnoreRules()
     stack: list[tuple[Path, str]] = [(root, "")]
     while stack:
         folder, relative = stack.pop()
-        rules.add(relative, _read_rules(folder))
+        if use_gitignore:
+            rules.add(relative, _read_rules(folder))
         try:
             entries = sorted(os.scandir(folder), key=lambda entry: entry.name)
         except OSError:
@@ -155,10 +192,11 @@ def _walk(root: Path, display: str, max_bytes: int) -> Iterator[Target | Problem
         for entry in entries:
             path = f"{relative}/{entry.name}" if relative else entry.name
             shown = os.path.join(display, *path.split("/"))
-            if entry.is_dir(follow_symlinks=False):
+            kind = entry_kind(entry)
+            if kind == "dir":
                 if entry.name != ".git" and not rules.ignored(path, True):
                     folders.append((Path(entry.path), path))
-            elif entry.is_file() and not rules.ignored(path, False):
+            elif kind == "file" and not rules.ignored(path, False):
                 yield from _file(entry.path, shown, max_bytes)
         stack += reversed(folders)
 
@@ -177,7 +215,7 @@ def _file(path: str, shown: str, max_bytes: int) -> Iterator[Target | Problem]:
 
 
 def scan_targets(
-    paths: Sequence[str], max_bytes: int = MAX_FILE_BYTES
+    paths: Sequence[str], max_bytes: int = MAX_FILE_BYTES, use_gitignore: bool = True
 ) -> Iterator[Target | Problem]:
     """The inputs to scan for the given command-line paths; none or '-' means stdin.
 
@@ -190,7 +228,7 @@ def scan_targets(
         if given == STDIN:
             yield Target(None, STDIN)
         elif os.path.isdir(given):
-            yield from _walk(Path(given), given, max_bytes)
+            yield from _walk(Path(given), given, max_bytes, use_gitignore)
         elif os.path.isfile(given):
             yield Target(given, given)
         else:

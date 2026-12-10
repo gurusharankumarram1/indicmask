@@ -42,17 +42,11 @@ describe("Session", () => {
   it("never issues placeholders that appear in the input", () => {
     const session = new Session();
     reserve(session, "see <PHONE_3> and <PHONE_1>");
-    expect(issue(session, "PHONE", "9876543210", "x")).toBe("<PHONE_4>");
+    expect(issue(session, "PHONE", "9876543210", "x")).toBe("<PHONE_2>");
     reserve(session, "<PHONE_2>");
-    expect(issue(session, "PHONE", "9123456789", "y")).toBe("<PHONE_5>");
+    expect(issue(session, "PHONE", "9123456789", "y")).toBe("<PHONE_4>");
     const masked = new Masker().mask("<PHONE_1> is not 98765 43210", { session: new Session() });
     expect(masked.text).toBe("<PHONE_1> is not <PHONE_2>");
-  });
-
-  it("fails closed when numbers run out", () => {
-    const session = new Session();
-    reserve(session, "<PHONE_999999999>");
-    expect(() => issue(session, "PHONE", "9876543210", "x")).toThrow(IndicMaskError);
   });
 
   it("resolves placeholders only in the issuing session", () => {
@@ -62,6 +56,25 @@ describe("Session", () => {
     const masked = masker.mask(PROMPT, { session: alice }).text;
     expect(bob.unmask(masked)).toBe(masked);
     expect(alice.unmask(masked)).toBe(PROMPT);
+  });
+});
+
+describe("Session reservations", () => {
+  it("a huge placeholder number does not use up the session", () => {
+    const session = new Session();
+    reserve(session, "<PHONE_999999999>");
+    session.clear();
+    expect(issue(session, "PHONE", "9876543210", "x")).toBe("<PHONE_1>");
+  });
+
+  it("too many placeholder-shaped tokens fail closed once", () => {
+    const session = new Session();
+    const flood = Array.from({ length: 100_001 }, (_, i) => `<PHONE_${String(i + 2)}>`).join(" ");
+    expect(() => {
+      reserve(session, flood);
+    }).toThrow(IndicMaskError);
+    reserve(session, "<PHONE_1>");
+    expect(issue(session, "PHONE", "9876543210", "x")).toBe("<PHONE_2>");
   });
 });
 

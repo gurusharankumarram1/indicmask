@@ -22,8 +22,14 @@ SCRIPT_ZEROS = {
     "odia": 0x0B66, "tamil": 0x0BE6, "telugu": 0x0C66, "kannada": 0x0CE6,
     "malayalam": 0x0D66, "fullwidth": 0xFF10,
 }  # fmt: skip
-ZERO_WIDTH = ["\u200b", "\u200c", "\u200d", "\u2060", "\ufeff"]
-SPACES = ["\u00a0", "\u2009", "\u202f", "\u2007"]
+ZERO_WIDTH = [
+    "\u200b", "\u200c", "\u200d", "\u2060", "\ufeff", "\u00ad", "\u200e", "\u200f", "\u202c",
+    "\u2066", "\u2061", "\u061c", "\u180e", "\ufe0f",
+]  # fmt: skip
+SPACES = [
+    "\u00a0", "\u2009", "\u202f", "\u2007", "\u2002", "\u2003", "\u200a", "\u205f", "\u3000",
+    "\u1680",
+]  # fmt: skip
 
 
 def _digits(zero: int) -> str:
@@ -51,8 +57,8 @@ def test_special_spaces_become_plain_spaces(space: str) -> None:
     assert normalize(f"98765{space}43210", "strict")[0] == "98765 43210"
 
 
-def test_other_spaces_are_left_alone() -> None:
-    assert normalize("a\u2003b\tc", "strict")[0] == "a\u2003b\tc"
+def test_tabs_and_line_breaks_are_left_alone() -> None:
+    assert normalize("a\tb\nc\u2028d", "strict")[0] == "a\tb\nc\u2028d"
 
 
 @pytest.mark.parametrize("zw", ZERO_WIDTH)

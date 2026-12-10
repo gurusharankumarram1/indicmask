@@ -2,7 +2,7 @@
 
     indicmask scan [PATH ...] [--format text|json|sarif] [--profile P] [--threshold F]
                    [--entities LIST] [--exclude LIST] [--fail-on LIST]
-                   [--secret-env VAR] [--max-file-size SIZE]
+                   [--secret-env VAR] [--max-file-size SIZE] [--no-gitignore]
     indicmask mask [PATH] [--strategy S] [--per-entity PHONE=partial,...] [--out PATH]
                    [--secret-env VAR]
     indicmask entities
@@ -89,6 +89,7 @@ def _parser(out: BinaryIO, err: TextIO) -> _Parser:
     scan.add_argument("--fail-on", type=_names, metavar="LIST")
     scan.add_argument("--secret-env", metavar="VAR")
     scan.add_argument("--max-file-size", type=_size, default=MAX_FILE_BYTES, metavar="SIZE")
+    scan.add_argument("--no-gitignore", action="store_true")
     mask = commands.add_parser("mask", help="write the input with personal data masked")
     mask.add_argument("path", nargs="?", default="-", metavar="PATH")
     mask.add_argument("--strategy", choices=STRATEGIES, default="redact")
@@ -182,12 +183,16 @@ def _scan(args: argparse.Namespace, stdin: BinaryIO, stdout: BinaryIO, stderr: T
         exclude=args.exclude,
     )
     fail_on = args.fail_on
+    if fail_on == []:
+        raise ConfigurationError("--fail-on: no entity given")
     if fail_on is not None:
         known = Analyzer().supported_entities
         unknown = [name for name in fail_on if name not in known]
         if unknown:
             raise ConfigurationError(f"--fail-on: unknown entity {unknown[0]!r}")
-    options = ScanOptions(args.paths, args.format, fail_on, args.secret_env, args.max_file_size)
+    options = ScanOptions(
+        args.paths, args.format, fail_on, args.secret_env, args.max_file_size, not args.no_gitignore
+    )
     return run_scan(analyzer, options, stdin, stdout, stderr)
 
 

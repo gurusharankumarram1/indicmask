@@ -6,7 +6,7 @@ indicmask` works the same.
 ```bash
 indicmask scan [PATH ...] [--format text|json|sarif] [--profile P] [--threshold F]
                [--entities LIST] [--exclude LIST] [--fail-on LIST]
-               [--secret-env VAR] [--max-file-size SIZE]
+               [--secret-env VAR] [--max-file-size SIZE] [--no-gitignore]
 indicmask mask [PATH] [--strategy S] [--per-entity PHONE=partial,...] [--out PATH]
                [--secret-env VAR]
 indicmask entities
@@ -15,7 +15,8 @@ indicmask version
 
 A missing `PATH` or `-` reads standard input. Input is streamed in blocks, so
 memory use stays the same for any input size. Bytes that are not UTF-8 and all
-line endings pass through unchanged.
+line endings pass through unchanged. `scan` also reads UTF-16 and UTF-32 files
+that start with a byte order mark, as PowerShell and Notepad write them.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -42,13 +43,17 @@ summary line goes to standard error.
 
 Folders are walked in sorted order. `.git` folders and paths excluded by
 `.gitignore` files inside the scanned folder are skipped, as are binary files
-(a NUL byte in the first 8 KB). Files larger than 10 MiB are not scanned and
+(a NUL byte in the first 8 KB). Symbolic links and Windows junctions are not
+followed. In CI, scan with `--no-gitignore`: a `.gitignore` added to the
+repository could otherwise hide files from the scan, including files that are
+committed. Files larger than 10 MiB are not scanned and
 make the exit code 3, so a scan never looks clean when it is not; name such a
 file directly to scan it, or raise the limit with `--max-file-size`, given in
 bytes or with `KiB`, `MiB` or `GiB` (`--max-file-size 50MiB`).
 
 `--fail-on PAN,AADHAAR` still reports every finding but returns 1 only for
-those entities.
+those entities. An empty list is a usage error, so a CI variable that is not
+set cannot turn the check off.
 
 ## mask
 

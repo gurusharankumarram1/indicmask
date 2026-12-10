@@ -34,6 +34,10 @@ SAFE = [
     "[a-]",
     "[^0-9]",
     "a{0,3}?b",
+    "[a-z]{0,100}[0-9]{0,100}",
+    "[0-9]{0,1000}x[0-9]{0,1000}",
+    "[0-9]{0,1000}x{1,3}[0-9]{0,1000}",
+    "[0-9]{1,3}[ -]?[0-9]{1,3}",
 ]
 
 UNSAFE = [
@@ -88,6 +92,18 @@ UNSAFE = [
     ("\\u12", "escape"),
     ("\\xZ1", "escape"),
     ("a\\", "escape"),
+    ("[0-9]{0,1000}[0-9]{0,1000}x", "ambiguous"),
+    ("[0-9]{0,1000}[0-9]{0,1000}[0-9]{0,1000}x", "ambiguous"),
+    ("[0-9]{0,1000}[a-z]{0,10}[0-9]{0,1000}", "ambiguous"),
+    ("[0-9]{0,1000}[0-9]{4}[0-9]{0,1000}", "ambiguous"),
+    ("(?=[0-9]{0,1000}[0-9]{0,1000}x)y", "ambiguous"),
+    ("(?:[0-9]{0,200}|[a-z]){0,1}[0-9]{0,200}", "ambiguous"),
+]
+
+UNSAFE_IGNORING_CASE = [
+    ("(?:[k]{1,1000}[\u212a]){1,1000}x", "nested"),
+    ("[s]{0,1000}[\u017f]{0,1000}x", "ambiguous"),
+    ("[\u03c3]{0,1000}[\u03c2]{0,1000}x", "ambiguous"),
 ]
 
 
@@ -101,6 +117,13 @@ def test_safe_patterns_pass_and_compile(pattern: str) -> None:
 def test_unsafe_patterns_are_rejected(pattern: str, reason: str) -> None:
     with pytest.raises(UnsafePatternError, match=reason):
         check_pattern(pattern)
+
+
+@pytest.mark.parametrize(("pattern", "reason"), UNSAFE_IGNORING_CASE)
+def test_case_folding_follows_python_beyond_ascii(pattern: str, reason: str) -> None:
+    check_pattern(pattern.replace("{0,1000}", "{0,2}").replace("{1,1000}", "{1,2}"))
+    with pytest.raises(UnsafePatternError, match=reason):
+        check_pattern(pattern, ignore_case=True)
 
 
 def test_error_is_an_indicmask_error_and_reports_position_not_pattern() -> None:
