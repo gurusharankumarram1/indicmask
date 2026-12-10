@@ -10,7 +10,8 @@ from typing import Any
 
 import pytest
 
-from indicmask import Analyzer, Masker, __version__
+from indicmask import Analyzer, Masker, __version__, _cli_scan
+from indicmask._cli_files import Target
 from indicmask.cli import main
 
 SECRET = "cli-tests-secret-key-0123456789abcdef"
@@ -142,7 +143,7 @@ def test_max_file_size_rejects_bad_values(value: str) -> None:
 
 
 def test_invalid_utf8_is_scanned_and_kept(tmp_path: Path) -> None:
-    path = write(tmp_path / "x.log", b"\xff\xfe junk mob 98765 43210\n")
+    path = write(tmp_path / "x.log", b"\xc3\x28 junk mob 98765 43210\n")
     assert run("scan", str(path)).text == f"{path}:1:13: PHONE 1.00 XXXXX X3210\n"
 
 
@@ -279,3 +280,50 @@ def test_help_exits_0() -> None:
     assert result.code == 0
     assert "scan" in result.text
     assert "mask" in result.text
+
+
+# --- regressions --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("value", ["", ",", " , "])
+def test_an_empty_fail_on_list_is_a_usage_error(value: str) -> None:
+    result = run("scan", "--fail-on", value, stdin=PHONE_LINE)
+    assert result.code == 2
+    assert "--fail-on" in result.err
+
+
+@pytest.mark.parametrize("encoding", ["utf-16", "utf-32"])
+def test_files_with_a_byte_order_mark_are_decoded(tmp_path: Path, encoding: str) -> None:
+    path = write(tmp_path / "data.csv", f"name\n{PHONE_LINE}".encode(encoding))
+    result = run("scan", str(path))
+    assert result.code == 1
+    assert result.text == f"{path}:2:5: PHONE 1.00 XXXXX X3210\n"
+
+
+def test_no_gitignore_scans_ignored_files(tmp_path: Path) -> None:
+    write(tmp_path / "sub" / ".gitignore", "*\n")
+    write(tmp_path / "sub" / "notes.txt", PHONE_LINE)
+    assert run("scan", str(tmp_path)).code == 0
+    assert run("scan", "--no-gitignore", str(tmp_path)).code == 1
+
+
+def test_control_characters_in_names_are_escaped() -> None:
+    result = run("scan", "missing\x1b]52;c;eA==\x07\r\nfake.txt")
+    assert result.code == 3
+    for raw in ("\x1b", "\r", "\x07"):
+        assert raw not in result.err
+    assert "missing\\x1b]52;c;eA==\\x07\\r\\nfake.txt" in result.err
+
+
+def test_names_that_cannot_be_encoded_do_not_stop_the_report(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    targets = [Target(None, "bad\ud800")]
+    monkeypatch.setattr(_cli_scan, "scan_targets", lambda *_a, **_k: iter(targets))
+    for kind in ("text", "json"):
+        result = run("scan", "--format", kind, stdin=PHONE_LINE)
+        assert result.code == 1, kind
+        assert b"\\ud800" in result.out, kind
+    sarif = run("scan", "--format", "sarif", stdin=PHONE_LINE)
+    location = sarif.json()["runs"][0]["results"][0]["locations"][0]["physicalLocation"]
+    assert location["artifactLocation"]["uri"] == "bad%ED%A0%80"

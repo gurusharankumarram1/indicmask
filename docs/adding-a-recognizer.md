@@ -29,8 +29,10 @@ Add an entry to `spec/recognizers.json`:
   in the subset that Python `re` and JavaScript `RegExp` treat alike: bounded
   quantifiers only (`{m,n}`, never `*` or `+` on a group), no backreferences,
   no inline flags such as `(?i)`, and explicit boundaries like
-  `(?<![A-Za-z0-9])` instead of `\b`. Every match must contain a digit or an
-  `@`. The spec tests reject anything else.
+  `(?<![A-Za-z0-9])` instead of `\b`. Variable-width parts that can match the
+  same characters, such as `[0-9]{0,9}[0-9]{0,9}`, need a part between them
+  that neither can match. Every match must contain a digit or an `@`. The spec
+  tests reject anything else.
 - `flags` may hold `IGNORECASE`; nothing else.
 - `trigger` is `digits`, `at_sign` or `upper_run`: the recognizer is skipped
   when the text has none.

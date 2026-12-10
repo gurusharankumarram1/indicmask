@@ -101,3 +101,23 @@ describe("adversarial input", { timeout: SUITE_TIMEOUT_MS }, () => {
     }
   });
 });
+
+/** Fastest of five runs: other programs can slow one run, not all of them. */
+function fastestMs(fn: () => unknown): number {
+  let fastest = Infinity;
+  for (let run = 0; run < 5; run++) {
+    const start = performance.now();
+    fn();
+    fastest = Math.min(fastest, performance.now() - start);
+  }
+  return fastest;
+}
+
+describe("growth", { timeout: SUITE_TIMEOUT_MS }, () => {
+  it.each(["ph 98765.43210 ", "फोन ९८७६५ ४३२१० "])("many normalized findings: %s", (unit) => {
+    const analyzer = new Analyzer();
+    const small = fastestMs(() => analyzer.analyze(unit.repeat(1_000)));
+    const large = fastestMs(() => analyzer.analyze(unit.repeat(4_000)));
+    expect(large).toBeLessThanOrEqual(2 * 4 * small + 5);
+  });
+});

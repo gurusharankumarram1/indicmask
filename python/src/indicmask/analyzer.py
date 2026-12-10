@@ -26,7 +26,7 @@ from ._overlaps import resolve_overlaps
 from ._spec_sections import TranscriptTarget
 from .context import ContextHits, ContextIndex, default_index
 from .errors import ConfigurationError, IndicMaskError, InputTooLargeError
-from .findings import Finding, RecognizerPlugin
+from .findings import Finding, RawFinding, RecognizerPlugin
 from .names import NameFinder, default_finder
 from .normalize import PROFILES, Normalized, Profile, normalize_detailed
 from .recognizers import TRIGGERS, CompiledRecognizer, Window, builtin_recognizers, scan_windows
@@ -74,6 +74,14 @@ def _window_margins(recognizers: tuple[CompiledRecognizer, ...]) -> dict[str, in
     for recognizer in recognizers:
         margins[recognizer.anchor] = max(margins.get(recognizer.anchor, 0), recognizer.spec.max_len)
     return margins
+
+
+def _run_plugin(plugin: RecognizerPlugin, text: str) -> list[RawFinding] | None:
+    """The plugin's findings, or None when it raised; its error may quote the text."""
+    try:
+        return list(plugin.analyze(text))
+    except Exception:
+        return None
 
 
 class Analyzer:
@@ -295,10 +303,9 @@ class Analyzer:
     def _plugin_candidates(self, text: str) -> list[_Candidate]:
         found: list[_Candidate] = []
         for index, plugin in enumerate(self._plugins):
-            try:
-                results = list(plugin.analyze(text))
-            except Exception:
-                raise IndicMaskError(f"plugin {plugin.name!r} raised an error") from None
+            results = _run_plugin(plugin, text)
+            if results is None:
+                raise IndicMaskError(f"plugin {plugin.name!r} raised an error")
             for item in results:
                 raw = check_raw(plugin, item, len(text))
                 if raw.entity not in self._entities:

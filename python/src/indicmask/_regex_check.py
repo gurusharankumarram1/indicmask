@@ -8,7 +8,10 @@ and JavaScript `RegExp` and cannot backtrack catastrophically:
 - every quantifier has an upper bound (at most 1000);
 - a repeated group may not contain an alternation, and a variable-width part
   inside it needs a mandatory character that it cannot match, so the engine
-  always knows where one repetition ends.
+  always knows where one repetition ends;
+- in any sequence, variable-width parts that can match the same characters,
+  with no mandatory part between them that neither can match, may together
+  split a text in at most AMBIGUITY_LIMIT ways.
 
 The checker parses the pattern itself instead of trusting a regex engine, so
 the same rules can be applied to custom patterns at run time.
@@ -20,6 +23,10 @@ import re
 
 from ._regex_ast import Alt, Atom, CharSet, Group, Node, Parser, Repeat, Seq, fail
 from .errors import UnsafePatternError
+
+AMBIGUITY_LIMIT = 10_000
+_EVERYTHING = CharSet((), negated=True)
+_NOTHING = CharSet(())
 
 __all__ = [
     "CharSet",
@@ -89,6 +96,8 @@ class _Checker:
                 fail("lookbehind must have a fixed width", node.pos)
         if isinstance(node, Repeat) and node.high > 1:
             self.check_repeat_body(node.body, node.pos)
+        if isinstance(node, Seq):
+            self.check_sequence(node)
         for child in _children(node):
             self.check(child)
 
@@ -112,6 +121,61 @@ class _Checker:
         for index, chars in variable:
             if not any(i != index and chars.disjoint(m) for i, m in mandatory):
                 fail("nested variable-width repeat without a disjoint separator", pos)
+
+    def alphabet(self, node: Node) -> CharSet:
+        """Every character `node` can consume."""
+        ranges: list[tuple[int, int]] = []
+        for atom in _consumed_atoms(node):
+            chars = self.chars(atom)
+            if chars.negated:
+                return _EVERYTHING
+            ranges += chars.ranges
+        return CharSet(tuple(ranges))
+
+    def edge(self, node: Node, last: bool) -> CharSet:
+        """Every character that can be the first (or, with `last`, the final) one consumed."""
+        if isinstance(node, Atom):
+            return self.chars(node)
+        if isinstance(node, Group):
+            return self.edge(node.body, last) if node.kind == "group" else _NOTHING
+        if isinstance(node, Repeat):
+            return self.edge(node.body, last) if node.high else _NOTHING
+        if isinstance(node, Alt):
+            return _union(*(self.edge(branch, last) for branch in node.branches))
+        result = _NOTHING
+        for item in reversed(node.items) if last else node.items:
+            result = _union(result, self.edge(item, last))
+            if width(item)[0] >= 1:
+                break
+        return result
+
+    def check_sequence(self, node: Seq) -> None:
+        alphabet = tails = _NOTHING
+        splits = 1
+        for item in _flatten(node):
+            low, high = width(item)
+            chars = self.alphabet(item)
+            if low >= 1 and chars.disjoint(alphabet):
+                alphabet, tails, splits = _NOTHING, _NOTHING, 1
+            alphabet = _union(alphabet, chars)
+            if low == high:
+                continue
+            count = high - low + 1
+            if self.edge(item, last=False).disjoint(tails):
+                splits = max(splits, count)
+            elif (splits := splits * count) > AMBIGUITY_LIMIT:
+                fail("ambiguous variable-width parts without a disjoint separator", _pos(item))
+            tails = _union(tails, self.edge(item, last=True))
+
+
+def _pos(node: Node) -> int:
+    return node.pos if isinstance(node, Group | Repeat) else 0
+
+
+def _union(*sets: CharSet) -> CharSet:
+    if any(chars.negated for chars in sets):
+        return _EVERYTHING
+    return CharSet(tuple(r for chars in sets for r in chars.ranges))
 
 
 def check_pattern(pattern: str, *, ignore_case: bool = False) -> None:

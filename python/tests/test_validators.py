@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 from importlib import resources
+from types import SimpleNamespace
 
 import pytest
 from checksums import gstin_char, luhn_digit, verhoeff_digit
@@ -25,6 +26,18 @@ VECTORS = [
     for sample in entry[key]
 ]
 TODAY = dt.date.today()
+
+
+class _FrozenDate(dt.date):
+    @classmethod
+    def today(cls) -> _FrozenDate:
+        return cls(TODAY.year, TODAY.month, TODAY.day)
+
+
+@pytest.fixture
+def frozen_today(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The validators' today is TODAY, so a run that passes midnight cannot fail."""
+    monkeypatch.setattr(v, "dt", SimpleNamespace(date=_FrozenDate))
 
 
 @pytest.mark.parametrize(("name", "sample", "expected"), VECTORS)
@@ -259,6 +272,7 @@ def test_upi_handle_rules(value: str, expected: bool) -> None:
     assert v.upi_handle(value) is expected
 
 
+@pytest.mark.usefixtures("frozen_today")
 def test_bharat_series_year_window() -> None:
     year = TODAY.year % 100
     assert v.vehicle_region(f"{year:02d} BH 1234 AB")
@@ -273,6 +287,7 @@ def test_vehicle_accepts_region_codes(code: str) -> None:
     assert v.dl_region_year(f"{code}01 2010 1234567")
 
 
+@pytest.mark.usefixtures("frozen_today")
 def test_licence_year_window() -> None:
     assert v.dl_region_year(f"MH01 {TODAY.year} 1234567")
     assert not v.dl_region_year(f"MH01 {TODAY.year + 1} 1234567")
@@ -281,6 +296,7 @@ def test_licence_year_window() -> None:
     assert not v.dl_region_year("QQ01 2010 1234567")
 
 
+@pytest.mark.usefixtures("frozen_today")
 def test_real_date_today_and_tomorrow() -> None:
     today = TODAY.strftime("%d/%m/%Y")
     tomorrow = (TODAY + dt.timedelta(days=1)).strftime("%d/%m/%Y")

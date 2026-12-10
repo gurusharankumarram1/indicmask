@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import cache
 from typing import NoReturn
 
 from .errors import UnsafePatternError
@@ -31,14 +32,21 @@ def _merge(ranges: tuple[Range, ...]) -> list[Range]:
     return merged
 
 
+@cache
+def _case_partners(lo: int, hi: int) -> tuple[Range, ...]:
+    """Each character that IGNORECASE matches with one in [lo, hi], those included."""
+    partners: set[int] = set()
+    for code in range(lo, hi + 1):
+        ch = chr(code)
+        for other in (ch.lower(), ch.upper(), ch.upper().lower(), ch.lower().upper()):
+            if len(other) == 1:
+                partners.add(ord(other))
+    return tuple((code, code) for code in sorted(partners))
+
+
 def _fold_case(ranges: tuple[Range, ...]) -> tuple[Range, ...]:
-    extra: list[Range] = []
-    for lo, hi in ranges:
-        for first, last, shift in ((65, 90, 32), (97, 122, -32)):
-            a, b = max(lo, first), min(hi, last)
-            if a <= b:
-                extra.append((a + shift, b + shift))
-    return ranges + tuple(extra)
+    extra = [partner for lo, hi in ranges for partner in _case_partners(lo, hi)]
+    return tuple(_merge(ranges + tuple(extra)))
 
 
 @dataclass(frozen=True)

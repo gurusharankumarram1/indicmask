@@ -42,3 +42,10 @@
 {"id": "scripts-042", "tags": ["zero_width", "not_detect"], "text": "नम​स्ते क्‍ष 2024", "expect": []}
 {"id": "scripts-043", "tags": ["spaces", "phone", "detect"], "text": "mob 98765 43210", "expect": [{"entity": "PHONE", "start": 4, "end": 15, "value": "98765 43210"}]}
 {"id": "scripts-044", "tags": ["spaces", "aadhaar", "detect"], "text": "aadhaar 2345 6789 0124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345 6789 0124"}]}
+{"id": "scripts-045", "tags": ["spaces", "phone", "detect"], "text": "mobile 98765 43210", "expect": [{"entity": "PHONE", "start": 7, "end": 18, "value": "98765 43210"}]}
+{"id": "scripts-046", "tags": ["spaces", "phone", "detect"], "text": "mob 98765　43210", "expect": [{"entity": "PHONE", "start": 4, "end": 15, "value": "98765　43210"}]}
+{"id": "scripts-047", "tags": ["spaces", "aadhaar", "detect"], "text": "aadhaar 2345 6789 0124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345 6789 0124"}]}
+{"id": "scripts-048", "tags": ["zero_width", "aadhaar", "detect"], "text": "aadhaar 2345­6789­0124", "expect": [{"entity": "AADHAAR", "start": 8, "end": 22, "value": "2345­6789­0124"}]}
+{"id": "scripts-049", "tags": ["zero_width", "phone", "detect"], "text": "फोन 98765‎43210", "expect": [{"entity": "PHONE", "start": 4, "end": 15, "value": "98765‎43210"}]}
+{"id": "scripts-050", "tags": ["zero_width", "phone", "detect"], "options": {"profile": "paranoid"}, "text": "call 98765‬⁦43210", "expect": [{"entity": "PHONE", "start": 5, "end": 17, "value": "98765‬⁦43210"}]}
+{"id": "scripts-051", "tags": ["zero_width", "spaces", "not_detect"], "text": "kul 100 rupaye, सि­फ़ारिश क्‍ष", "expect": []}

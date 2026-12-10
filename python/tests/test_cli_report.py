@@ -230,6 +230,27 @@ def test_allowlist_needs_a_key_and_valid_lines(
     assert "ABCPE1234F" not in err
 
 
+def test_an_allowlist_with_a_byte_order_mark_is_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("INDICMASK_SECRET", SECRET)
+    allowed = _hash("PAN", "ABCPE1234F")
+    (tmp_path / ".indicmask-allow").write_text(f"{allowed}\n", encoding="utf-8-sig")
+    assert run("scan", stdin="PAN ABCPE1234F\n")[0] == 0
+
+
+def test_an_allowlist_that_is_not_utf8_is_a_usage_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("INDICMASK_SECRET", SECRET)
+    (tmp_path / ".indicmask-allow").write_bytes(b"PAN_\xff\xfe\n")
+    code, _, err = run("scan", stdin="x")
+    assert code == 2
+    assert err == "indicmask: error: .indicmask-allow is not UTF-8 text\n"
+
+
 def test_scan_reads_the_allowlist_key_from_secret_env(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -4,8 +4,9 @@ Detection runs on normalized text; every finding is mapped back to the exact
 span of the original text. Steps:
 
 1. Always: digits of nine Indic scripts and full-width digits become ASCII,
-   special spaces become plain spaces (one character for one character).
-2. Always: zero-width characters are removed when they sit next to a digit and
+   Unicode spaces become plain spaces (one character for one character).
+2. Always: invisible format characters (zero-width characters, soft hyphens,
+   direction marks, variation selectors) are removed when they sit next to a digit and
    the other side is a digit or a digit separator. Elsewhere they are kept,
    because they are valid inside Indic words.
 3. `paranoid`: in mostly-digit runs, look-alike letters become digits.
@@ -19,9 +20,10 @@ removals.
 from __future__ import annotations
 
 import re
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Literal, get_args
 
 from .errors import ConfigurationError
@@ -31,7 +33,7 @@ PROFILES: tuple[Profile, ...] = get_args(Profile)
 
 _DIGIT_ZEROS = (0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0xFF10)
 _DIGIT_CHARS = "".join(chr(zero + i) for zero in _DIGIT_ZEROS for i in range(10))
-_SPACE_CHARS = "\u00a0\u2009\u202f\u2007"
+_SPACE_CHARS = "\u00a0\u1680" + "".join(map(chr, range(0x2000, 0x200B))) + "\u202f\u205f\u3000"
 _TRANSLATE = {ord(ch): str(i % 10) for i, ch in enumerate(_DIGIT_CHARS)} | {
     ord(ch): " " for ch in _SPACE_CHARS
 }
@@ -40,8 +42,10 @@ _TRANSLATED_RUNS = (
     (re.compile(f"[{_DIGIT_CHARS}]{{1,1000}}"), "digits"),
     (re.compile(f"[{_SPACE_CHARS}]{{1,1000}}"), "spaces"),
 )
-_ZW = "\u200b\u200c\u200d\u2060\ufeff"
-_ZW_NEAR_DIGITS = re.compile(f"(?<=[0-9])[{_ZW}]+(?=[0-9 ./_-])|(?<=[ ./_-])[{_ZW}]+(?=[0-9])")
+_ZW = "\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufe00-\ufe0f\ufeff"
+_ZW_NEAR_DIGITS = re.compile(
+    f"(?<=[0-9])[{_ZW}]{{1,1000}}(?=[0-9 ./_-])|(?<=[ ./_-])[{_ZW}]{{1,1000}}(?=[0-9])"
+)
 _HAS_DIGIT = re.compile(r"[0-9]")
 
 HOMOGLYPHS = {"O": "0", "o": "0", "I": "1", "l": "1", "|": "1", "S": "5", "B": "8"}
@@ -117,9 +121,16 @@ class Normalized:
     offsets: OffsetMap
     edits: tuple[Edit, ...]
 
+    @cached_property
+    def _by_start(self) -> tuple[tuple[Edit, ...], list[int], int]:
+        ordered = tuple(sorted(self.edits))
+        return ordered, [a for a, _, _ in ordered], max((b - a for a, b, _ in ordered), default=0)
+
     def effects(self, start: int, end: int) -> tuple[str, ...]:
         """Sorted names of the steps that changed the original span [start, end)."""
-        return tuple(sorted({kind for a, b, kind in self.edits if a < end and start < b}))
+        ordered, starts, longest = self._by_start
+        window = ordered[bisect_left(starts, start - longest) : bisect_left(starts, end)]
+        return tuple(sorted({kind for a, b, kind in window if a < end and start < b}))
 
 
 def _merge(ranges: Iterable[tuple[int, int]]) -> list[tuple[int, int]]:

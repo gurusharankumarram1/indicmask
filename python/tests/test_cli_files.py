@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+import os
+import stat
+import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+from helpers import best_seconds
 
 from indicmask._cli_files import (
     MAX_FILE_BYTES,
+    MAX_IGNORE_BYTES,
     IgnoreRules,
     Problem,
+    entry_kind,
     is_binary,
     parse_size,
     scan_targets,
@@ -173,3 +180,82 @@ def test_gitignore_outside_the_scanned_folder_is_not_read(tmp_path: Path) -> Non
     write(tmp_path, "sub/a.txt")
     targets = list(scan_targets([str(tmp_path / "sub")]))
     assert [Path(t.path or "").name for t in targets] == ["a.txt"]
+
+
+@pytest.mark.parametrize("encoding", ["utf-16", "utf-16-le", "utf-16-be", "utf-32", "utf-8-sig"])
+def test_text_with_a_byte_order_mark_is_not_binary(tmp_path: Path, encoding: str) -> None:
+    text = "mob 98765 43210\n".encode(encoding)
+    if encoding in ("utf-16-le", "utf-16-be"):
+        text = "﻿mob 98765 43210\n".encode(encoding)
+    write(tmp_path, "notes.txt", text)
+    assert not is_binary(tmp_path / "notes.txt")
+    assert found(tmp_path) == ["notes.txt"]
+
+
+class _Entry:
+    """A stand-in for os.DirEntry: what kind of entry it is, without touching the disk."""
+
+    def __init__(self, kind: str, link: bool = False, tag: int = 0) -> None:
+        self.kind, self.link, self.tag = kind, link, tag
+
+    def is_symlink(self) -> bool:
+        return self.link
+
+    def is_dir(self, follow_symlinks: bool = True) -> bool:
+        return self.kind == "dir" and (follow_symlinks or not self.link)
+
+    def is_file(self, follow_symlinks: bool = True) -> bool:
+        return self.kind == "file" and (follow_symlinks or not self.link)
+
+    def stat(self, follow_symlinks: bool = True) -> object:
+        return SimpleNamespace(st_reparse_tag=self.tag)
+
+
+@pytest.mark.parametrize(
+    ("entry", "kind"),
+    [
+        (_Entry("dir"), "dir"),
+        (_Entry("file"), "file"),
+        (_Entry("dir", link=True), None),
+        (_Entry("file", link=True), None),
+        (_Entry("dir", tag=stat.IO_REPARSE_TAG_MOUNT_POINT), None),
+        (_Entry("dir", tag=stat.IO_REPARSE_TAG_SYMLINK), None),
+        (_Entry("other"), None),
+    ],
+)
+def test_links_junctions_and_special_files_are_not_walked(entry: _Entry, kind: str | None) -> None:
+    assert entry_kind(entry) == kind  # type: ignore[arg-type]
+
+
+def test_a_linked_folder_outside_the_tree_is_not_scanned(tmp_path: Path) -> None:
+    outside = write(tmp_path, "outside/secret.txt", "PAN ABCPE1234F\n").parent
+    root = write(tmp_path, "root/notes.txt").parent
+    link = root / "linked"
+    if os.name == "nt":
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(outside)], check=True,
+                       capture_output=True)  # fmt: skip
+    else:
+        link.symlink_to(outside, target_is_directory=True)
+    assert found(root) == ["notes.txt"]
+
+
+def test_gitignore_rules_can_be_turned_off(tmp_path: Path) -> None:
+    write(tmp_path, "sub/.gitignore", "*\n")
+    write(tmp_path, "sub/notes.txt", "PAN ABCPE1234F\n")
+    assert found(tmp_path) == []
+    targets = scan_targets([str(tmp_path)], use_gitignore=False)
+    shown = sorted(Path(t.path).relative_to(tmp_path).as_posix() for t in targets if t.path)
+    assert shown == ["sub/.gitignore", "sub/notes.txt"]
+
+
+def test_an_oversized_gitignore_is_not_read(tmp_path: Path) -> None:
+    write(tmp_path, ".gitignore", "*.txt\n" + "#" * MAX_IGNORE_BYTES)
+    write(tmp_path, "notes.txt")
+    assert "notes.txt" in found(tmp_path)
+
+
+def test_double_star_patterns_take_polynomial_time() -> None:
+    rules = IgnoreRules()
+    rules.add("", ["/".join(["**"] * 12) + "/x"])
+    path = "/".join(["d"] * 18) + "/y"
+    assert best_seconds(lambda: rules.ignored(path, False)) < 0.5

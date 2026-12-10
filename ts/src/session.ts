@@ -9,15 +9,17 @@
 // expired, so a placeholder can never come back with a different value.
 //
 // Collision defense: before masking, placeholder-shaped strings in the input
-// are reserved. The session then only issues higher numbers for that entity, so
-// text that already contained <PHONE_3> can never be turned into someone's
-// phone number by `unmask`.
+// are reserved. The session then skips those numbers for that entity, so text
+// that already contained <PHONE_3> can never be turned into someone's phone
+// number by `unmask`. A session keeps at most 100,000 reserved numbers; input
+// that would reserve more throws IndicMaskError and leaves the session as it was.
 import { ConfigurationError, IndicMaskError } from "./errors.js";
 
 const PLACEHOLDER = /<([A-Z][A-Z0-9_]{0,31})_([1-9][0-9]{0,8})>/gu;
 export const MAX_PLACEHOLDER_CHARS = 44; // "<" + 32-character entity + "_" + 9 digits + ">"
 const PLACEHOLDER_CHARS = /^[A-Z0-9_]*$/u;
 const MAX_NUMBER = 999_999_999;
+const MAX_RESERVED = 100_000;
 
 interface Entry {
   value: string;
@@ -45,7 +47,8 @@ export class Session {
   readonly ttlSeconds: number | null;
   readonly #entries = new Map<string, Entry>(); // oldest use first
   readonly #byKey = new Map<string, string>();
-  readonly #last = new Map<string, number>(); // highest number used or reserved per entity
+  readonly #last = new Map<string, number>(); // highest number issued per entity
+  readonly #reserved = new Map<string, Set<number>>(); // numbers seen in input, above #last
   #unresolved: readonly string[] = [];
 
   static {
@@ -116,10 +119,25 @@ export class Session {
 
   /** Never issue placeholders that already appear in `text`. */
   #reserve(text: string): void {
+    const seen = new Map<string, Set<number>>();
     for (const match of text.matchAll(PLACEHOLDER)) {
       const entity = match[1]!;
-      this.#last.set(entity, Math.max(this.#last.get(entity) ?? 0, Number(match[2])));
+      const number = Number(match[2]);
+      if (number <= (this.#last.get(entity) ?? 0)) continue;
+      let numbers = seen.get(entity);
+      if (numbers === undefined) {
+        numbers = new Set(this.#reserved.get(entity));
+        seen.set(entity, numbers);
+      }
+      numbers.add(number);
     }
+    let total = 0;
+    for (const [entity, numbers] of this.#reserved) if (!seen.has(entity)) total += numbers.size;
+    for (const numbers of seen.values()) total += numbers.size;
+    if (total > MAX_RESERVED) {
+      throw new IndicMaskError("too many placeholder-shaped tokens for one session");
+    }
+    for (const [entity, numbers] of seen) this.#reserved.set(entity, numbers);
   }
 
   /** The placeholder for a value, issuing a new one when needed. */
@@ -141,7 +159,9 @@ export class Session {
   }
 
   #next(entity: string): string {
-    const number = (this.#last.get(entity) ?? 0) + 1;
+    let number = (this.#last.get(entity) ?? 0) + 1;
+    const reserved = this.#reserved.get(entity);
+    while (reserved?.delete(number) === true) number++;
     if (number > MAX_NUMBER) {
       throw new IndicMaskError("this session has no placeholder numbers left for this entity");
     }

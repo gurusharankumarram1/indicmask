@@ -3,17 +3,20 @@
 
 /** Base class of all indicmask errors. */
 export class IndicMaskError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = new.target.name;
-  }
+  override name = "IndicMaskError";
 }
 
 /** The input is longer than the configured maximum. Nothing is truncated. */
-export class InputTooLargeError extends IndicMaskError {}
+export class InputTooLargeError extends IndicMaskError {
+  override name = "InputTooLargeError";
+}
 
 /** An option is invalid. */
-export class ConfigurationError extends IndicMaskError {}
+export class ConfigurationError extends IndicMaskError {
+  override name = "ConfigurationError";
+}
 
 /** The shipped rule spec is malformed. */
-export class SpecValidationError extends IndicMaskError {}
+export class SpecValidationError extends IndicMaskError {
+  override name = "SpecValidationError";
+}
