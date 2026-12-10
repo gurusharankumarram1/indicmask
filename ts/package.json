@@ -1,6 +1,6 @@
 {
   "name": "indicmask",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find and mask Indian personal data in text: Hindi, Hinglish, Indic digits and spoken numbers. Runs in the browser and Node.js.",
   "license": "Apache-2.0",
   "homepage": "https://gurusharankumarram1.github.io/indicmask/",

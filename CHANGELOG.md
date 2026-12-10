@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
 ### Security
 
 - Numbers with Unicode spaces (such as the en space or ideographic space) or
@@ -66,4 +68,5 @@ First public release. The API may change before 1.0.
   pre-commit hook.
 - Documentation site with an in-browser demo.
 
+[0.1.1]: https://github.com/gurusharankumarram1/indicmask/releases/tag/v0.1.1
 [0.1.0]: https://github.com/gurusharankumarram1/indicmask/releases/tag/v0.1.0

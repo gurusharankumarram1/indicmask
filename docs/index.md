@@ -112,7 +112,7 @@ Python, TypeScript and on the command line.
 
 ## Status
 
-The current version is 0.1.0. The API may change before 1.0; every change is
+The current version is 0.1.1. The API may change before 1.0; every change is
 listed in the [changelog](changelog.md). [Limitations](limitations.md) lists
 what indicmask does not find.
 

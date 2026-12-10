@@ -5,7 +5,7 @@ transcripts and prompts sent to AI models. It is built for how people in India
 actually write, including Hindi, Hinglish, Indic digits and numbers written as
 words.
 
-The current version is 0.1.0. The API may change before 1.0; every change is
+The current version is 0.1.1. The API may change before 1.0; every change is
 listed in the changelog.
 
 ## Install
