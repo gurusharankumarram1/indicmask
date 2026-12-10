@@ -9,8 +9,9 @@
 
 <p align="center">
   <a href="https://github.com/gurusharankumarram1/indicmask/actions/workflows/ci.yml"><img src="https://github.com/gurusharankumarram1/indicmask/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://pypi.org/project/indicmask/"><img src="https://img.shields.io/pypi/v/indicmask" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/indicmask"><img src="https://img.shields.io/npm/v/indicmask" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/requires-Python%203.11%2B%20%7C%20Node.js%2022%2B-blue" alt="Requires Python 3.11+ or Node.js 22+">
 </p>
 
 <p align="center">
@@ -48,26 +49,10 @@ digits, zero-width characters and numbers written as words ("nau aath saat
 The current version is 0.1.0. The API may change before 1.0; every change is
 listed in the [changelog](CHANGELOG.md).
 
-indicmask is not yet published on PyPI or npm; packages for both are planned.
-Until then, install it from source. You need Python 3.11+ for the Python
-package and Node.js 22+ to build the TypeScript package.
-
 ```bash
-git clone https://github.com/gurusharankumarram1/indicmask.git
-cd indicmask
-
-# Python package and the indicmask command
-pip install ./python
-
-# TypeScript package: build it and pack it into indicmask-0.1.0.tgz
-cd ts
-npm ci
-npm run build
-npm pack
+pip install indicmask    # Python 3.11+, with the indicmask command
+npm install indicmask    # TypeScript for browsers and Node.js 22+
 ```
-
-Then add the TypeScript package to your project with
-`npm install <path-to-indicmask>/ts/indicmask-0.1.0.tgz`.
 
 ## Quick start
 

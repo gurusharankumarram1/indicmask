@@ -38,16 +38,21 @@ def test_the_root_readme_states_the_release_status() -> None:
     assert "The API may change before 1.0" in README
 
 
-def test_the_readme_installs_from_source_until_packages_are_published() -> None:
-    for text in (README, (REPO_ROOT / "python" / "README.md").read_text(encoding="utf-8")):
-        assert "pip install ./python" in text
-        assert "not yet published on PyPI or npm" in text
-    ts_readme = (TS_DIR / "README.md").read_text(encoding="utf-8")
-    for text in (README, ts_readme):
-        assert "npm pack" in text
-        assert "indicmask-0.1.0.tgz" in text
-    assert "pip install indicmask" not in README
-    assert "npm install indicmask" not in README
+def _text(*parts: str) -> str:
+    return REPO_ROOT.joinpath(*parts).read_text(encoding="utf-8")
+
+
+def test_the_docs_install_the_published_packages() -> None:
+    started = _text("docs", "getting-started.md")
+    for text in (README, _text("python", "README.md"), started):
+        assert "pip install indicmask" in text
+    for text in (README, (TS_DIR / "README.md").read_text(encoding="utf-8"), started):
+        assert "npm install indicmask" in text
+    pages = ("README.md",), ("python", "README.md"), ("ts", "README.md"), ("docs", "limitations.md")
+    for text in (started, *(_text(*page) for page in pages)):
+        assert "not yet published" not in text
+        assert "pip install ./python" not in text
+        assert not re.search(r"\bnpm pack\b", text)
 
 
 LOCAL_REF = re.compile(r'(?:src|srcset|href)="([^":#]{1,200})"')

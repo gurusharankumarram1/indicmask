@@ -10,13 +10,8 @@ listed in the changelog.
 
 ## Install
 
-indicmask is not yet published on PyPI or npm; packages are planned. Until
-then, install it from a clone of the source repository:
-
 ```bash
-git clone https://github.com/gurusharankumarram1/indicmask.git
-cd indicmask
-pip install ./python
+pip install indicmask
 ```
 
 Requires Python 3.11 or newer. The package has no runtime dependencies and

@@ -10,19 +10,9 @@ listed in the changelog.
 
 ## Install
 
-indicmask is not yet published on npm; a package is planned. Until then, build
-it from a clone of the source repository (Node.js 22+):
-
 ```bash
-git clone https://github.com/gurusharankumarram1/indicmask.git
-cd indicmask/ts
-npm ci
-npm run build
-npm pack        # creates indicmask-0.1.0.tgz
+npm install indicmask
 ```
-
-and add the file to your project with
-`npm install <path-to-indicmask>/ts/indicmask-0.1.0.tgz`.
 
 ESM only, with type definitions. Runs in Node.js 22+ and modern browsers
 (Chrome and Edge 94+, Firefox 91+, Safari 16.4+). No runtime dependencies; the
