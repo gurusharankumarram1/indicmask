@@ -46,7 +46,7 @@ digits, zero-width characters and numbers written as words ("nau aath saat
 
 ## Installation
 
-The current version is 0.1.0. The API may change before 1.0; every change is
+The current version is 0.1.1. The API may change before 1.0; every change is
 listed in the [changelog](CHANGELOG.md).
 
 ```bash

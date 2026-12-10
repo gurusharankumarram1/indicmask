@@ -189,8 +189,8 @@ def test_changelog_newest_release_is_the_package_version() -> None:
     assert f"[{version}]: {REPO}/releases/tag/v{version}" in text
 
 
-def test_version_is_the_first_release() -> None:
-    assert indicmask.__version__ == "0.1.0"
+def test_version_is_the_current_release() -> None:
+    assert indicmask.__version__ == "0.1.1"
 
 
 def test_ts_library_source_is_type_checked_without_node_types() -> None:

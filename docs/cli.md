@@ -106,7 +106,7 @@ repos:
         language: python
         types: [text]
         additional_dependencies:
-          - indicmask==0.1.0
+          - indicmask==0.1.1
 ```
 
 The hook runs `indicmask scan` on the text files of a commit and blocks the

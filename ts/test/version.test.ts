@@ -25,6 +25,6 @@ describe("VERSION", () => {
     const changelog = readFileSync(new URL("../../CHANGELOG.md", import.meta.url), "utf8");
     const newest = /^## \[([0-9.]{5,14})\] - [0-9]{4}-[0-9]{2}-[0-9]{2}$/mu.exec(changelog);
     expect(newest?.[1]).toBe(VERSION);
-    expect(VERSION).toBe("0.1.0");
+    expect(VERSION).toBe("0.1.1");
   });
 });

@@ -228,7 +228,7 @@ describe("documentation demo", () => {
     expect(result.error).toBeUndefined();
     expect(result.errors).toEqual([]);
     expect(result.violations).toEqual([]);
-    expect(result.version).toBe("indicmask 0.1.0");
+    expect(result.version).toBe("indicmask 0.1.1");
     expectSamples(result);
 
     // Nothing stored, the address unchanged, and only the page's own files loaded.

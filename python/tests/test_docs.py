@@ -34,7 +34,7 @@ def test_the_root_readme_has_every_section() -> None:
 
 
 def test_the_root_readme_states_the_release_status() -> None:
-    assert "0.1.0" in README
+    assert "0.1.1" in README
     assert "The API may change before 1.0" in README
 
 
