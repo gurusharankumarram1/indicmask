@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import stat
 import subprocess
 from pathlib import Path
 from types import SimpleNamespace
@@ -14,6 +13,8 @@ from helpers import best_seconds
 from indicmask._cli_files import (
     MAX_FILE_BYTES,
     MAX_IGNORE_BYTES,
+    REPARSE_MOUNT_POINT,
+    REPARSE_SYMLINK,
     IgnoreRules,
     Problem,
     entry_kind,
@@ -218,8 +219,8 @@ class _Entry:
         (_Entry("file"), "file"),
         (_Entry("dir", link=True), None),
         (_Entry("file", link=True), None),
-        (_Entry("dir", tag=stat.IO_REPARSE_TAG_MOUNT_POINT), None),
-        (_Entry("dir", tag=stat.IO_REPARSE_TAG_SYMLINK), None),
+        (_Entry("dir", tag=REPARSE_MOUNT_POINT), None),
+        (_Entry("dir", tag=REPARSE_SYMLINK), None),
         (_Entry("other"), None),
     ],
 )
