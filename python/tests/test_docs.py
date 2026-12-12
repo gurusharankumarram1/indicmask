@@ -7,8 +7,11 @@ import re
 import pytest
 from helpers import REPO_ROOT, TS_DIR
 
+import indicmask
+
 README = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
 LINK = re.compile(r"\]\(([^)#\s]+)\)")
+PIN = re.compile(r"indicmask==([0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4})")
 
 
 def _headings(text: str) -> list[str]:
@@ -146,3 +149,9 @@ def test_relative_links_resolve(path: object) -> None:
         if "://" in target:
             continue
         assert (file.parent / target).exists(), f"{file.name}: {target}"
+
+
+def test_documented_installs_pin_the_current_version() -> None:
+    pages = [REPO_ROOT / "README.md", *sorted((REPO_ROOT / "docs").glob("*.md"))]
+    pins = {pin for page in pages for pin in PIN.findall(page.read_text(encoding="utf-8"))}
+    assert pins == {indicmask.__version__}

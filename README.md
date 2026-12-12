@@ -44,6 +44,12 @@ digits, zero-width characters and numbers written as words ("nau aath saat
   <img src="docs/assets/readme-use-cases-light.svg" alt="Logs, chats, AI prompts, records, repositories and browser apps pass through five steps in indicmask; each masking strategy then replaces the Aadhaar number 2345 6789 0124 with a label, a partial mask, a placeholder, a keyed hash or a fake value" width="960">
 </picture>
 
+Guides cover common cases: [AI apps](https://gurusharankumarram1.github.io/indicmask/use-ai-apps/),
+[logs](https://gurusharankumarram1.github.io/indicmask/use-logs/), [data exports](https://gurusharankumarram1.github.io/indicmask/use-data-exports/),
+[repositories](https://gurusharankumarram1.github.io/indicmask/use-repositories/),
+[support transcripts](https://gurusharankumarram1.github.io/indicmask/use-support-transcripts/) and
+[browser apps](https://gurusharankumarram1.github.io/indicmask/use-browser-apps/). The same steps work for any other text.
+
 ## Installation
 
 The current version is 0.1.1. The API may change before 1.0; every change is
