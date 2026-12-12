@@ -129,15 +129,31 @@ def test_security_policy_uses_private_reporting_and_lists_versions() -> None:
 
 # Root and GitHub Markdown files: exactly the standard set. Other Markdown
 # lives in docs/ (the documentation site) and the package READMEs.
+ISSUE_TEMPLATES = (
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    ".github/ISSUE_TEMPLATE/detection_report.md",
+    ".github/ISSUE_TEMPLATE/feature_request.md",
+)
 MARKDOWN_SET = {
     "README.md", "CHANGELOG.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md",
-    "python/README.md", "ts/README.md",
+    "python/README.md", "ts/README.md", ".github/PULL_REQUEST_TEMPLATE.md", *ISSUE_TEMPLATES,
 }  # fmt: skip
 
 
 def test_markdown_files_are_the_standard_set_and_docs() -> None:
     markdown = {_rel(p) for p in committable_files() if p.suffix == ".md"}
     assert {m for m in markdown if not m.startswith("docs/")} == MARKDOWN_SET
+
+
+@pytest.mark.parametrize("name", ISSUE_TEMPLATES)
+def test_issue_templates_ask_for_synthetic_data_only(name: str) -> None:
+    assert "synthetic" in (REPO_ROOT / name).read_text(encoding="utf-8").lower()
+
+
+def test_issue_forms_send_vulnerabilities_to_private_reporting() -> None:
+    config = (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.yml").read_text(encoding="utf-8")
+    assert "blank_issues_enabled: false" in config
+    assert f"{REPO}/security/advisories/new" in config
 
 
 PROMISE = re.compile(
