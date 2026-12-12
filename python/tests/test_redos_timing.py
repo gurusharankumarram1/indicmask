@@ -6,6 +6,7 @@ import time
 from collections.abc import Callable
 
 import pytest
+from helpers import grows_linearly
 
 from indicmask.normalize import PROFILES, normalize
 from indicmask.recognizers import CompiledRecognizer, builtin_recognizers
@@ -89,3 +90,12 @@ def test_normalize_scales_linearly_on_adversarial_input(profile: str, name: str)
             break
     assert full < 0.5, f"{profile} on {name}: {full * 1000:.1f} ms"
     assert full < 8 * quarter + 0.005, f"{profile} on {name}: {quarter=:.4f} {full=:.4f}"
+
+
+def _quadratic(text: str) -> int:
+    n = len(text) // 8
+    return sum(1 for _ in range(n) for _ in range(n))
+
+
+def test_growth_check_rejects_quadratic_work() -> None:
+    assert not grows_linearly(_quadratic, "abcd", 500, 2_000)

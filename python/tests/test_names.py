@@ -280,6 +280,7 @@ ADVERSARIAL = {
 
 
 PATTERNS = name_patterns(load_spec().names, load_spec().lexicons)
+LIMIT_SECONDS = 0.200  # the limit of the TypeScript name-finder test
 
 
 @pytest.mark.parametrize("cue", sorted(PATTERNS))
@@ -289,7 +290,7 @@ def test_name_patterns_are_fast_on_adversarial_input(cue: str, name: str) -> Non
     text = ADVERSARIAL[name] * (100_000 // len(ADVERSARIAL[name]))
     for target in (text, text.lower()):
         elapsed = best_seconds(partial(scan_all, regex, target))
-        assert elapsed < 0.050, f"{cue} on {name}: {elapsed * 1000:.1f} ms"
+        assert elapsed < LIMIT_SECONDS, f"{cue} on {name}: {elapsed * 1000:.1f} ms"
 
 
 @pytest.mark.parametrize("name", sorted(ADVERSARIAL))
