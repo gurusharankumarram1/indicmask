@@ -59,12 +59,17 @@ def grows_linearly(work: Callable[[str], object], unit: str, small: int, large: 
     """Whether `large` repeats of `unit` cost at most twice their share of `small` repeats.
 
     Four times the input may cost at most eight times as long; anything
-    quadratic is far above that.
+    quadratic is far above that. Small and large runs alternate, so a busy
+    machine slows both; it takes at least three and at most ten pairs.
     """
     small_text, large_text = unit * small, unit * large
-    small_time = best_seconds(lambda: work(small_text))
-    large_time = best_seconds(lambda: work(large_text))
-    return large_time <= 2 * (large / small) * small_time + 0.005
+    small_time = large_time = float("inf")
+    for pair in range(10):
+        small_time = min(small_time, best_seconds(lambda: work(small_text), runs=1))
+        large_time = min(large_time, best_seconds(lambda: work(large_text), runs=1))
+        if pair >= 2 and large_time <= 2 * (large / small) * small_time + 0.005:
+            return True
+    return False
 
 
 def scan_all(regex: re.Pattern[str], text: str) -> list[re.Match[str]]:
