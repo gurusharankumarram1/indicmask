@@ -77,6 +77,10 @@ indicmask scan app.log src/      # exit code 1 when anything is found
 
 ## Next steps
 
+- Use cases: [AI apps](use-ai-apps.md), [logs](use-logs.md),
+  [data exports](use-data-exports.md), [repositories](use-repositories.md),
+  [support transcripts](use-support-transcripts.md) and
+  [browser apps](use-browser-apps.md).
 - [How it works](how-it-works.md): normalization, scores and options.
 - [Masking strategies](masking.md): choosing a strategy and secrets.
 - [Sessions and the privacy proxy](sessions-and-proxy.md): reversible masking

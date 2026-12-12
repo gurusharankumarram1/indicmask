@@ -76,6 +76,13 @@ extra:
 nav:
   - Home: index.md
   - Getting started: getting-started.md
+  - Use cases:
+      - AI apps and chatbots: use-ai-apps.md
+      - Application logs: use-logs.md
+      - Data exports and analytics: use-data-exports.md
+      - Repositories and CI: use-repositories.md
+      - Support chats and call transcripts: use-support-transcripts.md
+      - Browser apps: use-browser-apps.md
   - Guide:
       - How it works: how-it-works.md
       - Transcript mode: transcript-mode.md

@@ -110,6 +110,12 @@ Python, TypeScript and on the command line.
 ![Logs, chats, AI prompts, records, repositories and browser apps pass through five steps in indicmask; each masking strategy then replaces the Aadhaar number 2345 6789 0124 with a label, a partial mask, a placeholder, a keyed hash or a fake value](assets/readme-use-cases-light.svg#only-light)
 ![Logs, chats, AI prompts, records, repositories and browser apps pass through five steps in indicmask; each masking strategy then replaces the Aadhaar number 2345 6789 0124 with a label, a partial mask, a placeholder, a keyed hash or a fake value](assets/readme-use-cases-dark.svg#only-dark)
 
+Guides cover common cases: [AI apps](use-ai-apps.md),
+[logs](use-logs.md), [data exports](use-data-exports.md),
+[repositories](use-repositories.md),
+[support transcripts](use-support-transcripts.md) and
+[browser apps](use-browser-apps.md). The same steps work for any other text.
+
 ## Status
 
 The current version is 0.1.1. The API may change before 1.0; every change is

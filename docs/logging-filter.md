@@ -50,6 +50,6 @@ If masking fails, the message becomes `[indicmask: redaction failed]` and the
 exception and stack texts are removed. The filter never raises and never drops
 a record, so logging keeps working and nothing unmasked is written.
 
-The filter masks what a record contains when it reaches the handler. Values
-that a formatter adds later, or that your code writes outside `logging`, are
-not masked.
+The filter masks the message, the exception text and the stack text. Fields
+passed with `extra=`, values that a formatter adds later and output that your
+code writes outside `logging` are not masked.
