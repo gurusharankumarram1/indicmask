@@ -7,9 +7,9 @@ same token, so joins and counts still work.
 
 ## Name the columns
 
-In a table, a value often stands alone, without the context words that
-detection needs: a bare account number, or a name without a cue such as
-"Name:", is not found in running text. Name the entity of such columns with
+A bare account number can go undetected or pass an Aadhaar or card
+checksum and be classified as that entity. A name also needs a cue in
+running text. Specify the entity of each structured column with
 `mask_record` (Python), and use `"detect"` for free-text columns. Columns not
 named in `rules` are copied unchanged, so list every column that can hold
 personal data:
@@ -20,7 +20,7 @@ import io
 
 from indicmask import Masker
 
-secret = "an-example-secret-of-at-least-32-bytes"  # load it from your secret store
+secret = "an-example-secret-of-at-least-32-bytes"  # Example secret only.
 masker = Masker(strategy="hash", secret=secret)
 
 header = "name,mobile,account,notes,city\n"
@@ -52,7 +52,7 @@ masker = Masker(strategy="hash", secret=secret)
 tickets = io.StringIO("phone,issue\n+91 98765 43210,refund pending\n")
 (ticket,) = [masker.mask_record(row, rules={"phone": "PHONE"}) for row in csv.DictReader(tickets)]
 
-assert ticket["phone"] == "PHONE_c78716b15586"  # the same token as the order's mobile column
+assert ticket["phone"] == "PHONE_c78716b15586"
 assert ticket["issue"] == "refund pending"
 ```
 
@@ -71,9 +71,10 @@ INDICMASK_SECRET=... indicmask mask export.csv --strategy hash --out export-hash
 
 ## Test data
 
-For a test database that needs realistic values, the `fake` strategy writes
-valid values with the same layout. A fake value can belong to a real person,
-so use it only as test data. See [Masking strategies](masking.md).
+For a test database, `fake` generates replacements by entity. Some formats
+can change. For example, generated email addresses may have a different
+length and domain. A generated value can belong to a real person, so use
+it only as test data. See [Masking strategies](masking.md).
 
 ## Limits
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 import pytest
+import smoke_test
 from helpers import REPO_ROOT, TS_DIR
 
 import indicmask
@@ -37,7 +38,7 @@ def test_the_root_readme_has_every_section() -> None:
 
 
 def test_the_root_readme_states_the_release_status() -> None:
-    assert "0.1.1" in README
+    assert "0.2.0" in README
     assert "The API may change before 1.0" in README
 
 
@@ -155,3 +156,45 @@ def test_documented_installs_pin_the_current_version() -> None:
     pages = [REPO_ROOT / "README.md", *sorted((REPO_ROOT / "docs").glob("*.md"))]
     pins = {pin for page in pages for pin in PIN.findall(page.read_text(encoding="utf-8"))}
     assert pins == {indicmask.__version__}
+
+
+def test_typescript_quick_start_does_not_log_findings() -> None:
+    readme = (TS_DIR / "README.md").read_text(encoding="utf-8")
+    first = smoke_test.extract_blocks(readme, {"ts"})[0]
+    assert "console." not in first
+    assert ".valueIn(" not in first
+
+
+def test_typescript_examples_use_fixed_error_messages() -> None:
+    for path in smoke_test.DOCS:
+        for block in smoke_test.extract_blocks(path.read_text(encoding="utf-8"), {"ts"}):
+            for line in block.splitlines():
+                if "throw new Error(" in line:
+                    message = line.split("throw new Error(", 1)[1]
+                    assert re.fullmatch(r'"[^"]{1,100}"\);', message), path.name
+
+
+def test_export_guide_warns_about_ambiguous_numbers() -> None:
+    analyzer = indicmask.Analyzer()
+    assert analyzer.analyze("234123412346")[0].entity == "AADHAAR"
+    assert analyzer.analyze("4012888888881881")[0].entity == "CARD"
+    guide = _text("docs", "use-data-exports.md")
+    assert "Aadhaar or card" in guide
+
+
+def test_export_guide_explains_fake_addresses() -> None:
+    masker = indicmask.Masker(strategy="fake", secret="synthetic-benchmark-test-key-of-32-bytes")
+    original = "a@b.co"
+    assert len(masker.mask(original).text) != len(original)
+    guide = _text("docs", "use-data-exports.md")
+    assert "same layout" not in guide
+    assert "email addresses" in guide
+
+
+def test_transcript_guide_explains_when_restoration_is_possible() -> None:
+    session = indicmask.Session()
+    text = "mobile 98765 43210"
+    saved = indicmask.Masker().mask(text, session=session).text
+    assert session.unmask(saved) == text
+    guide = _text("docs", "use-support-transcripts.md")
+    assert "while the session retains" in guide

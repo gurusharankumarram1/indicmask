@@ -118,10 +118,10 @@ import { Masker } from "indicmask";
 
 const secret = "an-example-secret-of-at-least-32-bytes";
 const hashed = (await new Masker({ strategy: "hash", secret }).maskAsync("PAN ABCPE1234F")).text;
-if (hashed !== "PAN PAN_e5f2301b66f5") throw new Error(hashed);
+if (hashed !== "PAN PAN_e5f2301b66f5") throw new Error("Unexpected hash");
 
 const partial = new Masker({ strategy: "partial" }).mask("PAN ABCPE1234F").text;
-if (partial !== "PAN XXXXXX234F") throw new Error(partial);
+if (partial !== "PAN XXXXXX234F") throw new Error("Unexpected preview");
 ```
 
 Both packages give the same hashes and fake values for the same secret.

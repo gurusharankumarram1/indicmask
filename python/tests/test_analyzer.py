@@ -218,6 +218,41 @@ def test_empty_text() -> None:
 # --- overlaps ----------------------------------------------------------------
 
 
+@pytest.mark.parametrize(
+    ("value", "entity"), [("234123412346", "AADHAAR"), ("4012888888881881", "CARD")]
+)
+def test_bank_account_cue_resolves_checksum_collision(value: str, entity: str) -> None:
+    text = f"account number {value}"
+    (finding,) = ANALYZER.analyze(text)
+    assert (finding.entity, finding.score) == ("BANK_ACCOUNT", 0.55)
+    assert ANALYZER.analyze(f"{entity} {value}")[0].entity == entity
+    assert Analyzer(threshold=0.7).analyze(text)[0].entity == entity
+    assert Analyzer(exclude=["BANK_ACCOUNT"]).analyze(text)[0].entity == entity
+
+
+@pytest.mark.parametrize("separator", ["\n", "\r\n", ", ", "; ", " | ", "\t", "। ", "\u2028"])
+@pytest.mark.parametrize(
+    ("value", "entity"), [("234123412346", "AADHAAR"), ("4012888888881881", "CARD")]
+)
+def test_bank_priority_stays_in_its_field(separator: str, value: str, entity: str) -> None:
+    account = f"account number: {value}"
+    for left in (value, f"{entity}: {value}"):
+        for first, second, expected in [
+            (left, account, [entity, "BANK_ACCOUNT"]),
+            (account, left, ["BANK_ACCOUNT", entity]),
+        ]:
+            text = first + separator + second
+            assert [f.entity for f in ANALYZER.analyze(text)] == expected
+            assert [
+                f.entity for f in ANALYZER.analyze_stream([first, separator, second])
+            ] == expected
+
+
+def test_bank_priority_does_not_cross_another_number() -> None:
+    text = "Account number 234123412347 and 4012888888881881"
+    assert [f.entity for f in ANALYZER.analyze(text)] == ["BANK_ACCOUNT", "CARD"]
+
+
 def test_higher_score_wins_an_overlap() -> None:
     text = "vid 3456 1278 9012 3459"
     assert found(text) == [("AADHAAR_VID", "3456 1278 9012 3459")]

@@ -20,7 +20,7 @@ on: [push, pull_request]
 permissions:
   contents: read
   security-events: write
-  actions: read # needed in private repositories
+  actions: read # Required for private repositories.
 
 jobs:
   scan:
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install indicmask==0.1.1
+      - run: pip install indicmask==0.2.0
       - name: Scan for personal data
         run: indicmask scan --no-gitignore --format sarif . > "$RUNNER_TEMP/indicmask.sarif"
       - name: Upload the findings

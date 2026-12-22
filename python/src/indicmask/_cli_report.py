@@ -19,7 +19,9 @@ from urllib.parse import quote
 from . import __version__
 from ._cli_files import STDIN, Problem
 from ._cli_io import encode, printable
+from ._spec_sections import TranscriptTarget
 from .findings import Finding
+from .spec import RecognizerSpec, load_spec
 
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 
@@ -109,6 +111,62 @@ def artifact_uri(display: str) -> str:
     return quote(path.as_posix(), errors="surrogatepass")
 
 
+_LABELS = {
+    "AADHAAR": "an Aadhaar number",
+    "AADHAAR_VID": "an Aadhaar virtual ID",
+    "ABHA": "an ABHA health account number",
+    "BANK_ACCOUNT": "a bank account number",
+    "CARD": "a payment card number",
+    "DOB": "a date of birth",
+    "DRIVING_LICENCE": "a driving licence number",
+    "EMAIL": "an email address",
+    "GSTIN": "a GST identification number",
+    "IFSC": "a bank branch code (IFSC)",
+    "NAME": "a person's name",
+    "PAN": "a permanent account number (PAN)",
+    "PASSPORT": "a passport number",
+    "PHONE": "an Indian mobile number",
+    "PINCODE": "an Indian postal code",
+    "UPI": "a UPI payment address",
+    "VEHICLE": "a vehicle registration number",
+    "VOTER_ID": "a voter ID (EPIC)",
+}
+
+
+def _description(entity: str) -> str:
+    spec = load_spec()
+    rules: tuple[RecognizerSpec | TranscriptTarget, ...] = (
+        *spec.recognizers,
+        *spec.transcript.targets,
+    )
+    matches = [r for r in rules if r.entity == entity]
+    description = f"The text may contain {_LABELS[entity]}."
+    if entity == "NAME":
+        return description + " The name follows a name cue."
+    if all(r.requires_context for r in matches):
+        description += " A nearby context word is required."
+    if any(r.validator == "luhn" for r in matches):
+        description += " The number passes the Luhn check."
+    if any(r.validator in {"aadhaar_verhoeff", "vid_verhoeff"} for r in matches):
+        description += " The number passes the Verhoeff check."
+    return description
+
+
+def _rule(entity: str) -> dict[str, object]:
+    description = _description(entity)
+    advice = "Review the match. Remove personal data or replace it with a synthetic example."
+    return {
+        "id": entity,
+        "name": entity,
+        "shortDescription": {"text": f"Personal data: {entity}"},
+        "fullDescription": {"text": description},
+        "help": {
+            "text": f"{description} {advice}",
+            "markdown": f"{description}\n\n**Fix**\n\n{advice}",
+        },
+    }
+
+
 class SarifReport:
     """A SARIF 2.1.0 log with one run, one rule per entity and one result per finding."""
 
@@ -116,14 +174,7 @@ class SarifReport:
         self._out = out
         self._rules = {entity: index for index, entity in enumerate(entities)}
         self._first = True
-        rules = [
-            {
-                "id": entity,
-                "name": entity,
-                "shortDescription": {"text": f"Personal data: {entity}"},
-            }
-            for entity in entities
-        ]
+        rules = [_rule(entity) for entity in entities]
         driver = {"name": "indicmask", "version": __version__, "rules": rules}
         head = (
             f'{{"$schema": {_dumps(SARIF_SCHEMA)}, "version": "2.1.0", "runs": [{{'

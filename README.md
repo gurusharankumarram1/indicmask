@@ -52,7 +52,7 @@ Guides cover common cases: [AI apps](https://gurusharankumarram1.github.io/indic
 
 ## Installation
 
-The current version is 0.1.1. The API may change before 1.0; every change is
+The current version is 0.2.0. The API may change before 1.0; every change is
 listed in the [changelog](CHANGELOG.md).
 
 ```bash
@@ -101,14 +101,14 @@ import { Analyzer, Masker } from "indicmask";
 
 const text = "Mera number 98765 43210 hai, PAN ABCPE1234F";
 const entities = new Analyzer().analyze(text).map((f) => f.entity);
-if (entities.join() !== "PHONE,PAN") throw new Error(entities.join());
+if (entities.join() !== "PHONE,PAN") throw new Error("Unexpected entities");
 
 const masked = new Masker({ strategy: "partial" }).mask(text).text;
-if (masked !== "Mera number XXXXX X3210 hai, PAN XXXXXX234F") throw new Error(masked);
+if (masked !== "Mera number XXXXX X3210 hai, PAN XXXXXX234F") throw new Error("Unexpected mask");
 
 const secret = "an-example-secret-of-at-least-32-bytes";
 const hashed = (await new Masker({ strategy: "hash", secret }).maskAsync(text)).text;
-if (!hashed.includes("PAN_e5f2301b66f5")) throw new Error(hashed);
+if (!hashed.includes("PAN_e5f2301b66f5")) throw new Error("Unexpected hash");
 ```
 
 ### Command line
@@ -167,19 +167,22 @@ secret of at least 32 bytes; the outputs above use the golden-corpus key.
 
 ## Performance and accuracy
 
-Measured on synthetic data only, on a laptop with 4 logical CPUs. Real text is
-messier and other machines differ, so treat these numbers as an indication.
+On 31,504 samples from our synthetic generator, the default Python analyzer
+found 5,128 exact matches in the Aadhaar, PAN, GSTIN and card group, with
+one false positive and no missed labels. The results below are from one
+Windows 11 laptop with an AMD Ryzen 3 3200U.
 
 | Measure | Result |
 | --- | --- |
-| Precision and recall, Aadhaar, PAN, GSTIN and cards | 0.9998 and 1.0000 |
-| Lowest precision and lowest recall, all other groups | 0.9931 and 0.9989 |
-| Findings in 53,732 tokens of text without personal data | 0 |
-| Python `analyze`, 1 KB with personal data (p50) | 0.79 ms |
-| TypeScript `analyze` in Node.js, 1 KB with personal data (p50) | 0.21 ms |
-| `indicmask mask` on a 1 GB log | 1.42 MB/s, 26.3 MB peak memory |
+| Precision and recall for Aadhaar, PAN, GSTIN and cards combined | 0.9998 and 1.0000 |
+| Lowest group precision and recall among the other labelled groups | 0.9931 and 0.9989 |
+| Findings in 53,732 words of generated clean text | 0 |
+| Python `analyze` on a 956-byte support note (median) | 0.88 ms |
+| TypeScript `analyze` in Node.js on the same note (median) | 0.22 ms |
+| CLI masking on a 20 MiB log | 1.19 MiB/s, 25.6 MiB peak working set |
 
-Accuracy was measured on 31,500 seeded samples with exact spans.
+See the [benchmark method and group results](docs/benchmark.md). Test on
+your own data before relying on these figures.
 
 ## Security
 

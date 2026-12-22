@@ -12,19 +12,20 @@ See [Getting started](getting-started.md) for building and installing it.
 ```ts
 import { Analyzer, Masker, Session } from "indicmask";
 
-const text = "Mera aadhaar ४९८७ १२३४ ५६७९ hai, mobile nau aath saat chhe paanch chaar teen do ek shunya";
+const text =
+  "Mera aadhaar ४९८७ १२३४ ५६७९ hai, mobile nau aath saat chhe paanch chaar teen do ek shunya";
 const analyzer = new Analyzer({ profile: "balanced", transcript: "auto" });
 const entities = analyzer.analyze(text).map((f) => f.entity);
-if (entities.join() !== "AADHAAR,PHONE") throw new Error(entities.join());
+if (entities.join() !== "AADHAAR,PHONE") throw new Error("Unexpected entities");
 
 const session = new Session();
 const safe = new Masker({ analyzer }).mask(text, { session }).text;
-if (safe !== "Mera aadhaar <AADHAAR_1> hai, mobile <PHONE_1>") throw new Error(safe);
+if (safe !== "Mera aadhaar <AADHAAR_1> hai, mobile <PHONE_1>") throw new Error("Unexpected mask");
 if (session.unmask(safe) !== text) throw new Error("unmask failed");
 
 const secret = "an-example-secret-of-at-least-32-bytes";
 const fake = (await new Masker({ strategy: "fake", secret }).maskAsync("mobile 98765 43210")).text;
-if (!/^mobile [6-9][0-9]{4} [0-9]{5}$/u.test(fake)) throw new Error(fake);
+if (!/^mobile [6-9][0-9]{4} [0-9]{5}$/u.test(fake)) throw new Error("Unexpected format");
 ```
 
 ## Scope

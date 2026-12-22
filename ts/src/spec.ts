@@ -79,6 +79,8 @@ export interface Lexicon {
   stopwords: string[];
   non_names: string[];
   business_words: string[];
+  place_words?: string[];
+  place_suffixes?: string[];
 }
 
 export interface NumberWords {

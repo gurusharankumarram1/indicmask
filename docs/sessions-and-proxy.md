@@ -115,13 +115,13 @@ async function callModel(prompt: string, instruction: string): Promise<string> {
 const proxy = new PrivacyProxy();
 const session = new Session({ ttlSeconds: 3600 }); // one session per end user
 const result = await proxy.ask("Call me on 98765 43210", callModel, { session });
-if (result.answer !== "Sure, I will call 98765 43210.") throw new Error(result.answer);
+if (result.answer !== "Sure, I will call 98765 43210.") throw new Error("Unexpected answer");
 
 let streamed = "";
 for await (const part of proxy.stream("Call 98765 43210", () => ["Calling <PHO", "NE_1> now"])) {
   streamed += part;
 }
-if (streamed !== "Calling 98765 43210 now") throw new Error(streamed);
+if (streamed !== "Calling 98765 43210 now") throw new Error("Unexpected stream");
 ```
 
 ## Good practice

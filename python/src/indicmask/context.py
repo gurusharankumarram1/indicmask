@@ -30,7 +30,8 @@ from .spec import Lexicon, NumberWords, load_spec
 # Letters, Indic letters and signs. The danda (U+0964, U+0965), Devanagari
 # digits and the underscore of snake_case keys ("account_number") separate words.
 WORD_CHARS = "A-Za-z\u0900-\u0963\u0971-\u0dff"
-
+_FIELD_BREAK = re.compile(r"[0-9,;|\t\r\n\u0085\u2028\u2029।]")
+_NEXT_VALUE = re.compile(r"(?:_(?:no|number))?\.?[ \t]{0,8}[:=0-9]")
 
 _ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
 _Trie = dict[str, "_Trie"]
@@ -109,14 +110,40 @@ class ContextHits:
             return gap if gap <= after else None
         return None
 
-    def word_near(self, key: str, start: int, end: int, before: int, after: int) -> str | None:
-        """The nearest word for `key` within the window around [start, end), if any."""
+    def _window(self, start: int, end: int, before: int, after: int) -> range:
         if len(self._starts) != len(self._hits):
             self._index()
         lo = bisect_left(self._starts, start - before - self._longest)
         hi = bisect_right(self._starts, end + after)
+        return range(lo, hi)
+
+    def _same_field(self, hit: Hit, start: int, end: int) -> bool:
+        if hit.end <= start:
+            return not _FIELD_BREAK.search(self.lowered, hit.end, start)
+        return not (
+            _FIELD_BREAK.search(self.lowered, end, hit.start)
+            or _NEXT_VALUE.match(self.lowered, hit.end)
+        )
+
+    def bank_account_priority(self, start: int, end: int, before: int, after: int) -> bool:
+        """A preceding bank cue and no Aadhaar or card cue in the same field."""
+        account = False
+        for i in self._window(start, end, before, after):
+            hit = self._hits[i]
+            if self._gap(i, start, end, before, after) is None:
+                continue
+            if not self._same_field(hit, start, end):
+                continue
+            if "AADHAAR" in hit.keys or "CARD" in hit.keys:
+                return False
+            if hit.end <= start and "BANK_ACCOUNT" in hit.keys:
+                account = True
+        return account
+
+    def word_near(self, key: str, start: int, end: int, before: int, after: int) -> str | None:
+        """The nearest word for `key` within the window around [start, end), if any."""
         best: tuple[int, str] | None = None
-        for i in range(lo, hi):
+        for i in self._window(start, end, before, after):
             if key not in self._keys[i]:
                 continue
             gap = self._gap(i, start, end, before, after)

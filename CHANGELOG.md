@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+### Added
+
+- The `benchmark` task measures accuracy on synthetic text, Python and Node.js
+  latency, and CLI throughput and peak memory.
+- CI tests Node.js 22 and 24. The minimum supported version stays at 22.
+- Tag releases use trusted publishing for PyPI and npm.
+- SARIF reports include full descriptions and plain text and Markdown help
+  for each entity.
+
+### Changed
+
+- English and Hindi name detection uses separate word lists for places
+  and businesses to reduce false matches. Phone extension labels stay
+  outside detected names.
+- CI and documentation workflows pin actions to commit SHAs. Dependabot
+  checks weekly for action versions at least seven days old.
+
+### Fixed
+
+- A following field such as `Bank Account:` or `Hospital:` no longer
+  prevents masking the preceding name on the same line.
+- The TypeScript quick start checks entity types without logging matched values.
+- Documentation examples use fixed error messages to keep personal data
+  out of exception text. The export and transcript guides explain account
+  number ambiguity, generated email formats and session lifetime.
+- A preceding bank account cue takes precedence over an Aadhaar or card
+  checksum on the same number when neither competing entity has a cue in
+  that field. A separate account field no longer changes a preceding
+  card or Aadhaar match or its `scan --fail-on` result.
+- In `paranoid`, a standalone vertical bar between a number and the next
+  field label no longer becomes part of the number.
+- Voter IDs are recognized after `EPIC` and `EPIC number` as well as `EPIC no`.
+
 ## [0.1.1] - 2026-12-11
 
 ### Security
@@ -68,5 +103,6 @@ First public release. The API may change before 1.0.
   pre-commit hook.
 - Documentation site with an in-browser demo.
 
+[0.2.0]: https://github.com/gurusharankumarram1/indicmask/releases/tag/v0.2.0
 [0.1.1]: https://github.com/gurusharankumarram1/indicmask/releases/tag/v0.1.1
 [0.1.0]: https://github.com/gurusharankumarram1/indicmask/releases/tag/v0.1.0

@@ -59,11 +59,11 @@ import { Analyzer, Masker } from "indicmask";
 const text = "Mera number 98765 43210 hai, PAN ABCPE1234F";
 const found = new Analyzer().analyze(text).map((f) => [f.entity, f.valueIn(text)]);
 if (JSON.stringify(found) !== '[["PHONE","98765 43210"],["PAN","ABCPE1234F"]]') {
-  throw new Error(JSON.stringify(found));
+  throw new Error("Unexpected findings");
 }
 
 const masked = new Masker({ strategy: "redact" }).mask(text).text;
-if (masked !== "Mera number [PHONE] hai, PAN [PAN]") throw new Error(masked);
+if (masked !== "Mera number [PHONE] hai, PAN [PAN]") throw new Error("Unexpected mask");
 ```
 
 ## On the command line

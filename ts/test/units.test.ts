@@ -183,6 +183,22 @@ describe("normalization", () => {
     expect(normalizeDetailed("1.2.3.4", "balanced").text).toBe("1.2.3.4");
   });
 
+  it("keeps field separators and converts digit look-alikes inside a run", () => {
+    const text = "memo | 98O65432l0 | Bank";
+    const result = normalizeDetailed(text, "paranoid");
+    expect(result.text).toBe("memo | 9806543210 | Bank");
+    expect(result.edits).toEqual([[7, 17, "homoglyphs"]]);
+    expect(normalize("9 8 7 6 5 4 3 2 | 0", "paranoid")[0]).toBe("9876543210");
+    expect(normalize("98765 4321|", "paranoid")[0]).toBe("98765 43211");
+  });
+
+  it("keeps a digit look-alike at the end of individually separated digits", () => {
+    expect(normalize("9 8 7 6 5 4 3 2 1 |", "paranoid")[0]).toBe("9876543211");
+    expect(normalize("9-8-7-6-5-4-3-2-1-|", "paranoid")[0]).toBe("9876543211");
+    expect(normalize("| 2 3 4 5 6 7 8 9 0", "paranoid")[0]).toBe("1234567890");
+    expect(normalize("9 8 7 6 5 4 3 2 1 0 | memo", "paranoid")[0]).toBe("9876543210 | memo");
+  });
+
   it("rejects an unknown profile", () => {
     expect(() => normalize("x", "loose" as "strict")).toThrow("unknown profile");
   });

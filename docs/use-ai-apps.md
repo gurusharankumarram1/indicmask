@@ -17,7 +17,7 @@ seen_by_model: list[str] = []
 
 
 def call_model(prompt: str, instruction: str) -> str:
-    seen_by_model.append(prompt)  # send prompt and instruction to your model here
+    seen_by_model.append(prompt)
     return "Theek hai, main <PHONE_1> par call karunga."
 
 
@@ -58,7 +58,7 @@ async function chat(userId: string, message: string): Promise<string> {
 }
 
 const reply = await chat("user-1", "Mujhe 98765 43210 par call karo");
-if (reply !== "Theek hai, main 98765 43210 par call karunga.") throw new Error(reply);
+if (reply !== "Theek hai, main 98765 43210 par call karunga.") throw new Error("Unexpected reply");
 ```
 
 ## Tool calls

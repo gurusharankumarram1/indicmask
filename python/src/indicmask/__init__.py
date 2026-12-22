@@ -15,7 +15,7 @@ from .proxy import PLACEHOLDER_INSTRUCTION, PrivacyProxy, ProxyResult
 from .recognizers import PatternRecognizer
 from .session import Session
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 __all__ = [
     "PLACEHOLDER_INSTRUCTION",

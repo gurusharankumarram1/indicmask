@@ -342,7 +342,20 @@ class Analyzer:
             score = round(score, 2)
             if score >= self._threshold:
                 scored.append(cand._replace(score=score, reasons=reasons))
-        return scored
+        accounts = {
+            (c.start, c.end)
+            for c in scored
+            if c.recognizer_id == "bank_account.default"
+            and hits.bank_account_priority(c.start, c.end, before, after)
+        }
+        if not accounts:
+            return scored
+        return [
+            c
+            for c in scored
+            if c.recognizer_id not in {"aadhaar.default", "card.default"}
+            or (c.start, c.end) not in accounts
+        ]
 
     @staticmethod
     def _finding(cand: _Candidate, normalized: Normalized) -> Finding:

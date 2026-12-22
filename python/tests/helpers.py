@@ -56,12 +56,7 @@ def best_seconds(fn: Callable[[], object], runs: int = 5) -> float:
 
 
 def grows_linearly(work: Callable[[str], object], unit: str, small: int, large: int) -> bool:
-    """Whether `large` repeats of `unit` cost at most twice their share of `small` repeats.
-
-    Four times the input may cost at most eight times as long; anything
-    quadratic is far above that. Small and large runs alternate, so a busy
-    machine slows both; it takes at least three and at most ten pairs.
-    """
+    """Whether the best large run takes at most twice the scaled small-run time plus 5 ms."""
     small_text, large_text = unit * small, unit * large
     small_time = large_time = float("inf")
     for pair in range(10):

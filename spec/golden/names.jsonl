@@ -86,18 +86,78 @@
 {"id": "names-086", "tags": ["name", "cue:self_intro", "non_name", "review", "not_detect"], "text": "I can check it myself Monday morning", "expect": []}
 {"id": "names-087", "tags": ["name", "cue:honorific", "non_name", "review", "not_detect"], "text": "Ms Teams call at noon", "expect": []}
 {"id": "names-088", "tags": ["name", "business_word", "review", "not_detect"], "text": "Mr Ravi Kumar Traders ka maal", "expect": []}
-{"id": "names-089", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Green Park Masjid\n", "expect": []}
-{"id": "names-090", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Lake View Mosque\n", "expect": []}
-{"id": "names-091", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Full name: Hill Side Church\n", "expect": []}
-{"id": "names-092", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Model Town Gurudwara\n", "expect": []}
-{"id": "names-093", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Model Town Gurdwara\n", "expect": []}
-{"id": "names-094", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Civil Lines Dargah\n", "expect": []}
-{"id": "names-095", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Lake View Temple\n", "expect": []}
-{"id": "names-096", "tags": ["name", "business_word", "cue:form_field", "not_detect"], "text": "Name: Green Park Mandir\n", "expect": []}
-{"id": "names-097", "tags": ["name", "business_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: ग्रीन पार्क मस्जिद\n", "expect": []}
-{"id": "names-098", "tags": ["name", "business_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: हिल साइड चर्च\n", "expect": []}
-{"id": "names-099", "tags": ["name", "business_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: मॉडल टाउन गुरुद्वारा\n", "expect": []}
-{"id": "names-100", "tags": ["name", "business_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: सिविल लाइंस दरगाह\n", "expect": []}
+{"id": "names-089", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Green Park Masjid\n", "expect": []}
+{"id": "names-090", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Lake View Mosque\n", "expect": []}
+{"id": "names-091", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Full name: Hill Side Church\n", "expect": []}
+{"id": "names-092", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Model Town Gurudwara\n", "expect": []}
+{"id": "names-093", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Model Town Gurdwara\n", "expect": []}
+{"id": "names-094", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Civil Lines Dargah\n", "expect": []}
+{"id": "names-095", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Lake View Temple\n", "expect": []}
+{"id": "names-096", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Green Park Mandir\n", "expect": []}
+{"id": "names-097", "tags": ["name", "place_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: ग्रीन पार्क मस्जिद\n", "expect": []}
+{"id": "names-098", "tags": ["name", "place_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: हिल साइड चर्च\n", "expect": []}
+{"id": "names-099", "tags": ["name", "place_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: मॉडल टाउन गुरुद्वारा\n", "expect": []}
+{"id": "names-100", "tags": ["name", "place_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: सिविल लाइंस दरगाह\n", "expect": []}
 {"id": "names-101", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Wife's name: Kavya Dutta\n", "expect": [{"entity": "NAME", "start": 13, "end": 24, "value": "Kavya Dutta"}]}
 {"id": "names-102", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Wife name: Zoya Khan, age 34", "expect": [{"entity": "NAME", "start": 11, "end": 20, "value": "Zoya Khan"}]}
 {"id": "names-103", "tags": ["name", "cue:form_field", "review", "detect"], "text": "Spouse name: Arif Lobo\nCity: Goa", "expect": [{"entity": "NAME", "start": 13, "end": 22, "value": "Arif Lobo"}]}
+{"id": "names-104", "tags": ["name", "place_prefix", "not_detect"], "text": "Name: Green Park Annex\n", "expect": []}
+{"id": "names-105", "tags": ["name", "place_prefix", "not_detect"], "text": "NAME: LAKE  VIEW PLAZA\n", "expect": []}
+{"id": "names-106", "tags": ["name", "place_prefix", "not_detect"], "text": "Full name: Hill Side Gardens\n", "expect": []}
+{"id": "names-107", "tags": ["name", "place_prefix", "not_detect"], "text": "Name: Model Town Extension\n", "expect": []}
+{"id": "names-108", "tags": ["name", "place_prefix", "not_detect"], "text": "Name: Civil Lines Arcade\n", "expect": []}
+{"id": "names-109", "tags": ["name", "place_prefix", "not_detect"], "text": "नाम: ग्रीन पार्क परिसर\n", "expect": []}
+{"id": "names-110", "tags": ["name", "place_prefix", "not_detect"], "text": "नाम: हिल साइड भवन\n", "expect": []}
+{"id": "names-111", "tags": ["name", "place_prefix", "not_detect"], "text": "नाम: मॉडल  टाउन परिसर\n", "expect": []}
+{"id": "names-112", "tags": ["name", "place_prefix", "not_detect"], "text": "नाम: सिविल लाइंस भवन\n", "expect": []}
+{"id": "names-113", "tags": ["name", "place_prefix", "not_detect"], "text": "नाम: लेक व्यू भवन\n", "expect": []}
+{"id": "names-114", "tags": ["name", "place_prefix", "detect"], "text": "Name: Green Park\n", "expect": [{"entity": "NAME", "start": 6, "end": 16, "value": "Green Park"}]}
+{"id": "names-115", "tags": ["name", "place_prefix", "detect"], "text": "Name: Ravi Park\n", "expect": [{"entity": "NAME", "start": 6, "end": 15, "value": "Ravi Park"}]}
+{"id": "names-116", "tags": ["name", "place_prefix", "detect"], "text": "Name: Ravi Green Park\n", "expect": [{"entity": "NAME", "start": 6, "end": 21, "value": "Ravi Green Park"}]}
+{"id": "names-117", "tags": ["name", "place_prefix", "detect"], "text": "Name: Green Parker Roy\n", "expect": [{"entity": "NAME", "start": 6, "end": 22, "value": "Green Parker Roy"}]}
+{"id": "names-118", "tags": ["name", "place_prefix", "detect"], "text": "Name: Lake Viewson Roy\n", "expect": [{"entity": "NAME", "start": 6, "end": 22, "value": "Lake Viewson Roy"}]}
+{"id": "names-119", "tags": ["name", "place_prefix", "detect"], "text": "Patient name: Green Park Roy\n", "expect": [{"entity": "NAME", "start": 14, "end": 28, "value": "Green Park Roy"}]}
+{"id": "names-120", "tags": ["name", "place_prefix", "detect"], "text": "Customer name: Hill Side Roy\n", "expect": [{"entity": "NAME", "start": 15, "end": 28, "value": "Hill Side Roy"}]}
+{"id": "names-121", "tags": ["name", "place_prefix", "detect"], "text": "Mr Green Park Roy\n", "expect": [{"entity": "NAME", "start": 3, "end": 17, "value": "Green Park Roy"}]}
+{"id": "names-122", "tags": ["name", "place_prefix", "detect"], "text": "my name is Model Town Roy\n", "expect": [{"entity": "NAME", "start": 11, "end": 25, "value": "Model Town Roy"}]}
+{"id": "names-123", "tags": ["name", "place_prefix", "detect"], "text": "मेरा नाम मॉडल टाउन राय\n", "expect": [{"entity": "NAME", "start": 9, "end": 22, "value": "मॉडल टाउन राय"}]}
+{"id": "names-124", "tags": ["name", "place_prefix", "detect"], "text": "नाम: सिविल लाइंस\n", "expect": [{"entity": "NAME", "start": 5, "end": 16, "value": "सिविल लाइंस"}]}
+{"id": "names-125", "tags": ["name", "place_prefix", "not_detect"], "text": "Name: Green Park Annex  \n", "expect": []}
+{"id": "names-126", "tags": ["name", "place_prefix", "detect"], "text": "Name: Green Park Roy Kumar\n", "expect": [{"entity": "NAME", "start": 6, "end": 20, "value": "Green Park Roy"}]}
+{"id": "names-127", "tags": ["name", "place_prefix", "detect"], "text": "Name: Green Park Roy and family\n", "expect": [{"entity": "NAME", "start": 6, "end": 20, "value": "Green Park Roy"}]}
+{"id": "names-128", "tags": ["name", "place_prefix", "detect"], "text": "Employee Name: Green Park Roy", "expect": [{"entity": "NAME", "start": 15, "end": 29, "value": "Green Park Roy"}]}
+{"id": "names-129", "tags": ["name", "place_prefix", "detect"], "text": "Student Full Name: Hill Side Roy", "expect": [{"entity": "NAME", "start": 19, "end": 32, "value": "Hill Side Roy"}]}
+{"id": "names-130", "tags": ["name", "place_prefix", "detect"], "text": "Employee_Name: Lake View Roy", "expect": [{"entity": "NAME", "start": 15, "end": 28, "value": "Lake View Roy"}]}
+{"id": "names-131", "tags": ["name", "place_prefix", "detect"], "text": "Passenger - Name: Model Town Roy", "expect": [{"entity": "NAME", "start": 18, "end": 32, "value": "Model Town Roy"}]}
+{"id": "names-132", "tags": ["name", "place_prefix", "detect"], "text": "मरीज का नाम: मॉडल टाउन राय", "expect": [{"entity": "NAME", "start": 13, "end": 26, "value": "मॉडल टाउन राय"}]}
+{"id": "names-133", "tags": ["name", "place_prefix", "detect"], "text": "ग्राहक का  नाम: हिल साइड राय", "expect": [{"entity": "NAME", "start": 16, "end": 28, "value": "हिल साइड राय"}]}
+{"id": "names-134", "tags": ["name", "place_prefix", "not_detect"], "text": "📋 Name: Model Town Annex", "expect": []}
+{"id": "names-135", "tags": ["name", "place_prefix", "not_detect"], "text": "Form |  Name: Civil Lines Plaza", "expect": []}
+{"id": "names-136", "tags": ["name", "place_prefix", "not_detect"], "text": "Form\n  नाम: ग्रीन पार्क परिसर", "expect": []}
+{"id": "names-137", "tags": ["name", "non_name", "language:hi", "review", "not_detect"], "text": "श्री सागर पुस्तकालय के पास", "expect": []}
+{"id": "names-138", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Green Park Market\n", "expect": []}
+{"id": "names-139", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Lake View Station\n", "expect": []}
+{"id": "names-140", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Full name: Hill Side Stadium\n", "expect": []}
+{"id": "names-141", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Model Town Factory\n", "expect": []}
+{"id": "names-142", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Model Town Warehouse\n", "expect": []}
+{"id": "names-143", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Civil Lines Bakery\n", "expect": []}
+{"id": "names-144", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Lake View Museum\n", "expect": []}
+{"id": "names-145", "tags": ["name", "place_word", "cue:form_field", "not_detect"], "text": "Name: Green Park Library\n", "expect": []}
+{"id": "names-146", "tags": ["name", "place_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: ग्रीन पार्क बाज़ार\n", "expect": []}
+{"id": "names-147", "tags": ["name", "place_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: हिल साइड स्टेडियम\n", "expect": []}
+{"id": "names-148", "tags": ["name", "place_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: मॉडल टाउन स्टेशन\n", "expect": []}
+{"id": "names-149", "tags": ["name", "place_word", "cue:form_field", "language:hi", "not_detect"], "text": "नाम: सिविल लाइंस संग्रहालय\n", "expect": []}
+{"tags": ["name", "cue:form_field", "detect"], "text": "Name: Green Park Roy", "expect": [{"entity": "NAME", "start": 6, "end": 20, "value": "Green Park Roy"}], "id": "names-150"}
+{"tags": ["name", "cue:form_field", "detect"], "text": "Full name: Hill Side Roy", "expect": [{"entity": "NAME", "start": 11, "end": 24, "value": "Hill Side Roy"}], "id": "names-151"}
+{"tags": ["name", "cue:form_field", "detect"], "text": "नाम: मॉडल टाउन राय", "expect": [{"entity": "NAME", "start": 5, "end": 18, "value": "मॉडल टाउन राय"}], "id": "names-152"}
+{"id": "names-153", "tags": ["name", "place_word", "language:hi", "not_detect"], "text": "नाम: नीला बैंक\n", "expect": []}
+{"id": "names-154", "tags": ["name", "place_word", "language:hi", "detect"], "text": "नाम: नमूना बैंक खाता", "expect": [{"entity": "NAME", "start": 5, "end": 10, "value": "नमूना"}]}
+{"id": "names-155", "tags": ["name", "cue:form_field", "detect"], "text": "नाम: भवन कुमार", "expect": [{"entity": "NAME", "start": 5, "end": 14, "value": "भवन कुमार"}]}
+{"id": "names-156", "tags": ["name", "cue:form_field", "detect"], "text": "Name: Ravi Kumar Extension: 1234", "expect": [{"entity": "NAME", "start": 6, "end": 16, "value": "Ravi Kumar"}]}
+{"id": "names-157", "tags": ["name", "cue:form_field", "detect"], "text": "Patient name: Ravi Kumar Extension 321", "expect": [{"entity": "NAME", "start": 14, "end": 24, "value": "Ravi Kumar"}]}
+{"id": "names-158", "tags": ["name", "cue:form_field", "detect"], "text": "Name: Ravi Kumar Bank Account: 1234", "expect": [{"entity": "NAME", "start": 6, "end": 16, "value": "Ravi Kumar"}]}
+{"id": "names-159", "tags": ["name", "cue:form_field", "detect"], "text": "Name: Ravi Hospital: Blue", "expect": [{"entity": "NAME", "start": 6, "end": 10, "value": "Ravi"}]}
+{"id": "names-160", "tags": ["name", "cue:form_field", "detect"], "text": "नाम: अनिल कुमार स्टोर = उत्तर", "expect": [{"entity": "NAME", "start": 5, "end": 15, "value": "अनिल कुमार"}]}
+{"id": "names-161", "tags": ["name", "cue:form_field", "detect"], "text": "Name: Ravi Kumar Bank  Account: 1234", "expect": [{"entity": "NAME", "start": 6, "end": 16, "value": "Ravi Kumar"}]}
+{"id": "names-162", "tags": ["name", "cue:form_field", "detect"], "text": "Name: Ravi Kumar Name: Anil", "expect": [{"entity": "NAME", "start": 6, "end": 16, "value": "Ravi Kumar"}, {"entity": "NAME", "start": 23, "end": 27, "value": "Anil"}]}
+{"id": "names-163", "tags": ["name", "place_word", "detect"], "text": "Name: Blue Library Name: Ravi", "expect": [{"entity": "NAME", "start": 25, "end": 29, "value": "Ravi"}]}

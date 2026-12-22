@@ -84,6 +84,15 @@ def _add_demo_bundle() -> int:
     return 0
 
 
+def benchmark() -> int:
+    py = require_venv()
+    require_node_modules()
+    return sequence(
+        lambda: run([npm(), "run", "--silent", "build"], cwd=TS_DIR),
+        lambda: run([py, ROOT / "scripts" / "benchmark.py"]),
+    )
+
+
 def docs_site() -> int:
     py = require_venv()
     require_node_modules()

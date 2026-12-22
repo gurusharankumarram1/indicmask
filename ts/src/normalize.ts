@@ -192,7 +192,13 @@ function translate(text: string): [string, Edit[]] {
   return [translated, edits];
 }
 
-/** Drop a first or last group that is glued to a word (the "ll" of "call"). */
+function fieldPipe(text: string, [start, end]: Span, singleDigits: boolean): boolean {
+  if (text.slice(start, end) !== "|") return false;
+  // Possible digit 1 at either end of a sequence of separated digits.
+  return !singleDigits || (start > 0 && end < text.length);
+}
+
+/** Run bounds excluding word fragments and standalone field separators. */
 function trimRun(text: string, start: number, end: number): Span | null {
   let groups: Span[] = [...text.slice(start, end).matchAll(GLYPH_GROUP)].map((m) => [
     start + m.index,
@@ -200,6 +206,9 @@ function trimRun(text: string, start: number, end: number): Span | null {
   ]);
   if (ALNUM_ASCII.test(text.slice(Math.max(0, start - 1), start))) groups = groups.slice(1);
   if (ALNUM_ASCII.test(text.slice(end, end + 1))) groups = groups.slice(0, -1);
+  const singleDigits = groups.every(([a, b]) => b - a === 1);
+  if (groups.length && fieldPipe(text, groups[0]!, singleDigits)) groups.shift();
+  if (groups.length && fieldPipe(text, groups[groups.length - 1]!, singleDigits)) groups.pop();
   const first = groups[0];
   const last = groups[groups.length - 1];
   return first && last ? [first[0], last[1]] : null;

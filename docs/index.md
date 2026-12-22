@@ -8,8 +8,7 @@ hide:
 
 # indicmask
 
-Find and mask Indian personal data in English, Hindi and Hinglish text, in
-Python, TypeScript and on the command line.
+Mask Indian personal data in English, Hindi and Hinglish with Python, TypeScript or the CLI.
 { .im-lead }
 
 [Get started](getting-started.md){ .md-button .md-button--primary }
@@ -21,6 +20,10 @@ Python, TypeScript and on the command line.
 
 === "Python"
 
+    ```bash
+    pip install indicmask
+    ```
+
     ```python
     from indicmask import Masker
 
@@ -30,17 +33,22 @@ Python, TypeScript and on the command line.
 
 === "TypeScript"
 
+    ```bash
+    npm install indicmask
+    ```
+
     ```ts
     import { Masker } from "indicmask";
 
     const text = "Mera mobile 98765 43210 hai aur PAN ABCPE1234F";
     const masked = new Masker({ strategy: "redact" }).mask(text).text;
-    if (masked !== "Mera mobile [PHONE] hai aur PAN [PAN]") throw new Error(masked);
+    if (masked !== "Mera mobile [PHONE] hai aur PAN [PAN]") throw new Error("Unexpected mask");
     ```
 
 === "Command line"
 
     ```bash
+    pip install indicmask
     echo "Mera mobile 98765 43210 hai aur PAN ABCPE1234F" | indicmask mask
     # Mera mobile [PHONE] hai aur PAN [PAN]
     ```
@@ -114,11 +122,11 @@ Guides cover common cases: [AI apps](use-ai-apps.md),
 [logs](use-logs.md), [data exports](use-data-exports.md),
 [repositories](use-repositories.md),
 [support transcripts](use-support-transcripts.md) and
-[browser apps](use-browser-apps.md). The same steps work for any other text.
+[browser apps](use-browser-apps.md). See the [Benchmark](benchmark.md) for measured speed and accuracy.
 
 ## Status
 
-The current version is 0.1.1. The API may change before 1.0; every change is
+The current version is 0.2.0. The API may change before 1.0; every change is
 listed in the [changelog](changelog.md). [Limitations](limitations.md) lists
 what indicmask does not find.
 

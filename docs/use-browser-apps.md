@@ -13,11 +13,11 @@ const masker = new Masker({ strategy: "redact" });
 const sent: string[] = [];
 
 async function send(body: string): Promise<void> {
-  sent.push(body); // fetch("/api/feedback", { method: "POST", body })
+  sent.push(body);
 }
 
 await send(masker.mask("Refund nahi aaya, mera UPI ravi@okaxis hai").text);
-if (sent[0] !== "Refund nahi aaya, mera UPI [UPI] hai") throw new Error(sent[0]);
+if (sent[0] !== "Refund nahi aaya, mera UPI [UPI] hai") throw new Error("Unexpected message");
 ```
 
 ## An AI chat that keeps the values in the browser
@@ -33,12 +33,13 @@ const session = new Session({ ttlSeconds: 1800 });
 const proxy = new PrivacyProxy();
 
 async function callBackend(prompt: string, instruction: string): Promise<string> {
-  if (prompt !== "Refund <UPI_1> par bhejo") throw new Error(prompt);
-  return "Aapka refund <UPI_1> par bhej diya jaayega."; // fetch your chat endpoint here
+  if (prompt !== "Refund <UPI_1> par bhejo") throw new Error("Unexpected prompt");
+  return "Aapka refund <UPI_1> par bhej diya jaayega.";
 }
 
 const { answer } = await proxy.ask("Refund ravi@okaxis par bhejo", callBackend, { session });
-if (answer !== "Aapka refund ravi@okaxis par bhej diya jaayega.") throw new Error(answer);
+if (answer !== "Aapka refund ravi@okaxis par bhej diya jaayega.")
+  throw new Error("Unexpected answer");
 ```
 
 The package has no dependencies and makes no network requests. It runs in

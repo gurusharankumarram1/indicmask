@@ -21,7 +21,7 @@
 5. **Names and transcripts.** Names after a cue and
    [numbers written as words](transcript-mode.md) are found from the same
    word scan.
-6. **Resolve overlaps** and drop findings below the threshold.
+6. **Apply the threshold** and resolve overlaps among the remaining candidates.
 7. **Map back.** Spans are mapped to exact offsets in your original text.
 
 Python and TypeScript load the same rule spec and pass the same golden cases,
@@ -122,6 +122,12 @@ assert [f.entity for f in Analyzer(profile="paranoid").analyze(lookalike)] == ["
 | `balanced` | single `.` `/` `_` inside identifiers; single spaces between every digit | general use |
 | `paranoid` | look-alike letters (`O`, `l`, `S`, `B`) in mostly-digit runs; up to two separator characters between digits | leak scanning |
 
+In `paranoid`, a standalone vertical bar at the edge of a digit run
+usually separates fields. It stays outside the masked value. A bar
+attached to digits or inside the run can represent `1`. If every digit
+is separated, a bar at the very start or end of the input can also
+represent `1`.
+
 ## Context scoring
 
 A context word for the candidate's entity within 60 characters before it or 25
@@ -158,13 +164,27 @@ Names are found only right after a cue, and the cue counts as their context.
 
 A name has at most three words and ends before the first stopword ("hai",
 "ने", "and"), honorific, context word or number word. It never contains digits.
-Two word lists in each language's lexicon file stop false names:
+A new form label or context phrase such as `Bank Account` also ends the
+name. In `Name: Ravi Kumar Bank Account: 1234`, the name ends after
+`Kumar`. Each language's lexicon helps filter out false names:
 
 - `non_names`: a listed word right after the cue means there is no name ("Sri
   Lanka", "Ms Word", "myself Yesterday"). Later in a name such a word is kept
   ("Mr Ravi Lanka").
-- `business_words`: a listed word anywhere in the name means it names a shop
-  or a place ("Shri Sagar Traders", "श्री नवीन मेडिकल").
+- `business_words` contains shop and company terms such as "traders".
+  `place_words` contains place and institution terms such as "library"
+  and "स्टेशन". A word from either list anywhere in a candidate suppresses
+  the `NAME` match. A listed term followed by `:` or `=` with up to two
+  intervening spaces starts a new field, as in `Name: Ravi Hospital: Blue`.
+- `place_suffixes` contains words such as "Annex" and "भवन" that suppress
+  a match only after another word at the end of a field. The same rule
+  applies to listed terms that also end a name, such as "बैंक". A field
+  ends at a line break, tab, comma, semicolon, vertical bar, danda or the
+  end of the input. Up to two spaces may precede that boundary.
+
+These lists only affect whether the detector reports a person name.
+A place can still be masked, and a real name containing a listed term
+can be missed.
 
 ```python
 from indicmask import Analyzer
@@ -174,13 +194,29 @@ text = "Mr Ramesh Kumar ne kaha. mera naam Sunita Devi hai. नाम: कवि
 names = [f.value_in(text) for f in analyzer.analyze(text) if f.entity == "NAME"]
 assert names == ["Ramesh Kumar", "Sunita Devi", "कविता देवी"]
 
+assert analyzer.analyze("Name: Model Town Extension") == []
 assert analyzer.analyze("Ramesh Kumar called") == []  # no cue, no name
 assert analyzer.analyze("Shri Sagar Traders se maal aaya") == []  # a shop
 ```
 
+The voter ID recognizer accepts the cues `EPIC`, `EPIC number` and `EPIC no`
+in English and mixed-language text. A cue must match a whole word.
+
 ## Overlaps
 
-Findings never overlap. When candidates overlap, they are ranked by score, then
+A bank account number can also pass an Aadhaar or card checksum. When
+both matches cover the same digits, a preceding bank account cue in the
+same field takes priority if the bank match clears the threshold and
+the field has no competing Aadhaar or card cue. The account score stays
+at 0.55.
+
+This priority stops at another number, a line break, tab, comma,
+semicolon, vertical bar or danda (।). A label introducing the next
+number does not decide the previous number's type. For example, a card
+number on one line followed by an account field on the next line stays
+a card number. The usual context window still applies to scoring.
+
+Findings never overlap. Remaining candidates are ranked by score, then
 by span length (longer first), then by position, then by the order of the
 recognizers in the spec; taking them in that order, a candidate is kept unless
 it overlaps one already kept. For example, a mobile number at the start of a
@@ -195,9 +231,6 @@ assert [(f.entity, f.value_in(text)) for f in Analyzer().analyze(text)] == [
     ("UPI", "9876543210@ybl"),
 ]
 ```
-
-A value that is valid as two identifiers is reported as the one with the higher
-score; a context word nearby decides between them.
 
 ## Long input
 

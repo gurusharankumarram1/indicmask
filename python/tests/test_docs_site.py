@@ -122,6 +122,9 @@ def test_the_home_page_leads_to_getting_started_and_the_demo() -> None:
     home = (DOCS / "index.md").read_text(encoding="utf-8")
     assert "[Get started](getting-started.md){ .md-button .md-button--primary }" in home
     assert "[Try the demo](demo.md){ .md-button }" in home
+    assert "pip install indicmask" in home
+    assert "npm install indicmask" in home
+    assert "[Benchmark](benchmark.md)" in home
 
 
 def test_the_navigation_lists_every_page() -> None:
@@ -135,6 +138,7 @@ def test_the_navigation_lists_every_page() -> None:
         "index.md", "getting-started.md", "how-it-works.md", "transcript-mode.md", "entities.md",
         "masking.md", "sessions-and-proxy.md", "cli.md", "logging-filter.md", "typescript.md",
         "security.md", "limitations.md", "adding-a-recognizer.md", "changelog.md", "demo.md",
+        "benchmark.md",
     ],
 )  # fmt: skip
 def test_every_required_page_exists(page: str) -> None:

@@ -51,6 +51,7 @@ make check      # everything a pull request must pass
 | `build` | wheel, sdist and npm tarball in `dist/`, with the bundle size gate |
 | `smoke` | install the built packages in fresh environments and run every documented example |
 | `check` | all of the above except `setup`, `fmt` and `quick` |
+| `benchmark` | run the full synthetic [benchmark](docs/benchmark.md) separately |
 
 `make check` works offline after `make setup`; only the dependency audit needs
 the network, and it prints a warning when offline.
@@ -114,6 +115,20 @@ speaker to check new words before a word list's `review` field is set to
   vulnerability: compare the new version's package contents with the old one,
   check that the changes match the fix, that the dependencies are unchanged
   and that no install scripts were added, and say so in the commit message.
+
+## Release
+
+Run `make check` and merge the release branch into `main` with a merge
+commit. The tag `vX.Y.Z` must match both package versions. Before pushing
+it, configure the protected GitHub environment `release` for tags matching
+`v*` and require reviewer approval. On PyPI and npm, register the GitHub
+repository, workflow `release.yml` and environment `release` as a trusted
+publisher. Allow direct publishing on npm.
+
+The tag workflow builds and smoke-tests the distributions once. Review the
+commit and approve the publishing jobs. They use OIDC to publish the wheel
+and source distribution with PyPI attestations and the npm tarball with
+provenance. Verify both registry entries before announcing the release.
 
 ## Windows notes
 

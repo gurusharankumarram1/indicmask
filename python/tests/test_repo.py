@@ -8,6 +8,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+import yaml  # type: ignore[import-untyped]
 from helpers import PYTHON_DIR, REPO_ROOT, TS_DIR, committable_files, read_text_or_none
 
 import indicmask
@@ -121,7 +122,7 @@ def test_required_project_file_exists(name: str) -> None:
 def test_security_policy_uses_private_reporting_and_lists_versions() -> None:
     text = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
     assert "## Supported versions" in text
-    assert "| 0.1.x | Yes |" in text
+    assert "| 0.2.x | Yes |" in text
     assert f"{REPO}/security/advisories/new" in text
     assert "Report a vulnerability" in text
     assert "@" not in text  # reports go through GitHub, not email
@@ -185,6 +186,34 @@ def test_ci_workflow_only_runs_setup_and_check() -> None:
     assert "publish" not in text.lower()
 
 
+def test_ci_runs_both_supported_node_versions() -> None:
+    ci = yaml.safe_load((REPO_ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    job = ci["jobs"]["check"]
+    assert job["strategy"]["matrix"]["node"] == [22, 24]
+    (node,) = [s for s in job["steps"] if s.get("uses", "").startswith("actions/setup-node@")]
+    assert node["with"]["node-version"] == "${{ matrix.node }}"
+    assert _ts_package()["engines"] == {"node": ">=22"}
+
+
+@pytest.mark.parametrize("workflow", ["ci.yml", "docs.yml", "release.yml"])
+def test_actions_use_commit_shas_with_release_comments(workflow: str) -> None:
+    text = (REPO_ROOT / ".github" / "workflows" / workflow).read_text(encoding="utf-8")
+    jobs = yaml.safe_load(text)["jobs"]
+    actions = [step["uses"] for job in jobs.values() for step in job["steps"] if "uses" in step]
+    assert actions
+    pin = r"uses: ([\w./-]{1,256}@[0-9a-f]{40}) # v[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$"
+    assert re.findall(pin, text, re.MULTILINE) == actions
+
+
+def test_dependabot_has_seven_day_cooldown_for_actions() -> None:
+    config = yaml.safe_load((REPO_ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"))
+    assert config["version"] == 2
+    (actions,) = [u for u in config["updates"] if u["package-ecosystem"] == "github-actions"]
+    assert actions["directory"] == "/"
+    assert actions["schedule"]["interval"] == "weekly"
+    assert actions["cooldown"] == {"default-days": 7}
+
+
 def test_changelog_follows_keep_a_changelog() -> None:
     text = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "keepachangelog.com" in text
@@ -206,7 +235,7 @@ def test_changelog_newest_release_is_the_package_version() -> None:
 
 
 def test_version_is_the_current_release() -> None:
-    assert indicmask.__version__ == "0.1.1"
+    assert indicmask.__version__ == "0.2.0"
 
 
 def test_ts_library_source_is_type_checked_without_node_types() -> None:

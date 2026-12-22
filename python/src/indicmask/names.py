@@ -1,27 +1,4 @@
-"""Names, found only right after a cue word.
-
-Cues are honorifics ("Mr", "Smt", "श्री"), self-introductions ("my name is",
-"mera naam", "मेरा नाम") and form fields on one line ("Name:", "नाम:"). The
-cue words come from the language lexicons; the word shapes a name may have
-come from the spec. A name has at most a few words, never digits or a danda,
-and ends before the first stopword, honorific, context word or number word
-("Rahul hai" is "Rahul", "ANIL KUMAR mob 98765 43210" is "ANIL KUMAR").
-A listed non-name word as the first word means the cue was not one: "Sri
-Lanka" is a country, "Ms Word" a program, "myself Yesterday" a day. A listed
-business word anywhere in the name means it names a business: "Shri Sagar
-Traders" is a shop. Other words are kept, so "Mr Ravi Lanka" is a name.
-
-Honorifics are case-sensitive ("Mr" yes, "mr" no) and must be followed by a
-capitalized name; the other cues accept any case and are matched on the
-ASCII-lowercased text, which has the same offsets. A form field must start
-with a capital letter ("Name:", "NAME:"): "name:" is usually a key in a
-configuration file, not a form.
-
-Each cue kind is one regular expression: the cue words, then the name inside
-a lookahead, so that a name never hides the next cue ("Mr Ravi Mr Arun"). It
-runs only when the word scan found one of its cue words, so most texts cost
-nothing here.
-"""
+"""Person names following an honorific, self-introduction or form label."""
 
 from __future__ import annotations
 
@@ -35,6 +12,8 @@ from ._spec_sections import NameCue, NameRules
 from .context import WORD_CHARS, Hit
 from .spec import Lexicon, NumberWords, load_spec
 
+_LABEL_END = re.compile(r" {0,2}[:=]")
+_FIELD_END = re.compile(r" {0,2}(?:\Z|[\r\n\t,;|\u0085\u2028\u2029।])")
 _BOUNDARY_AFTER = f"(?:(?<![{WORD_CHARS}])|(?![{WORD_CHARS}]))"
 
 
@@ -100,7 +79,15 @@ def name_patterns(rules: NameRules, lexicons: Sequence[Lexicon]) -> dict[str, st
 class NameFinder:
     """Finds names after cue words."""
 
-    __slots__ = ("_business", "_cues", "_enders", "_honorifics", "_non_names", "max_span")
+    __slots__ = (
+        "_cues",
+        "_enders",
+        "_honorifics",
+        "_non_names",
+        "_non_person_words",
+        "_suffixes",
+        "max_span",
+    )
 
     def __init__(
         self, rules: NameRules, lexicons: Sequence[Lexicon], numbers: Sequence[NumberWords] = ()
@@ -116,12 +103,15 @@ class NameFinder:
         number_words = (w for n in numbers for w in (*n.digits, *n.multipliers))
         stopwords = (w for lexicon in lexicons for w in lexicon.stopwords)
         self._non_names = frozenset(w.lower() for lexicon in lexicons for w in lexicon.non_names)
-        self._business = frozenset(
-            w.lower() for lexicon in lexicons for w in lexicon.business_words
+        self._non_person_words = frozenset(
+            w.lower()
+            for lexicon in lexicons
+            for w in (*lexicon.business_words, *lexicon.place_words)
         )
-        self._enders = frozenset(
-            w.lower() for w in (*stopwords, *context, *number_words) if " " not in w
-        )
+        self._enders = frozenset(w.lower() for w in (*stopwords, *context, *number_words))
+        self._suffixes = frozenset(
+            w.lower() for lexicon in lexicons for w in lexicon.place_suffixes
+        ) | (self._non_person_words & self._enders)
         cue_lengths = [len(w) for c in rules.cues for w in _cue_words(c, lexicons)]
         name_widths = [
             width(Parser(f"{c.separator}({_name(rules, c.latin)})").parse())[1] for c in rules.cues
@@ -130,7 +120,7 @@ class NameFinder:
 
     def find(self, text: str, lowered: str, hits: Iterable[Hit]) -> list[NameMatch]:
         """Names in `text`, given its ASCII-lowercased form and its word-scan hits."""
-        present = self._cue_kinds(text, hits)
+        present, fields = self._name_context(text, hits)
         found: list[NameMatch] = []
         for cue, regex in self._cues:
             if cue.cue not in present:
@@ -139,36 +129,55 @@ class NameFinder:
                 if cue.capital_first and _lower_case_start(text, match.start()):
                     continue
                 start = match.start(1)
-                end = self._end_before_stopword(text, start, match.end(1))
+                end = self._end_before_stopword(text, start, match.end(1), fields)
                 if end and not self._not_a_name(lowered[start:end]):
                     cue_word = match.group().lower()
                     found.append(NameMatch(cue.id, start, end, cue.base_score, cue_word))
         return found
 
-    def _cue_kinds(self, text: str, hits: Iterable[Hit]) -> set[str]:
-        """Cue kinds with at least one cue word in the text (honorifics in their exact case)."""
+    def _name_context(self, text: str, hits: Iterable[Hit]) -> tuple[set[str], dict[int, str]]:
+        """Active name cues and start offsets of context words and form labels."""
         kinds: set[str] = set()
+        fields: dict[int, str] = {}
         for hit in hits:
             for key in hit.keys:
+                if not key.startswith("#") or key == "#cue:form_fields":
+                    fields[hit.start] = hit.word
                 if key.startswith("#cue:") and (
                     key != "#cue:honorifics" or text[hit.start : hit.end] in self._honorifics
                 ):
                     kinds.add(key[5:])
-        return kinds
+        return kinds, fields
 
     def _not_a_name(self, name: str) -> bool:
-        """A non-name first word ("Lanka"), or a business word anywhere ("Sagar Traders")."""
+        """Whether the first word or a term anywhere in the span rules out a person name."""
         words = name.split(" ")
-        return words[0] in self._non_names or any(word in self._business for word in words)
+        return words[0] in self._non_names or any(word in self._non_person_words for word in words)
 
-    def _end_before_stopword(self, text: str, start: int, end: int) -> int:
-        """End of the words before the first word that ends a name; 0 if the first does."""
+    def _is_label(self, text: str, word: str, after: int, fields: dict[int, str]) -> bool:
+        if word not in self._non_person_words:
+            return False
+        if _LABEL_END.match(text, after):
+            return True
+        if not text.startswith("  ", after):
+            return False
+        following = fields.get(after + 2, "").partition(" ")[0]
+        return f"{word} {following}" in self._enders
+
+    def _end_before_stopword(self, text: str, start: int, end: int, fields: dict[int, str]) -> int:
+        """End of the name before a stopword or field label, or zero for no match."""
         kept, position = 0, start
         for word in text[start:end].split(" "):
             if word:
-                if word.lower() in self._enders or word in self._honorifics:
+                after = position + len(word)
+                lower = word.lower()
+                if kept and lower in self._suffixes and _FIELD_END.match(text, after):
+                    return 0
+                if position in fields or self._is_label(text, lower, after, fields):
                     break
-                kept = position + len(word)
+                if lower in self._enders or word in self._honorifics:
+                    break
+                kept = after
             position += len(word) + 1
         return kept
 

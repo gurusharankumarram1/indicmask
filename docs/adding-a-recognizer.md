@@ -96,7 +96,9 @@ Context words, name cues, stopwords and the other word lists are data in
 | `name_cues` | self-introductions and form fields that come before a name |
 | `stopwords` | words that end a name |
 | `non_names` | words that, right after a cue, show it is not followed by a name |
-| `business_words` | words that, anywhere in a name, show it names a business or a place |
+| `business_words` | shop and company terms that suppress a candidate person name |
+| `place_words` | optional place and institution terms that suppress a candidate person name |
+| `place_suffixes` | optional place words matched after another word at the end of a field |
 
 Number words for transcript mode are in `spec/numbers/<language>.json`.
 

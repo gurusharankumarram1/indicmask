@@ -5,6 +5,52 @@ import { STREAM_WINDOW } from "../src/analyzer.js";
 
 const TEXT = "Call 98765 43210 or mail ramesh.kumar@example.com, PAN ABCPE1234F.";
 
+it.each([
+  ["234123412346", "AADHAAR"],
+  ["4012888888881881", "CARD"],
+] as const)("resolves bank account checksum collisions %#", (value, entity) => {
+  const text = `account number ${value}`;
+  const analyzer = new Analyzer();
+  expect(analyzer.analyze(text).map((f) => [f.entity, f.score])).toEqual([["BANK_ACCOUNT", 0.55]]);
+  expect(analyzer.analyze(`${entity} ${value}`)[0]?.entity).toBe(entity);
+  expect(new Analyzer({ threshold: 0.7 }).analyze(text)[0]?.entity).toBe(entity);
+  expect(new Analyzer({ exclude: ["BANK_ACCOUNT"] }).analyze(text)[0]?.entity).toBe(entity);
+});
+
+it.each(["\n", "\r\n", ", ", "; ", " | ", "\t", "। ", "\u2028"])(
+  "keeps bank priority within a field %#",
+  (separator) => {
+    const analyzer = new Analyzer();
+    for (const [value, entity] of [
+      ["234123412346", "AADHAAR"],
+      ["4012888888881881", "CARD"],
+    ] as const) {
+      const account = `account number: ${value}`;
+      for (const left of [value, `${entity}: ${value}`]) {
+        for (const [a, b, expected] of [
+          [left, account, [entity, "BANK_ACCOUNT"]],
+          [account, left, ["BANK_ACCOUNT", entity]],
+        ] as const) {
+          const parts = [a, separator, b];
+          expect(analyzer.analyze(parts.join("")).map((f) => f.entity)).toEqual(expected);
+          expect([...analyzer.analyzeStream(parts)].map((f) => f.entity)).toEqual(expected);
+        }
+      }
+    }
+  },
+);
+
+it("does not carry a bank cue over another number", () => {
+  const text = "Account number 234123412347 and 4012888888881881";
+  expect(new Analyzer().analyze(text).map((f) => f.entity)).toEqual(["BANK_ACCOUNT", "CARD"]);
+});
+
+it.each(["epic", "epic number", "epic no"])("recognizes the %s cue", (cue) => {
+  const [finding] = new Analyzer().analyze(`${cue.toUpperCase()} ABC1234567`);
+  expect(finding?.entity).toBe("VOTER_ID");
+  expect(finding?.reasons).toContain(`context:${cue}`);
+});
+
 describe("Analyzer options", () => {
   it("has defaults", () => {
     const analyzer = new Analyzer();

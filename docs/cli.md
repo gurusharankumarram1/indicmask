@@ -41,6 +41,11 @@ finding (position, offsets, score, reasons, preview, whether it fails) and any
 problems; `--format sarif` writes SARIF 2.1.0 for code-scanning tools. The
 summary line goes to standard error.
 
+Each SARIF rule includes a full description and help in plain text and
+Markdown. The help explains what the rule detects and how to replace
+personal data with synthetic examples. Rule descriptions and help are
+independent of the scanned input.
+
 Folders are walked in sorted order. `.git` folders and paths excluded by
 `.gitignore` files inside the scanned folder are skipped, as are binary files
 (a NUL byte in the first 8 KB). Symbolic links and Windows junctions are not
@@ -106,7 +111,7 @@ repos:
         language: python
         types: [text]
         additional_dependencies:
-          - indicmask==0.1.1
+          - indicmask==0.2.0
 ```
 
 The hook runs `indicmask scan` on the text files of a commit and blocks the
