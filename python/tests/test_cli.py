@@ -65,6 +65,27 @@ def test_fail_on_limits_which_entities_fail() -> None:
     assert [f["fails"] for f in report["findings"]] == [False]
 
 
+@pytest.mark.parametrize(
+    ("value", "entity"),
+    [("234123412346", "AADHAAR"), ("4012888888881881", "CARD")],
+    ids=["aadhaar", "card"],
+)
+@pytest.mark.parametrize(("separator", "profile"), [("\n", "balanced"), (" | ", "paranoid")])
+def test_neighboring_bank_field_does_not_bypass_fail_on(
+    value: str, entity: str, separator: str, profile: str
+) -> None:
+    text = f"{value}{separator}Account number: 234123412347"
+    result = run(
+        "scan", "--profile", profile, "--format", "json", "--fail-on", entity, "-", stdin=text
+    )
+    assert result.code == 1
+    assert [(f["entity"], f["fails"]) for f in result.json()["findings"]] == [
+        (entity, True),
+        ("BANK_ACCOUNT", False),
+    ]
+    assert value not in result.text
+
+
 def test_entity_filters_profile_and_threshold() -> None:
     text = "mob 98765 43210, PAN ABCPE1234F, 9 8 7 6 5 4 3 2 1 0\n"
     assert run("scan", "--entities", "PAN", stdin=text).text.count("\n") == 1

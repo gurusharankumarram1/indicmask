@@ -26,8 +26,9 @@ agent: theek hai, <PHONE_1> par OTP bheja hai"""
 assert Masker().mask(transcript, session=Session()).text == expected
 ```
 
-A session lives only in the memory of the process, so placeholders in a
-stored transcript cannot be reversed later. Use `redact` or `hash` when no one
+Keep the original session to restore a saved transcript. Restoration works
+while the session retains the mappings in memory. Saving the transcript
+alone does not save those mappings. Use `redact` or `hash` when no one
 needs the values back.
 
 ## Screens for agents

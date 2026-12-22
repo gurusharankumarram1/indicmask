@@ -5,7 +5,7 @@ transcripts and prompts sent to AI models, entirely in the browser or in
 Node.js. It is built for how people in India actually write, including Hindi,
 Hinglish, Indic digits and numbers written as words.
 
-The current version is 0.1.1. The API may change before 1.0; every change is
+The current version is 0.2.0. The API may change before 1.0; every change is
 listed in the changelog.
 
 ## Install
@@ -26,18 +26,18 @@ import { Analyzer, Masker } from "indicmask";
 
 const text = "Mera number 98765 43210 hai, PAN ABCPE1234F. Mera naam Sunita Devi.";
 
-const found = new Analyzer().analyze(text).map((f) => [f.entity, f.valueIn(text)]);
-console.log(found); // [["PHONE", "98765 43210"], ["PAN", "ABCPE1234F"], ["NAME", "Sunita Devi"]]
+const entities = new Analyzer().analyze(text).map((f) => f.entity);
+if (entities.join() !== "PHONE,PAN,NAME") throw new Error("Unexpected entities");
 
 const masked = new Masker({ strategy: "partial" }).mask(text).text;
 if (masked !== "Mera number XXXXX X3210 hai, PAN XXXXXX234F. Mera naam S. D..") {
-  throw new Error(masked);
+  throw new Error("Unexpected mask");
 }
 
 // hash and fake use Web Crypto (HMAC-SHA256), which is asynchronous.
 const secret = "an-example-secret-of-at-least-32-bytes";
 const hashed = (await new Masker({ strategy: "hash", secret }).maskAsync("PAN ABCPE1234F")).text;
-if (hashed !== "PAN PAN_e5f2301b66f5") throw new Error(hashed);
+if (hashed !== "PAN PAN_e5f2301b66f5") throw new Error("Unexpected hash");
 ```
 
 The same text gives exactly the same findings, hashes and fake values as the
@@ -66,7 +66,7 @@ for await (const part of proxy.stream("Call 98765 43210", (prompt) => [
 ])) {
   streamed += part;
 }
-if (streamed !== "Calling 98765 43210 now") throw new Error(streamed);
+if (streamed !== "Calling 98765 43210 now") throw new Error("Unexpected stream");
 ```
 
 ## API summary

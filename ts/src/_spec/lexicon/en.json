@@ -115,6 +115,8 @@
     "VOTER_ID": [
       "voter",
       "voter id",
+      "epic",
+      "epic number",
       "epic no",
       "election card"
     ],
@@ -218,7 +220,8 @@
     "sir",
     "madam",
     "please",
-    "pls"
+    "pls",
+    "extension"
   ],
   "non_names": [
     "lanka",
@@ -246,12 +249,17 @@
     "stores",
     "medical",
     "medicals",
-    "hospital",
-    "clinic",
     "jewellers",
     "motors",
     "agency",
     "industries",
+    "bakery",
+    "ltd",
+    "pvt"
+  ],
+  "place_words": [
+    "hospital",
+    "clinic",
     "mandir",
     "temple",
     "masjid",
@@ -260,13 +268,30 @@
     "gurudwara",
     "gurdwara",
     "dargah",
+    "synagogue",
+    "monastery",
+    "stupa",
+    "derasar",
+    "agiary",
+    "library",
+    "museum",
+    "market",
+    "station",
+    "stadium",
+    "factory",
+    "warehouse",
     "colony",
     "road",
     "marg",
     "school",
     "college",
-    "bank",
-    "ltd",
-    "pvt"
+    "bank"
+  ],
+  "place_suffixes": [
+    "annex",
+    "plaza",
+    "gardens",
+    "extension",
+    "arcade"
   ]
 }

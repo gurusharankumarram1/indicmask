@@ -42,7 +42,7 @@ without storing the value:
 ```python
 from indicmask import Masker
 
-secret = "an-example-secret-of-at-least-32-bytes"  # load it from your secret store
+secret = "an-example-secret-of-at-least-32-bytes"  # Example secret only.
 masker = Masker(strategy="hash", secret=secret)
 
 first = masker.mask("login by 98765 43210").text
@@ -66,11 +66,11 @@ const masker = new Masker({ strategy: "redact" });
 const written: string[] = [];
 
 function logLine(message: string): void {
-  written.push(masker.mask(message).text); // console.log or your log shipper
+  written.push(masker.mask(message).text);
 }
 
 logLine("otp sent to 98765 43210");
-if (written[0] !== "otp sent to [PHONE]") throw new Error(written[0]);
+if (written[0] !== "otp sent to [PHONE]") throw new Error("Unexpected log output");
 ```
 
 ## Log files you already have

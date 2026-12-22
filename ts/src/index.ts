@@ -1,7 +1,7 @@
 // indicmask: find and mask Indian personal data in text, in the browser and Node.js.
 
 /** Package version. Kept equal to package.json by a test. */
-export const VERSION = "0.1.1";
+export const VERSION = "0.2.0";
 
 export { Analyzer, type AnalyzerOptions } from "./analyzer.js";
 export {

@@ -95,6 +95,7 @@ nav:
   - Project:
       - Security: security.md
       - Limitations: limitations.md
+      - Benchmark: benchmark.md
       - Adding a recognizer or language: adding-a-recognizer.md
   - Changelog: changelog.md
   - Demo: demo.md

@@ -172,6 +172,24 @@ def test_sarif_report_is_valid_and_complete(tmp_path: Path) -> None:
     )
 
 
+def test_sarif_rules_explain_each_entity_without_input_values() -> None:
+    _, out, _ = run("scan", "--format", "sarif", stdin="PAN ABCPE1234F")
+    _, clean, _ = run("scan", "--format", "sarif", stdin="")
+    rules = json.loads(out)["runs"][0]["tool"]["driver"]["rules"]
+    assert rules == json.loads(clean)["runs"][0]["tool"]["driver"]["rules"]
+    assert b"ABCPE1234F" not in out
+    for rule in rules:
+        description = rule["fullDescription"]["text"]
+        assert description != rule["shortDescription"]["text"]
+        assert description in rule["help"]["text"]
+        assert description in rule["help"]["markdown"]
+        assert "synthetic" in rule["help"]["text"]
+    by_id = {rule["id"]: rule["fullDescription"]["text"] for rule in rules}
+    assert "cue" in by_id["NAME"]
+    assert "context" in by_id["VOTER_ID"]
+    assert "Luhn" in by_id["CARD"]
+
+
 def test_sarif_without_findings() -> None:
     code, out, _ = run("scan", "--format", "sarif", stdin="nothing here")
     log = json.loads(out)

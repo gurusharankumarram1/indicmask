@@ -7,7 +7,7 @@ else
 PYTHON ?= python3
 endif
 
-TARGETS := quick setup fmt lint type test cov audit docs docs-site sync-spec build smoke check
+TARGETS := quick setup fmt lint type test cov audit docs docs-site sync-spec build smoke check benchmark
 
 .PHONY: $(TARGETS)
 .DEFAULT_GOAL := quick

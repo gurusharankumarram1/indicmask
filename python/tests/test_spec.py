@@ -182,6 +182,18 @@ LEXICON = {
 }
 
 
+def test_optional_place_words() -> None:
+    legacy = spec_module._lexicon(LEXICON, "xx.json")
+    current = spec_module._lexicon({**LEXICON, "place_words": ["library"]}, "xx.json")
+    assert legacy is not None
+    assert legacy.place_words == ()
+    assert current is not None
+    assert current.place_words == ("library",)
+    assert legacy.business_words == current.business_words == ("traders",)
+    with pytest.raises(SpecValidationError, match="place_words"):
+        spec_module._lexicon({**LEXICON, "place_words": "library"}, "xx.json")
+
+
 def test_lexicon_parsing() -> None:
     approved = LEXICON
     assert spec_module._lexicon(approved, "xx.json") == Lexicon(

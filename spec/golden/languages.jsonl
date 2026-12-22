@@ -46,5 +46,5 @@
 {"id": "languages-046", "tags": ["language:hi", "context", "bank_account", "review", "detect"], "text": "मेरा एकाउंट 123456789012345 है", "expect": [{"entity": "BANK_ACCOUNT", "start": 12, "end": 27, "value": "123456789012345"}]}
 {"id": "languages-047", "tags": ["language:hi", "context", "bank_account", "review", "not_detect"], "text": "नंबर 123456789012345 है", "expect": []}
 {"id": "languages-048", "tags": ["language:hi", "context", "driving_licence", "review", "detect"], "options": {"threshold": 0.8}, "text": "लाइसेन्स MH12 20110012345 है", "expect": [{"entity": "DRIVING_LICENCE", "start": 9, "end": 25, "value": "MH12 20110012345"}]}
-{"id": "languages-049", "tags": ["language:en", "context", "voter_id", "review", "not_detect"], "text": "epic ABC1234567 ready", "expect": []}
+{"id": "languages-049", "tags": ["language:en", "context", "voter_id", "review", "detect"], "text": "epic ABC1234567 ready", "expect": [{"entity": "VOTER_ID", "start": 5, "end": 15, "value": "ABC1234567"}]}
 {"id": "languages-050", "tags": ["language:en", "context", "voter_id", "review", "detect"], "text": "EPIC no ABC1234567", "expect": [{"entity": "VOTER_ID", "start": 8, "end": 18, "value": "ABC1234567"}]}

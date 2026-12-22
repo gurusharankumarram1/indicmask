@@ -65,6 +65,7 @@ TARGETS: dict[str, Target] = {
     "audit": quality.audit,
     "docs": lifecycle.docs,
     "docs-site": lifecycle.docs_site,
+    "benchmark": lifecycle.benchmark,
     "sync-spec": lifecycle.sync,
     "build": lifecycle.build,
     "smoke": lifecycle.smoke,

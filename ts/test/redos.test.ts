@@ -1,6 +1,6 @@
 // Every recognizer, the word scan, names, transcripts and the normalizer stay
 // fast on adversarial 100 KB inputs: a pattern that backtracks would not.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Analyzer } from "../src/index.js";
 import { defaultContextIndex } from "../src/context.js";
 import { defaultNameFinder } from "../src/names.js";
@@ -108,11 +108,7 @@ function elapsedMs(fn: () => unknown): number {
   return performance.now() - start;
 }
 
-/**
- * Whether `large` repeats of `unit` cost at most twice their share of `small` repeats.
- * Small and large runs alternate, so a busy machine slows both; it takes at least three
- * and at most ten pairs.
- */
+/** Whether the best large run takes at most twice the scaled small-run time plus 5 ms. */
 function growsLinearly(
   work: (text: string) => unknown,
   unit: string,
@@ -144,11 +140,12 @@ describe("growth", { timeout: SUITE_TIMEOUT_MS }, () => {
   });
 
   it("rejects work that grows quadratically", () => {
-    const quadratic = (text: string): number => {
-      let count = 0;
-      for (let i = 0; i < text.length / 8; i++) for (let j = 0; j < text.length / 8; j++) count++;
-      return count;
-    };
-    expect(growsLinearly(quadratic, "abcd", 8_000, 32_000)).toBe(false);
+    vi.useFakeTimers({ toFake: ["performance"] });
+    try {
+      const quadratic = (text: string) => vi.advanceTimersByTime(text.length ** 2);
+      expect(growsLinearly(quadratic, "x", 4, 16)).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

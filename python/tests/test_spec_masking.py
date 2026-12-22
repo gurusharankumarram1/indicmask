@@ -44,6 +44,8 @@ def test_fake_names_are_names_the_analyzer_would_keep() -> None:
             *lexicon.stopwords,
             *lexicon.non_names,
             *lexicon.business_words,
+            *lexicon.place_words,
+            *lexicon.place_suffixes,
             *lexicon.honorifics,
         )
     }

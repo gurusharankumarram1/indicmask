@@ -163,12 +163,25 @@ def _translate(text: str) -> tuple[str, list[Edit]]:
     return translated, edits
 
 
+def _field_pipe(text: str, group: tuple[int, int], single_digits: bool) -> bool:
+    start, end = group
+    if text[start:end] != "|":
+        return False
+    # Possible digit 1 at either end of a sequence of separated digits.
+    return not single_digits or (start > 0 and end < len(text))
+
+
 def _trim_run(text: str, start: int, end: int) -> tuple[int, int] | None:
-    """Drop a first or last group that is glued to a word (the "ll" of "call")."""
+    """Run bounds excluding word fragments and standalone field separators."""
     groups = [m.span() for m in _GLYPH_GROUP.finditer(text, start, end)]
     if _ALNUM_ASCII.match(text[start - 1 : start]):
         groups = groups[1:]
     if _ALNUM_ASCII.match(text[end : end + 1]):
+        groups = groups[:-1]
+    single_digits = all(b - a == 1 for a, b in groups)
+    if groups and _field_pipe(text, groups[0], single_digits):
+        groups = groups[1:]
+    if groups and _field_pipe(text, groups[-1], single_digits):
         groups = groups[:-1]
     return (groups[0][0], groups[-1][1]) if groups else None
 

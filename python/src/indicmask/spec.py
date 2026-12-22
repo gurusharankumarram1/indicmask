@@ -71,6 +71,8 @@ class Lexicon:
     stopwords: tuple[str, ...] = ()
     non_names: tuple[str, ...] = ()
     business_words: tuple[str, ...] = ()
+    place_suffixes: tuple[str, ...] = ()
+    place_words: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -165,6 +167,8 @@ def _lexicon(data: Any, name: str) -> Lexicon | None:
         stopwords=_words(_get(data, "stopwords", list, where), where, "stopwords"),
         non_names=_words(_get(data, "non_names", list, where), where, "non_names"),
         business_words=_words(_get(data, "business_words", list, where), where, "business_words"),
+        place_suffixes=_words(data.get("place_suffixes", []), where, "place_suffixes"),
+        place_words=_words(data.get("place_words", []), where, "place_words"),
     )
 
 

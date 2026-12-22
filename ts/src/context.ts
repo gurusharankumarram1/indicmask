@@ -30,6 +30,9 @@ import { LEXICONS, NUMBERS, type Lexicon, type NumberWords } from "./spec.js";
 // digits and the underscore of snake_case keys ("account_number") separate words.
 export const WORD_CHARS = "A-Za-z\\u0900-\\u0963\\u0971-\\u0dff";
 
+const FIELD_BREAK = /[0-9,;|\t\r\n\u0085\u2028\u2029।]/u;
+const NEXT_VALUE = /^(?:_(?:no|number))?\.?[ \t]{0,8}[:=0-9]/u;
+
 interface Trie {
   [ch: string]: Trie;
 }
@@ -120,12 +123,39 @@ export class ContextHits {
     return lo;
   }
 
-  /** The nearest word for `key` within the window around [start, end), if any. */
-  wordNear(key: string, start: number, end: number, before: number, after: number): string | null {
+  #window(start: number, end: number, before: number, after: number): [number, number] {
     // UTF-16 distances are at most twice the code point distances.
     const reach = this.#astral ? 2 : 1;
     const lo = this.#first(start - reach * (before + this.#longest));
     const hi = this.#first(end + reach * after + 1);
+    return [lo, hi];
+  }
+
+  #sameField(hit: Hit, start: number, end: number): boolean {
+    if (hit.end <= start) return !FIELD_BREAK.test(this.lowered.slice(hit.end, start));
+    return !(
+      FIELD_BREAK.test(this.lowered.slice(end, hit.start)) ||
+      NEXT_VALUE.test(this.lowered.slice(hit.end, hit.end + 17))
+    );
+  }
+
+  /** A preceding bank cue and no Aadhaar or card cue in the same field. */
+  bankAccountPriority(start: number, end: number, before: number, after: number): boolean {
+    const [lo, hi] = this.#window(start, end, before, after);
+    let account = false;
+    for (let i = lo; i < hi; i++) {
+      const hit = this.#hits[i]!;
+      if (this.#gap(hit, start, end, before, after) === null) continue;
+      if (!this.#sameField(hit, start, end)) continue;
+      if (hit.keys.has("AADHAAR") || hit.keys.has("CARD")) return false;
+      if (hit.end <= start && hit.keys.has("BANK_ACCOUNT")) account = true;
+    }
+    return account;
+  }
+
+  /** The nearest word for `key` within the window around [start, end), if any. */
+  wordNear(key: string, start: number, end: number, before: number, after: number): string | null {
+    const [lo, hi] = this.#window(start, end, before, after);
     let best: [number, string] | null = null;
     for (let i = lo; i < hi; i++) {
       const hit = this.#hits[i]!;

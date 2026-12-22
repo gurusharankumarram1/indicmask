@@ -319,8 +319,27 @@ export class Analyzer {
       score = round2(score);
       if (score >= this.threshold) scored.push({ ...cand, score, reasons });
     }
-    return scored;
+    return preferBankAccounts(scored, hits);
   }
+}
+
+function preferBankAccounts(scored: Candidate[], hits: ContextHits): Candidate[] {
+  const { context_before: before, context_after: after } = DEFAULTS;
+  const accounts = new Map<number, number>();
+  for (const c of scored) {
+    if (
+      c.recognizerId === "bank_account.default" &&
+      hits.bankAccountPriority(c.start, c.end, before, after)
+    ) {
+      accounts.set(c.start, c.end);
+    }
+  }
+  if (accounts.size === 0) return scored;
+  return scored.filter(
+    (c) =>
+      (c.recognizerId !== "aadhaar.default" && c.recognizerId !== "card.default") ||
+      accounts.get(c.start) !== c.end,
+  );
 }
 
 function finding(cand: Candidate, normalized: Normalized): Finding {

@@ -16,7 +16,7 @@ from helpers import REPO_ROOT, SCRIPTS_DIR
 
 REQUIRED = {
     "quick", "setup", "fmt", "lint", "type", "test", "cov", "audit",
-    "docs", "docs-site", "sync-spec", "build", "smoke", "check",
+    "docs", "docs-site", "sync-spec", "build", "smoke", "check", "benchmark",
 }  # fmt: skip
 
 
@@ -51,8 +51,8 @@ def test_makefile_only_forwards_to_task_runner() -> None:
     assert recipes == ["$(PYTHON) scripts/tasks.py $@"]
 
 
-def test_check_runs_everything_except_fmt_quick_and_setup() -> None:
-    expected = REQUIRED - {"fmt", "quick", "setup", "check"}
+def test_check_excludes_benchmark_and_non_validation_tasks() -> None:
+    expected = REQUIRED - {"fmt", "quick", "setup", "check", "benchmark"}
     assert set(tasks.CHECK_STEPS) == expected
     assert len(tasks.CHECK_STEPS) == len(expected)
 

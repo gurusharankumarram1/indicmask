@@ -172,12 +172,72 @@ def test_a_business_word_cancels_only_its_own_name() -> None:
         "Model Town Gurdwara", "Model Town Dargah", "Model Town Temple", "Model Town Mandir",
         "मॉडल टाउन मस्जिद", "मॉडल टाउन चर्च", "मॉडल टाउन गुरुद्वारा", "मॉडल टाउन दरगाह",
         "मॉडल टाउन मंदिर",
+        "Model Town Market", "Model Town Station", "Model Town Stadium", "Model Town Factory",
+        "Model Town Warehouse", "Model Town Bakery", "Model Town Museum", "Model Town Library",
+        "मॉडल टाउन बाज़ार", "मॉडल टाउन स्टेडियम", "मॉडल टाउन स्टेशन", "मॉडल टाउन संग्रहालय",
+        "मॉडल टाउन पुस्तकालय",
     ],
 )  # fmt: skip
 def test_a_place_word_in_a_form_field_cancels_the_name(place: str) -> None:
     cue = "नाम: " if place.startswith("मॉ") else "Name: "
     assert names(f"{cue}{place}\n") == []
     assert names(f"{cue}Ravi Kumar, {place}\n") == ["Ravi Kumar"]
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "Bank Account:",
+        "Bank  Account:",
+        "Bank account number",
+        "Hospital:",
+        "Store =",
+        "Clinic  :",
+        "Credit Card:",
+    ],
+)
+def test_next_field_keeps_the_preceding_name(label: str) -> None:
+    text = f"Name: Ravi Kumar {label} 1234"
+    assert [(f.start, f.end) for f in ANALYZER.analyze(text) if f.entity == "NAME"] == [(6, 16)]
+    assert list(ANALYZER.analyze_stream([text[:17], text[17:]])) == ANALYZER.analyze(text)
+
+
+@pytest.mark.parametrize("label", ["Name:", "Full Name:", "Patient Name:"])
+def test_adjacent_name_fields_keep_both_names(label: str) -> None:
+    assert names(f"Name: Ravi Kumar {label} Anil") == ["Ravi Kumar", "Anil"]
+
+
+def test_a_following_field_keeps_the_place_intact() -> None:
+    assert names("Name: Blue Library Name: Ravi") == ["Ravi"]
+    assert names("Name: Blue Library Phone: 1234") == []
+
+
+def test_place_words_apply_without_a_locality_prefix() -> None:
+    for lexicon in load_spec().lexicons:
+        for word in (*lexicon.business_words, *lexicon.place_words, *lexicon.place_suffixes):
+            place = f"नीला {word}" if lexicon.language == "hi" else f"Blue {word.title()}"
+            assert names(f"Name: {place}\nName: Ravi Kumar") == ["Ravi Kumar"]
+
+
+def test_locality_alone_does_not_exclude_a_person() -> None:
+    assert names("Name: Green Park Roy") == ["Green Park Roy"]
+    assert names("नाम: मॉडल टाउन राय") == ["मॉडल टाउन राय"]
+
+
+def test_place_prefix_does_not_hide_a_name_in_another_field() -> None:
+    text = "Name: Green Park Annex\nPatient name: Ravi Park\nनाम: मॉडल टाउन परिसर"
+    assert names(text) == ["Ravi Park"]
+    assert list(ANALYZER.analyze_stream(text)) == ANALYZER.analyze(text)
+
+
+def test_generic_name_label_inside_personal_field_keeps_the_name() -> None:
+    text = "Name: Green Park Annex\nEmployee Name: Green Park Roy\nमरीज का नाम: मॉडल टाउन राय"
+    assert names(text) == ["Green Park Roy", "मॉडल टाउन राय"]
+    assert list(ANALYZER.analyze_stream(text)) == ANALYZER.analyze(text)
+
+
+def test_near_a_person_is_not_a_place_cue() -> None:
+    assert names("श्री सागर कुमार के पास") == ["सागर कुमार"]
 
 
 def test_at_most_three_words() -> None:
@@ -280,7 +340,7 @@ ADVERSARIAL = {
 
 
 PATTERNS = name_patterns(load_spec().names, load_spec().lexicons)
-LIMIT_SECONDS = 0.200  # the limit of the TypeScript name-finder test
+LIMIT_SECONDS = 0.200
 
 
 @pytest.mark.parametrize("cue", sorted(PATTERNS))

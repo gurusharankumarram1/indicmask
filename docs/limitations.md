@@ -17,11 +17,9 @@ not as the only one.
   that starts with a capital letter ("Name:", "नाम:"). Names without a cue are
   not found. A form field in lower case (`name: ravi`) is not read as a cue, so
   that configuration keys such as `name: build` are not reported.
-- **Some false names remain.** Listed words show that a cue is not followed by
-  a name ("Sri Lanka", "Ms Word", "Shri Sagar Traders"), but other capitalized
-  words after an honorific can still be reported as a name. A real name
-  followed by a listed business word ("Mr Ravi Kumar Traders") is read as a
-  business and not reported.
+- **Name detection can make mistakes in both directions.** An unfamiliar
+  place after an honorific can be masked as a person. A real name can be
+  missed if the candidate includes a listed place or company term.
 - **Hindi names have no capital letters,** so a Devanagari name runs until a
   stopword or the third word.
 - **Transcript mode** reads mobile, Aadhaar, card and PIN code numbers written

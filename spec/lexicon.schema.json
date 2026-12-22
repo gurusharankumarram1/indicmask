@@ -101,7 +101,27 @@
       }
     },
     "business_words": {
-      "description": "Shop, place and institution words that are never surnames: anywhere in a candidate name they show that it names a business (\"Shri Sagar Traders\").",
+      "description": "Shop and company terms that suppress a candidate person name.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "place_words": {
+      "description": "Place and institution terms that suppress a candidate person name.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "place_suffixes": {
+      "description": "Place words that exclude a name only after another word at the end of a field.",
       "type": "array",
       "uniqueItems": true,
       "items": {

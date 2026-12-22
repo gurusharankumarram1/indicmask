@@ -46,14 +46,27 @@ def test_word_lists_are_lowercase_where_case_does_not_matter() -> None:
         assert all(w == w.lower() for w in data["stopwords"])
         assert all(w == w.lower() for w in data["non_names"])
         assert all(w == w.lower() for w in data["business_words"])
-        assert not set(data["non_names"]) & set(data["business_words"])
+        assert all(w == w.lower() for w in data.get("place_suffixes", ()))
+        assert all(w == w.lower() for w in data.get("place_words", ()))
+        assert not set(data["non_names"]) & {*data["business_words"], *data.get("place_words", ())}
 
 
-def test_surnames_are_neither_non_names_nor_business_words() -> None:
+@pytest.mark.parametrize(("language", "venue"), [("en", "library"), ("hi", "पुस्तकालय")])
+def test_place_words_are_separate_from_business_words(language: str, venue: str) -> None:
+    data = _lexicon(language)
+    assert venue in data["place_words"]
+    assert set(data["place_words"]).isdisjoint(data["business_words"])
+
+
+def test_surnames_are_not_name_exclusions() -> None:
     # "Smt Kamla Nagar": nagar is a real surname, so it must not cancel a name.
     for name in ("en", "hi", "hinglish"):
         data = _lexicon(name)
-        assert not {"nagar", "नगर"} & {*data["non_names"], *data["business_words"]}
+        assert not {"nagar", "नगर"} & {
+            *data["non_names"],
+            *data["business_words"],
+            *data.get("place_words", ()),
+        }
         cues = data["name_cues"]
         assert all(w == w.lower() for w in cues["self_intro"] + cues["form_fields"])
 
@@ -105,3 +118,10 @@ def test_hinglish_context_words(text: str, entity: str, word: str) -> None:
 )
 def test_context_words_match_whole_tokens_only(text: str) -> None:
     assert ANALYZER.analyze(text) == []
+
+
+@pytest.mark.parametrize("cue", ["epic", "epic number", "epic no"])
+def test_epic_voter_context(cue: str) -> None:
+    (finding,) = ANALYZER.analyze(f"{cue.upper()} ABC1234567")
+    assert finding.entity == "VOTER_ID"
+    assert f"context:{cue}" in finding.reasons

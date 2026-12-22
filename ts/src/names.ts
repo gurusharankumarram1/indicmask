@@ -1,17 +1,4 @@
-// Names, found only right after a cue word: honorifics ("Mr", "Smt", "श्री"),
-// self-introductions ("my name is", "mera naam", "मेरा नाम") and form fields on
-// one line ("Name:", "नाम:"). A name has at most a few words, never digits or a
-// danda, and ends before the first stopword, honorific, context word or number
-// word. A listed non-name word as the first word means the cue was not one:
-// "Sri Lanka" is a country, "Ms Word" a program, "myself Yesterday" a day. A
-// listed business word anywhere in the name means it names a business: "Shri
-// Sagar Traders" is a shop. Other words are kept, so "Mr Ravi Lanka" is a name.
-//
-// Honorifics are case-sensitive and need a capitalized name; the other cues
-// accept any case and are matched on the ASCII-lowercased text. A form field
-// must start with a capital letter ("Name:", "NAME:"): "name:" is usually a
-// key in a configuration file. Each cue kind is one regular expression: the cue
-// words, then the name inside a lookahead, so a name never hides the next cue.
+// Person names following an honorific, self-introduction or form label.
 import { WORD_CHARS, type Hit } from "./context.js";
 import { charCount, chars, escapeRegex } from "./pyText.js";
 import { maxWidth } from "./regexWidth.js";
@@ -25,6 +12,8 @@ import {
   type NumberWords,
 } from "./spec.js";
 
+const LABEL_END = /^ {0,2}[:=]/u;
+const FIELD_END = /^ {0,2}(?:$|[\r\n\t,;|\u0085\u2028\u2029।])/u;
 const BOUNDARY_AFTER = `(?:(?<![${WORD_CHARS}])|(?![${WORD_CHARS}]))`;
 
 /** A name found after a cue: the cue's id and score, the name's span, the cue word. */
@@ -97,7 +86,8 @@ export class NameFinder {
   readonly #cues: [NameCue, RegExp][];
   readonly #honorifics: ReadonlySet<string>;
   readonly #nonNames: ReadonlySet<string>;
-  readonly #business: ReadonlySet<string>;
+  readonly #nonPersonWords: ReadonlySet<string>;
+  readonly #suffixes: ReadonlySet<string>;
   readonly #enders: ReadonlySet<string>;
 
   constructor(rules: NameRules, lexicons: readonly Lexicon[], numbers: readonly NumberWords[]) {
@@ -107,7 +97,11 @@ export class NameFinder {
       .map((cue) => [cue, new RegExp(patterns.get(cue.id)!, "gdu")]);
     this.#honorifics = new Set(lexicons.flatMap((lexicon) => lexicon.honorifics));
     this.#nonNames = new Set(lexicons.flatMap((l) => l.non_names.map((w) => w.toLowerCase())));
-    this.#business = new Set(lexicons.flatMap((l) => l.business_words.map((w) => w.toLowerCase())));
+    this.#nonPersonWords = new Set(
+      lexicons.flatMap((l) =>
+        [...l.business_words, ...(l.place_words ?? [])].map((w) => w.toLowerCase()),
+      ),
+    );
     const enders = [
       ...lexicons.flatMap((lexicon) => lexicon.stopwords),
       ...lexicons.flatMap((lexicon) => Object.values(lexicon.context).flat()),
@@ -115,7 +109,11 @@ export class NameFinder {
         [...Object.values(n.digits), ...Object.values(n.multipliers)].flat(),
       ),
     ];
-    this.#enders = new Set(enders.filter((w) => !w.includes(" ")).map((w) => w.toLowerCase()));
+    this.#enders = new Set(enders.map((w) => w.toLowerCase()));
+    this.#suffixes = new Set([
+      ...lexicons.flatMap((l) => (l.place_suffixes ?? []).map((w) => w.toLowerCase())),
+      ...[...this.#nonPersonWords].filter((w) => this.#enders.has(w)),
+    ]);
     const cueLengths = rules.cues.flatMap((c) => cueWords(c, lexicons).map(charCount));
     const nameWidths = rules.cues.map((c) =>
       maxWidth(`${c.separator}(${namePattern(rules, c.latin)})`),
@@ -125,14 +123,14 @@ export class NameFinder {
 
   /** Names in `text`, given its ASCII-lowercased form and its word-scan hits. */
   find(text: string, lowered: string, hits: readonly Hit[]): NameMatch[] {
-    const present = this.#cueKinds(text, hits);
+    const [present, fields] = this.#nameContext(text, hits);
     const found: NameMatch[] = [];
     for (const [cue, regex] of this.#cues) {
       if (!present.has(cue.cue)) continue;
       for (const match of (cue.case_sensitive ? text : lowered).matchAll(regex)) {
         if (cue.capital_first && lowerCaseStart(text, match.index)) continue;
         const [start, nameEnd] = match.indices![1]!;
-        const end = this.#endBeforeStopword(text, start, nameEnd);
+        const end = this.#endBeforeStopword(text, start, nameEnd, fields);
         if (end && !this.#notAName(lowered.slice(start, end))) {
           found.push({
             recognizerId: cue.id,
@@ -147,34 +145,59 @@ export class NameFinder {
     return found;
   }
 
-  /** A non-name first word ("Lanka"), or a business word anywhere ("Sagar Traders"). */
+  /** Whether the first word or a term anywhere in the span rules out a person name. */
   #notAName(name: string): boolean {
     const words = name.split(" ");
-    return this.#nonNames.has(words[0]!) || words.some((word) => this.#business.has(word));
+    return this.#nonNames.has(words[0]!) || words.some((word) => this.#nonPersonWords.has(word));
   }
 
-  /** Cue kinds with at least one cue word in the text (honorifics in their exact case). */
-  #cueKinds(text: string, hits: readonly Hit[]): Set<string> {
+  /** Active name cues and start offsets of context words and form labels. */
+  #nameContext(text: string, hits: readonly Hit[]): [Set<string>, Map<number, string>] {
     const kinds = new Set<string>();
+    const fields = new Map<number, string>();
     for (const hit of hits) {
       for (const key of hit.keys) {
+        if (!key.startsWith("#") || key === "#cue:form_fields") fields.set(hit.start, hit.word);
         if (!key.startsWith("#cue:")) continue;
         if (key !== "#cue:honorifics" || this.#honorifics.has(text.slice(hit.start, hit.end))) {
           kinds.add(key.slice(5));
         }
       }
     }
-    return kinds;
+    return [kinds, fields];
   }
 
-  /** End of the words before the first word that ends a name; 0 if the first does. */
-  #endBeforeStopword(text: string, start: number, end: number): number {
+  #isLabel(
+    text: string,
+    word: string,
+    after: number,
+    fields: ReadonlyMap<number, string>,
+  ): boolean {
+    if (!this.#nonPersonWords.has(word)) return false;
+    if (LABEL_END.test(text.slice(after, after + 3))) return true;
+    if (!text.startsWith("  ", after)) return false;
+    const following = fields.get(after + 2)?.split(" ", 1)[0] ?? "";
+    return this.#enders.has(`${word} ${following}`);
+  }
+
+  /** End of the name before a stopword or field label, or zero for no match. */
+  #endBeforeStopword(
+    text: string,
+    start: number,
+    end: number,
+    fields: ReadonlyMap<number, string>,
+  ): number {
     let kept = 0;
     let position = start;
     for (const word of text.slice(start, end).split(" ")) {
       if (word) {
-        if (this.#enders.has(word.toLowerCase()) || this.#honorifics.has(word)) break;
-        kept = position + word.length;
+        const after = position + word.length;
+        const lower = word.toLowerCase();
+        if (kept && this.#suffixes.has(lower) && FIELD_END.test(text.slice(after, after + 3)))
+          return 0;
+        if (fields.has(position) || this.#isLabel(text, lower, after, fields)) break;
+        if (this.#enders.has(lower) || this.#honorifics.has(word)) break;
+        kept = after;
       }
       position += word.length + 1;
     }
